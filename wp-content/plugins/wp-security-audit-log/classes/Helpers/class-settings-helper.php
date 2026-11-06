@@ -14,6 +14,7 @@ namespace WSAL\Helpers;
 use WSAL\Utils\Migration;
 use WSAL\Controllers\Connection;
 use WSAL\Controllers\Alert_Manager;
+use WSAL\Licensing\Licensing_Factory;
 use WSAL\Helpers\Plugin_Settings_Helper;
 
 // Exit if accessed directly.
@@ -667,6 +668,7 @@ if ( ! class_exists( '\WSAL\Helpers\Settings_Helper' ) ) {
 		 *
 		 * @since 4.6.0
 		 * @since 5.6.0 - Updated to save options to the correct multisite db table for settings, sitemeta.
+		 * @since 5.7.0 - Adds the network option when it does not exist yet, so a false value is saved too.
 		 */
 		private static function set_option_value_internal( $option_name = '', $value = null, $autoload = false ) {
 			// bail early if no option name or value w\as passed.
@@ -675,8 +677,15 @@ if ( ! class_exists( '\WSAL\Helpers\Settings_Helper' ) ) {
 			}
 
 			if ( WP_Helper::is_multisite() ) {
-				$result = \update_network_option( null, $option_name, $value );
-
+				/**
+				 * The update_network_option() function treats a missing option as false, so it skips saving false
+				 * when the option does not exist yet. A missing option is added with add_network_option() instead.
+				 */
+				if ( null === \get_network_option( null, $option_name, null ) ) {
+					$result = \add_network_option( null, $option_name, $value );
+				} else {
+					$result = \update_network_option( null, $option_name, $value );
+				}
 			} elseif ( false === $autoload ) {
 					\delete_option( $option_name );
 
@@ -690,41 +699,64 @@ if ( ! class_exists( '\WSAL\Helpers\Settings_Helper' ) ) {
 		}
 
 		/**
-		 * Get main client IP.
+		 * Gets the nearest valid IP address from a comma-separated header value.
 		 *
-		 * @return string|null
+		 * @param string $ip_addresses - Comma-separated IP addresses.
+		 * @param string $fallback_ip - IP address to use when the header contains no valid address.
+		 *
+		 * @return string $ip_address - Nearest valid IP address, fallback IP, or Unknown.
+		 *
+		 * @since 5.6.7
+		 */
+		private static function get_nearest_valid_ip_address( $ip_addresses, $fallback_ip ) {
+			$ip_addresses = array_reverse( explode( ',', $ip_addresses ) );
+
+			foreach ( $ip_addresses as $ip_address ) {
+				$ip_address = self::normalize_ip( $ip_address );
+				if ( Validator::is_ip_address( $ip_address ) ) {
+					return $ip_address;
+				}
+			}
+
+			$fallback_ip = self::normalize_ip( $fallback_ip );
+			if ( Validator::is_ip_address( $fallback_ip ) ) {
+				return $fallback_ip;
+			}
+
+			return 'Unknown';
+		}
+
+		/**
+		 * Gets the main client IP address.
+		 *
+		 * @return string $main_client_ip - Resolved client IP address.
 		 *
 		 * @since 4.5.0
+		 * @since 5.6.7 - Resolves proxy chains safely and falls back to the remote address.
+		 * @since 5.7.0 - Casts unslashed server values to strings before sanitizing them.
 		 */
 		public static function get_main_client_ip() {
 			if ( '' === self::$main_client_ip ) {
+				// Keep a stable internal fallback value for validation and storage.
+				$remote_address = \sanitize_text_field( (string) \wp_unslash( $_SERVER['REMOTE_ADDR'] ?? 'Unknown' ) );
+
 				if ( 2 === (int) self::get_option_value( 'use-proxy-ip' ) && '' !== trim( self::get_option_value( 'proxy-custom-header', '' ) ) ) {
+					// Resolve the client IP from the administrator-defined proxy header.
 					$inner_server = array_change_key_case( $_SERVER, CASE_UPPER );
-					$key          = \strtoupper( self::get_option_value( 'proxy-custom-header' ) );
-					$ip           = 'Unknown'; // Default to 'Unknown' if no custom header is found or empty.
-					if ( isset( $inner_server[ $key ] ) ) {
-						$ip = \sanitize_text_field( \wp_unslash( $inner_server[ $key ] ) );
-					} elseif ( isset( $_SERVER['REMOTE_ADDR'] ) ) {
-						$ip = \sanitize_text_field( \wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
-					}
-					self::$main_client_ip = self::normalize_ip( $ip );
+					$key          = strtoupper( self::get_option_value( 'proxy-custom-header' ) );
+					$ip           = \sanitize_text_field( (string) \wp_unslash( $inner_server[ $key ] ?? '' ) );
+
+					self::$main_client_ip = self::get_nearest_valid_ip_address( $ip, $remote_address );
 				} elseif ( self::get_boolean_option_value( 'use-proxy-ip' ) ) {
-					// TODO: The algorithm below just gets the first IP in the list...we might want to make this more intelligent somehow.
+					// Resolve the client IP from the selected supported proxy header.
 					$inner_server = array_change_key_case( $_SERVER, CASE_UPPER );
-					$key          = \strtoupper( self::get_option_value( 'custom-header', 'REMOTE_ADDR' ) );
-					$ip           = 'Unknown'; // Default to 'Unknown' if no custom header is found or empty.
-					if ( isset( $inner_server[ $key ] ) ) {
-						$ip = \sanitize_text_field( \wp_unslash( $inner_server[ $key ] ) );
-					} elseif ( isset( $_SERVER['REMOTE_ADDR'] ) ) {
-						$ip = \sanitize_text_field( \wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
-					}
-					self::$main_client_ip = self::normalize_ip( $ip );
-					// $ips                  = self::get_client_ips();
-					// $ips                  = reset( $ips );
-					// self::$main_client_ip = isset( $ips[0] ) ? $ips[0] : '';
+					$key          = strtoupper( self::get_option_value( 'custom-header', 'REMOTE_ADDR' ) );
+					$ip           = \sanitize_text_field( (string) \wp_unslash( $inner_server[ $key ] ?? '' ) );
+
+					self::$main_client_ip = self::get_nearest_valid_ip_address( $ip, $remote_address );
 				} elseif ( isset( $_SERVER['REMOTE_ADDR'] ) ) {
-					$ip                   = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) );
-					self::$main_client_ip = self::normalize_ip( $ip );
+					// Use the direct remote address when proxy capture is disabled.
+					self::$main_client_ip = self::normalize_ip( $remote_address );
 
 					if ( ! Validator::validate_ip( self::$main_client_ip ) ) {
 						self::$main_client_ip = 'Error ' . self::ERROR_CODE_INVALID_IP . ': Invalid IP Address';
@@ -781,13 +813,14 @@ if ( ! class_exists( '\WSAL\Helpers\Settings_Helper' ) ) {
 		}
 
 		/**
-		 * Normalize IP address, i.e., remove the port number.
+		 * Normalizes an IP address by removing its port number.
 		 *
 		 * @param string $ip - IP address.
 		 *
-		 * @since 4.5.0
+		 * @return string $ip - Normalized IP address or Unknown.
 		 *
-		 * @return string
+		 * @since 4.5.0
+		 * @since 5.6.7 - Uses wp_parse_url() for consistent host parsing.
 		 */
 		public static function normalize_ip( $ip ) {
 			$ip = trim( $ip );
@@ -796,9 +829,9 @@ if ( ! class_exists( '\WSAL\Helpers\Settings_Helper' ) ) {
 				return $ip;
 			}
 
-			$ip = parse_url( 'http://' . $ip, PHP_URL_HOST );
+			$ip = \wp_parse_url( 'http://' . $ip, PHP_URL_HOST );
 
-			// Prevent fatal error with str replace if $ip is false or null.
+			// Prevent a fatal error when host parsing returns false or null.
 			if ( false === $ip || null === $ip ) {
 				return 'Unknown';
 			}
@@ -806,6 +839,24 @@ if ( ! class_exists( '\WSAL\Helpers\Settings_Helper' ) ) {
 			$ip = str_replace( array( '[', ']' ), '', $ip );
 
 			return $ip;
+		}
+
+		/**
+		 * Gets the IP address of the server running WordPress.
+		 *
+		 * @return string $server_ip - Server IP address, the loopback address when the server does not provide one, or an error message when the address is invalid.
+		 *
+		 * @since 5.7.0
+		 */
+		public static function get_server_ip(): string {
+			$server_address = \sanitize_text_field( (string) \wp_unslash( $_SERVER['SERVER_ADDR'] ?? '127.0.0.1' ) );
+			$server_ip      = self::normalize_ip( $server_address );
+
+			if ( ! Validator::validate_ip( $server_ip ) ) {
+				return 'Error ' . self::ERROR_CODE_INVALID_IP . ': Invalid IP Address';
+			}
+
+			return $server_ip;
 		}
 
 		/**
@@ -1861,6 +1912,7 @@ if ( ! class_exists( '\WSAL\Helpers\Settings_Helper' ) ) {
 		 * @return void
 		 *
 		 * @since 4.6.0
+		 * @since 5.6.8 - Deletes local license data through Licensing_Factory.
 		 */
 		public static function delete_all_settings() {
 			global $wpdb;
@@ -1873,8 +1925,7 @@ if ( ! class_exists( '\WSAL\Helpers\Settings_Helper' ) ) {
 
 			\wp_cache_flush();
 
-			// Remove wsal specific Freemius entry.
-			\delete_site_option( 'fs_wsalp' );
+			Licensing_Factory::delete_local_license_data();
 
 			// Ensue entry is fully cleared.
 			\delete_site_option( 'wsal_networkwide_tracker_cpts' );

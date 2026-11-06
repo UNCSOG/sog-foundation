@@ -4,18 +4,18 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit650b0ce947fe49fc2496ed1ef0cd246e
+class ComposerStaticInite5a792324269cd752b75e651b74c059b
 {
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-        'WSAL_Vendor\\WP_Async_Request' => __DIR__ . '/..' . '/classes/wp-async-request.php',
-        'WSAL_Vendor\\WP_Background_Process' => __DIR__ . '/..' . '/classes/wp-background-process.php',
+        'WSAL_Vendor\\WP_Async_Request' => __DIR__ . '/../..' . '/scoped/classes/wp-async-request.php',
+        'WSAL_Vendor\\WP_Background_Process' => __DIR__ . '/../..' . '/scoped/classes/wp-background-process.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->classMap = ComposerStaticInit650b0ce947fe49fc2496ed1ef0cd246e::$classMap;
+            $loader->classMap = ComposerStaticInite5a792324269cd752b75e651b74c059b::$classMap;
 
         }, null, ClassLoader::class);
     }

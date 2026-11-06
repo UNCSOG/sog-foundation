@@ -13,7 +13,7 @@
  * Plugin Name: Relevanssi
  * Plugin URI: https://www.relevanssi.com/
  * Description: This plugin replaces WordPress search with a relevance-sorting search.
- * Version: 4.28.2
+ * Version: 4.28.8
  * Author: eurodata comesio solutions GmbH
  * Author URI: https://www.relevanssi.com/
  * Text Domain: relevanssi
@@ -69,7 +69,7 @@ $relevanssi_variables['database_version']                      = 9;
 $relevanssi_variables['file']                                  = __FILE__;
 $relevanssi_variables['plugin_dir']                            = plugin_dir_path( __FILE__ );
 $relevanssi_variables['plugin_basename']                       = plugin_basename( __FILE__ );
-$relevanssi_variables['plugin_version']                        = '4.28.2';
+$relevanssi_variables['plugin_version']                        = '4.28.8';
 
 require_once 'lib/admin-ajax.php';
 require_once 'lib/common.php';
@@ -82,6 +82,7 @@ require_once 'lib/init.php';
 require_once 'lib/install.php';
 require_once 'lib/interface.php';
 require_once 'lib/log.php';
+require_once 'lib/modal-search.php';
 require_once 'lib/options.php';
 require_once 'lib/phrases.php';
 require_once 'lib/privacy.php';
@@ -91,6 +92,7 @@ require_once 'lib/search-query-restrictions.php';
 require_once 'lib/shortcodes.php';
 require_once 'lib/sorting.php';
 require_once 'lib/stopwords.php';
+require_once 'lib/term-balance.php';
 require_once 'lib/user-searches.php';
 require_once 'lib/utils.php';
 

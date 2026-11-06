@@ -1,10 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AC\Check;
 
 use AC\Ajax;
-use AC\Asset\Location;
-use AC\Asset\Script;
 use AC\Capabilities;
 use AC\Message;
 use AC\Notice\NoticeState;
@@ -15,17 +15,13 @@ use AC\Type\Url\UtmTags;
 
 final class Review implements Registerable
 {
-
     private const SLUG = 'review';
     private const DELAY_DAYS = 30;
 
-    private Location $location;
-
     private NoticeState $state;
 
-    public function __construct(Location $location, NoticeState $state)
+    public function __construct(NoticeState $state)
     {
-        $this->location = $location;
         $this->state = $state;
     }
 
@@ -38,15 +34,15 @@ final class Review implements Registerable
 
     public function display(Screen $screen): void
     {
-        if ( ! current_user_can(Capabilities::MANAGE)) {
+        if (! current_user_can(Capabilities::MANAGE)) {
             return;
         }
 
-        if ( ! $screen->has_screen()) {
+        if (! $screen->has_screen()) {
             return;
         }
 
-        if ( ! $screen->is_admin_screen()) {
+        if (! $screen->is_admin_screen()) {
             return;
         }
 
@@ -56,13 +52,9 @@ final class Review implements Registerable
 
         $this->state->track_first_seen(self::SLUG);
 
-        if ( ! $this->state->is_delay_met(self::SLUG, self::DELAY_DAYS)) {
+        if (! $this->state->is_delay_met(self::SLUG, self::DELAY_DAYS)) {
             return;
         }
-
-        $script = new Script('ac-notice-review', $this->location->with_suffix('assets/js/message-review.js'), ['jquery']
-        );
-        $script->enqueue();
 
         $notice = new Message\Notice\Dismissible($this->get_message(), $this->get_ajax_handler());
         $notice
@@ -123,7 +115,6 @@ final class Review implements Registerable
 			</p>
 		</div>
 		<div class="help hidden">
-			<a href="#" class="hide-notice hide-review-notice"></a>
 			<p>
                 <?php
 
@@ -141,25 +132,25 @@ final class Review implements Registerable
                     ) . '</a>'
                 );
 
-                printf(
-                    __('You can also find help on the %s, and %s.', 'codepress-admin-columns'),
-                    '<a href="https://wordpress.org/support/plugin/codepress-admin-columns#postform" target="_blank">' . __(
-                        'Admin Columns forum on WordPress.org',
-                        'codepress-admin-columns'
-                    ) . '</a>',
-                    '<a href="https://wordpress.org/plugins/codepress-admin-columns/#faq" target="_blank">' . __(
-                        'find answers to frequently asked questions',
-                        'codepress-admin-columns'
-                    ) . '</a>'
-                );
+        printf(
+            __('You can also find help on the %s, and %s.', 'codepress-admin-columns'),
+            '<a href="https://wordpress.org/support/plugin/codepress-admin-columns#postform" target="_blank">' . __(
+                'Admin Columns forum on WordPress.org',
+                'codepress-admin-columns'
+            ) . '</a>',
+            '<a href="https://wordpress.org/plugins/codepress-admin-columns/#faq" target="_blank">' . __(
+                'find answers to frequently asked questions',
+                'codepress-admin-columns'
+            ) . '</a>'
+        );
 
-                ?>
+        ?>
 			</p>
 		</div>
 
         <?php
 
-        return ob_get_clean();
+        return (string)ob_get_clean();
     }
 
 }

@@ -4,7 +4,7 @@ Donate link: https://www.webdesign-muenchen.de
 Tags: email, mail, queue, email log, wp_mail
 Requires at least: 5.9
 Tested up to: 7.1
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -185,6 +185,10 @@ Please make sure that your WP Cron is running reliably.
 
 == Changelog ==
 
+= 1.6.2 =
+* Fixed duplicate sends when WP-Cron runs via WP-CLI
+* Added admin notices for outdated versions
+
 = 1.6.1 =
 * Fixed rare cases where emails could be sent twice or get lost
 * Emails from scheduled (cron) tasks now go through the queue like all others
@@ -259,6 +263,9 @@ Please make sure that your WP Cron is running reliably.
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.6.2 =
+Fixes duplicate sends when WP-Cron is run via WP-CLI (emails were re-queued instead of sent). Recommended for all users, especially sites running cron from the command line.
 
 = 1.6.1 =
 Reliability and data-integrity update: fixes several ways emails could be sent twice or get lost, and closes gaps in cron-context interception. Recommended for all users.

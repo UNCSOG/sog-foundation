@@ -5,7 +5,7 @@ Tags: search, relevance, better search, product search, woocommerce search
 Requires at least: 4.9
 Tested up to: 7.1
 Requires PHP: 7.1
-Stable tag: 4.28.2
+Stable tag: 4.28.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -128,6 +128,36 @@ Each document database is full of useless words. All the little words that appea
 * John Calahan for extensive 4.0 beta testing.
 
 == Changelog ==
+= 4.28.8 =
+* Fixes fatal errors from specific meta_queries.
+
+= 4.28.7 =
+* Security: Admin search gave users access to draft posts from other users.
+* Security: More effective block against meta query REGEXP blind oracle attack.
+* New feature: New filter hook `relevanssi_query_arg_allowlist` controls the query arguments allowed in the admin search.
+
+= 4.28.6 =
+* Security: Highlighting in comment text has been removed to prevent a XSS vulnerability.
+* Minor fix: Better handling of one-letter search terms in Did you mean? suggestions.
+
+= 4.28.5 =
+* Security: Fixes an object injection vulnerability that happened in adding stopwords with Polylang.
+* New feature: New filter hook `relevanssi_term_balance_power` lets you add a penalty for uneven search term distribution in documents.
+* Minor fix: Search results breakdowns now calculate term counts correctly.
+
+= 4.28.4 =
+* Security: Fixes a XSS vulnerability based on indexing comments and showing comment content in excerpts.
+* New feature: A Did You Mean? suggestion block.
+* Minor fix: Indexing document count updates didn't work correctly.
+* Minor fix: Fixes problems with WPML get_term filter state.
+* Minor fix: No more complaints about missing post types in the index with just one post type selected.
+
+= 4.28.3 =
+* New feature: Relevanssi now provides a modal search form.
+* New feature: More debugging information on the admin search page.
+* Minor fix: The search results breakdown can now include categories again.
+* Compatibility: The broken Document Library Pro compatibility features were removed.
+
 = 4.28.2 =
 * Security: Fix for a vulnerability in the debugging mode.
 
@@ -139,21 +169,6 @@ Each document database is full of useless words. All the little words that appea
 * Compatibility: Added built-in support for Document Library Pro above-documents search box.
 * Compatibility: Added support for Slim SEO 'Hide from search results' feature.
 
-= 4.27.2 =
-* Security: Fixes a vulnerability where a contributor-level user could make a SQL injection.
-* Minor fix: Remove warnings caused by removed synced patterns.
-
-= 4.27.1 =
-* Minor fix: Remove complaints from meta_queries.
-
-= 4.27.0 =
-* New feature: Setting to disable all 'post_type' parameters to let Relevanssi control the post types in the search.
-* New feature: New filter hook `relevanssi_truncate_search_queries` can be used to truncate search queries to a certain length to eliminate too long queries.
-* New feature: New filter hook `relevanssi_allow_meta_query_regexp` allows REGEXP or NOT REGEXP meta queries. They are blocked by default for security reasons.
-* New feature: New shortcode `[relevanssi_didyoumean]` makes it easier to add a "Did you mean" suggestion on a search results page without modifying the template code.
-* Minor fix: You can now assign anonymous functions to the `relevanssi_indexing_restriction` filter hook.
-* Minor fix: Relevanssi now clears the scheduled actions on deactivation, not on uninstall.
-
 == Upgrade notice ==
-= 4.28.2 =
-* Debugging mode vulnerability fix.
+= 4.28.8 =
+* Fixes fatal errors from specific meta_queries.

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AC\Storage\Repository;
 
 use AC\Storage\Option;
@@ -10,7 +12,6 @@ use Exception;
 
 final class OriginalColumnsRepository
 {
-
     private function storage(TableId $id): Option
     {
         return new Option(
@@ -23,15 +24,10 @@ final class OriginalColumnsRepository
         $data = [];
 
         foreach ($columns as $column) {
-            $args = [
-                'label' => $column->get_label(),
+            $data[$column->get_name()] = [
+                'label'    => $column->get_label(),
+                'sortable' => $column->is_sortable(),
             ];
-
-            if ($column->is_sortable()) {
-                $args['sortable'] = true;
-            }
-
-            $data[$column->get_name()] = $args;
         }
 
         $this->storage($id)->save($data);
@@ -40,6 +36,26 @@ final class OriginalColumnsRepository
     public function exists(TableId $id): bool
     {
         return false !== $this->get_cached($id);
+    }
+
+    /**
+     * Whether the stored columns were written by a request that also resolved their sortability.
+     */
+    public function is_complete(TableId $id): bool
+    {
+        $data = $this->get_cached($id);
+
+        if (! $data || ! is_array($data)) {
+            return false;
+        }
+
+        foreach ($data as $column_data) {
+            if (! is_array($column_data) || ! array_key_exists('sortable', $column_data)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public function delete(TableId $id): void
@@ -53,7 +69,7 @@ final class OriginalColumnsRepository
     {
         $data = $this->get_cached($id);
 
-        if ( ! $data) {
+        if (! $data) {
             return null;
         }
 
@@ -78,7 +94,7 @@ final class OriginalColumnsRepository
 
                 $column = $this->create_column($type, $column_data);
 
-                if ( ! $column) {
+                if (! $column) {
                     continue;
                 }
 
@@ -93,7 +109,7 @@ final class OriginalColumnsRepository
     {
         static $cached_storage;
 
-        if ( ! isset($cached_storage[(string)$id])) {
+        if (! isset($cached_storage[(string)$id])) {
             $cached_storage[(string)$id] = $this->storage($id)->get();
         }
 
@@ -111,7 +127,7 @@ final class OriginalColumnsRepository
 
             $column = $this->create_column($type, $data);
 
-            if ( ! $column) {
+            if (! $column) {
                 continue;
             }
 

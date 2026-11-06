@@ -97,15 +97,24 @@ if ( ! class_exists( '\WSAL\Plugin_Sensors\WooCommerce_Sensor_Helper_Second' ) )
 		 * @return array Product data as array. Empty if the argument is not a valid WooCommerce product.
 		 *
 		 * @since 4.6.0
+		 * @since 5.7.0 - Read missing variation catalog visibility from the parent product.
 		 */
 		public static function get_product_data( $product ) {
 			if ( ! is_a( $product, 'WC_Product' ) ) {
 				return array();
 			}
 
+			if ( $product instanceof \WC_Product_Variation && ! isset( $product->get_parent_data()['catalog_visibility'] ) ) {
+				// Newly created variations have not loaded their parent data yet.
+				$parent_product     = wc_get_product( $product->get_parent_id() );
+				$catalog_visibility = $parent_product instanceof WC_Product ? $parent_product->get_catalog_visibility() : '';
+			} else {
+				$catalog_visibility = $product->get_catalog_visibility();
+			}
+
 			$product_data = array(
 				'type'               => $product->get_type(),
-				'catalog_visibility' => $product->get_catalog_visibility(),
+				'catalog_visibility' => $catalog_visibility,
 				'featured'           => $product->get_featured(),
 				'regular_price'      => $product->get_regular_price(),
 				'sale_price'         => $product->get_sale_price(),
@@ -898,58 +907,78 @@ if ( ! class_exists( '\WSAL\Plugin_Sensors\WooCommerce_Sensor_Helper_Second' ) )
 		}
 
 		/**
+		 * Gets a refund belonging to an order.
+		 *
+		 * @param int $order_id  - Order ID.
+		 * @param int $refund_id - Refund ID.
+		 *
+		 * @return \WC_Order_Refund|null $refund - Valid refund object, or null.
+		 *
+		 * @since 5.6.7
+		 */
+		protected static function get_order_refund( $order_id, $refund_id ) {
+			$refund = wc_get_order( $refund_id );
+
+			if ( ! ( $refund instanceof \WC_Order_Refund ) || $order_id !== $refund->get_parent_id() ) {
+				return null;
+			}
+
+			return $refund;
+		}
+
+		/**
 		 * WooCommerce Order Refunded.
 		 *
-		 * @since 3.3.1
+		 * @param int $order_id  - Order ID.
+		 * @param int $refund_id - Refund ID.
 		 *
-		 * @param integer $order_id  – Order ID.
-		 * @param integer $refund_id – Refund ID.
+		 * @return void
+		 *
+		 * @since 3.3.1
+		 * @since 5.6.7 - Loads the refund directly by ID.
 		 */
 		public static function event_order_refunded( $order_id, $refund_id ) {
-			// Get order post object.
-			$order_obj        = wc_get_order( $order_id );
-			$edit_link        = self::get_editor_link( $order_obj );
-			$order            = wc_get_order( $order_id );
+			$order_id  = \absint( $order_id );
+			$refund_id = \absint( $refund_id );
+			$order     = wc_get_order( $order_id );
+			$refund    = self::get_order_refund( $order_id, $refund_id );
+
+			if ( ! ( $order instanceof \WC_Order ) || null === $refund ) {
+				return;
+			}
+
+			$edit_link        = self::get_editor_link( $order );
 			$customer_user_id = $order->get_user_id();
-			$username         = esc_html__( 'Guest', 'wp-security-audit-log' );
+			$username         = \esc_html__( 'Guest', 'wp-security-audit-log' );
 
 			if ( 0 !== $customer_user_id ) {
-				$user     = get_user_by( 'id', $customer_user_id );
+				$user     = \get_user_by( 'id', $customer_user_id );
 				$username = $user->user_login;
 			}
 
 			$date          = $order->get_date_created();
-			$date_format   = get_option( 'date_format' );
-			$time_format   = get_option( 'time_format' );
+			$date_format   = \get_option( 'date_format' );
+			$time_format   = \get_option( 'time_format' );
 			$created_date  = $date->date( $date_format . ' ' . $time_format );
-			$refund_amount = '';
-			$refund_reason = '';
-			$currency      = get_woocommerce_currency_symbol( $order->get_currency() );
-			$refunds       = $order->get_refunds();
-
-			foreach ( $refunds as $refund_object ) {
-				$id = $refund_object->get_id();
-				if ( $id === $refund_id ) {
-					$amount        = $refund_object->get_amount();
-					$refund_amount = ( $amount ) ? $amount : '0.00';
-					$reason        = $refund_object->get_reason();
-					$refund_reason = ( $reason ) ? $reason : esc_html__( 'None supplied', 'wp-security-audit-log' );
-				}
-			}
+			$amount        = $refund->get_amount();
+			$refund_amount = ( $amount ) ? $amount : '0.00';
+			$reason        = $refund->get_reason();
+			$refund_reason = ( $reason ) ? $reason : \esc_html__( 'None supplied', 'wp-security-audit-log' );
+			$currency      = get_woocommerce_currency_symbol( $refund->get_currency() );
 
 			Alert_Manager::trigger_event(
 				9041,
 				array(
-					'OrderID'          => esc_attr( $order_id ),
-					'RefundID'         => esc_attr( $refund_id ),
+					'OrderID'          => \esc_attr( $order_id ),
+					'RefundID'         => \esc_attr( $refund_id ),
 					'CustomerUser'     => $username,
 					'RefundedAmount'   => $currency . $refund_amount,
 					'Reason'           => $refund_reason,
 					'OrderDate'        => $created_date,
-					'OrderTitle'       => sanitize_text_field( Woocommerce_Helper::wsal_woocommerce_extension_get_order_title( $order_id ) ),
-					'OrderStatus'      => \wc_get_order_status_name( $order_obj->get_status() ),
-					'OrderStatusSlug'  => $order_obj->get_status(),
-					'PostStatus'       => 'wc-' . $order_obj->get_status(),
+					'OrderTitle'       => \sanitize_text_field( Woocommerce_Helper::wsal_woocommerce_extension_get_order_title( $order_id ) ),
+					'OrderStatus'      => wc_get_order_status_name( $order->get_status() ),
+					'OrderStatusSlug'  => $order->get_status(),
+					'PostStatus'       => 'wc-' . $order->get_status(),
 					$edit_link['name'] => $edit_link['value'],
 				)
 			);
@@ -2546,33 +2575,47 @@ if ( ! class_exists( '\WSAL\Plugin_Sensors\WooCommerce_Sensor_Helper_Second' ) )
 		/**
 		 * Trigger 9106 (stock level change by 3rd party).
 		 *
-		 * @since 3.3.1
-		 *
 		 * @param int    $meta_id    - ID of the metadata entry to update.
 		 * @param int    $object_id  - Post ID.
 		 * @param string $meta_key   - Meta key.
 		 * @param mixed  $meta_value - Meta value. This will be a PHP-serialized string representation of the value if the value is an array, an object, or itself a PHP-serialized string.
+		 *
+		 * @return void
+		 *
+		 * @since 3.3.1
+		 * @since 5.6.8 - Skips the event when the stock quantity is unchanged.
 		 */
 		public static function detect_stock_level_change( $meta_id, $object_id, $meta_key, $meta_value ) {
 			if ( '_stock' === $meta_key ) {
-				$post = get_post( $object_id );
+				$old_stock = \get_post_meta( $object_id, '_stock', true );
+				$new_stock = $meta_value;
+
+				if ( empty( $old_stock ) ) {
+					$old_stock = 0;
+				}
+
+				if ( empty( $new_stock ) ) {
+					$new_stock = 0;
+				}
+
+				if ( (string) $old_stock === (string) $new_stock ) {
+					return;
+				}
+
+				$post = \get_post( $object_id );
 
 				if ( ! $post || ! isset( $post->ID ) ) {
 					return;
 				}
 
 				$editor_link    = self::get_editor_link( $post );
-				$old_stock      = get_post_meta( $object_id, '_stock', true );
-				$product_status = get_post_meta( $object_id, '_stock_status', true );
-
-				$new_stock = ( empty( $meta_value ) ) ? 0 : $meta_value;
-				$old_stock = ( ! empty( $old_stock ) ) ? $old_stock : 0;
+				$product_status = \get_post_meta( $object_id, '_stock_status', true );
 
 				Alert_Manager::trigger_event_if(
 					9106,
 					array(
 						'PostID'             => $post->ID,
-						'SKU'                => esc_attr( WooCommerce_Sensor::get_product_sku( $post->ID ) ),
+						'SKU'                => \esc_attr( WooCommerce_Sensor::get_product_sku( $post->ID ) ),
 						'ProductTitle'       => $post->post_title ?? \esc_html__( 'No product title found', 'wp-security-audit-log' ),
 						'ProductStatus'      => ! $product_status ? $post->post_status : $product_status,
 						'PostStatus'         => ! $product_status ? $post->post_status : $product_status,

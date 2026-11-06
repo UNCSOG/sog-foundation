@@ -12,12 +12,11 @@ use AC\Type\ValueCollection;
 
 class Links implements Formatter
 {
-
     private ?string $filter_by;
 
     private ?array $internal_domains;
 
-    public function __construct(?string $filter_by = null, array $internal_domains = null)
+    public function __construct(?string $filter_by = null, ?array $internal_domains = null)
     {
         $this->filter_by = $filter_by;
         $this->internal_domains = $internal_domains;
@@ -29,7 +28,7 @@ class Links implements Formatter
             (string)$value
         );
 
-        if ( ! $urls) {
+        if (! $urls) {
             throw ValueNotFoundException::from_id($value->get_id());
         }
 

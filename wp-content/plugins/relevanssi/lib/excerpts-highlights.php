@@ -353,7 +353,9 @@ function relevanssi_do_excerpt( $t_post, $query, $excerpt_length = null, $excerp
 		$post = $old_global_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 	}
 
-	return $excerpt_text;
+	// Excerpts may contain decoded comment entities and HTML from filters. Keep
+	// the formatting while removing unsafe tags and attributes before display.
+	return wp_kses_post( $excerpt_text );
 }
 
 /**
@@ -559,7 +561,7 @@ function relevanssi_highlight_terms( $content, $query, $convert_entities = false
 			$end_emp   = '</em>';
 			break;
 		case 'col':
-			$col = get_option( 'relevanssi_txt_col' );
+			$col = relevanssi_sanitize_hex_color( get_option( 'relevanssi_txt_col' ) );
 			if ( ! $col ) {
 				$col = '#ff0000';
 			}
@@ -567,7 +569,7 @@ function relevanssi_highlight_terms( $content, $query, $convert_entities = false
 			$end_emp   = '</span>';
 			break;
 		case 'bgcol':
-			$col = get_option( 'relevanssi_bg_col' );
+			$col = relevanssi_sanitize_hex_color( get_option( 'relevanssi_bg_col' ) );
 			if ( ! $col ) {
 				$col = '#ff0000';
 			}
@@ -579,6 +581,7 @@ function relevanssi_highlight_terms( $content, $query, $convert_entities = false
 			if ( ! $css ) {
 				$css = 'color: #ff0000';
 			}
+			$css       = esc_attr( $css );
 			$start_emp = "<span style='$css'>";
 			$end_emp   = '</span>';
 			break;
@@ -587,6 +590,7 @@ function relevanssi_highlight_terms( $content, $query, $convert_entities = false
 			if ( ! $css ) {
 				$css = 'relevanssi-query-term';
 			}
+			$css       = esc_attr( $css );
 			$start_emp = "<span class='$css'>";
 			$end_emp   = '</span>';
 			break;
@@ -880,7 +884,9 @@ function relevanssi_fix_entities( $excerpt, $in_docs ) {
 
 		$i = 0;
 		foreach ( $tags_entitied as $tag ) {
-			$tag     = str_replace( '&gt;', '(.*?)&gt;', $tag );
+			// Match the complete tag name: <a> must not also restore <audio>.
+			$tag     = preg_quote( $tag, '~' );
+			$tag     = str_replace( '&gt;', '(?=[\s/]|&gt;)(.*?)&gt;', $tag );
 			$pattern = "~$tag~";
 
 			$tags_entitied_regexped[] = $pattern;
@@ -911,6 +917,8 @@ function relevanssi_fix_entities( $excerpt, $in_docs ) {
 		// anything.
 		$excerpt = str_replace( '&quot;', '"', $excerpt );
 		$excerpt = str_replace( '&#039;', "'", $excerpt );
+		// Allowed tag names do not imply that all their attributes are safe.
+		$excerpt = wp_kses_post( $excerpt );
 	} else {
 		// Running htmlentities() for whole posts tends to ruin things.
 		// However, we may want to run htmlentities() for anything inside

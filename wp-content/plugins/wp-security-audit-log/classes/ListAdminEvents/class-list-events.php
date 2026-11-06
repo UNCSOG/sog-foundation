@@ -19,6 +19,7 @@ namespace WSAL\ListAdminEvents;
 
 use WSAL\Helpers\WP_Helper;
 use WSAL\Helpers\User_Utils;
+use WSAL\Helpers\PHP_Helper;
 use WSAL\Controllers\Constants;
 use WSAL\Controllers\Connection;
 use WSAL\EventNotes\Event_Notes;
@@ -26,6 +27,7 @@ use WSAL\Helpers\Settings_Helper;
 use WSAL\Entities\Metadata_Entity;
 use WSAL\Controllers\Alert_Manager;
 use WSAL\Entities\Occurrences_Entity;
+use WSAL\Licensing\Licensing_Factory;
 use WSAL\CopyEventData\Copy_Event_Data;
 use WSAL\Helpers\DateTime_Formatter_Helper;
 
@@ -145,12 +147,39 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 		private static $query_order = array();
 
 		/**
+		 * Current event list instance used by the basic search render hook.
+		 *
+		 * @var List_Events|null
+		 *
+		 * @since 5.6.7
+		 */
+		private static $current_instance = null;
+
+		/**
+		 * Checks whether the current license includes Premium search.
+		 *
+		 * @return bool $is_premium_search_available - True when Premium search is available.
+		 *
+		 * @since 5.6.7
+		 * @since 5.6.8 - Uses Licensing_Factory for the plan check.
+		 */
+		private static function is_premium_search_available(): bool {
+			$is_premium_search_available = false;
+
+
+			return $is_premium_search_available;
+		}
+
+		/**
 		 * Default class constructor.
 		 *
-		 * @param stdClass $query_args Events query arguments.
+		 * @param array $query_args - Events query arguments.
+		 *
+		 * @return void - The event list is initialized.
 		 *
 		 * @since 4.6.0
 		 * @since 5.0.0 - Removed $plugin parameter - there is no longer main class dependency.
+		 * @since 5.6.7 - Registers basic search when Premium search is unavailable.
 		 */
 		public function __construct( $query_args ) {
 			self::$query_args = $query_args;
@@ -169,26 +198,13 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 			self::$wsal_db = null;
 
 
-			$this->table_name = Occurrences_Entity::get_table_name( self::$wsal_db );
-			$this->table      = Occurrences_Entity::class;
+			$this->table_name       = Occurrences_Entity::get_table_name( self::$wsal_db );
+			$this->table            = Occurrences_Entity::class;
+			self::$current_instance = $this;
 
-			// @free:start
-			add_action(
-				'wsal_search_filters_list',
-				function ( $which ) {
-					if ( 'top' === $which ) {
-						echo '<div style="clear:both; float:right">';
-						$this->search_box(
-							__( 'Search', 'wp-security-audit-log' ),
-							strtolower( $this->table_name ) . '-find',
-							true
-						);
-						echo '</div>';
-					}
-				},
-				999
-			);
-			// @free:end
+			if ( ! self::is_premium_search_available() ) {
+				\add_action( 'wsal_search_filters_list', array( __CLASS__, 'render_basic_search_box' ), 999 );
+			}
 		}
 
 		/**
@@ -213,6 +229,7 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 		 *
 		 * @since 4.6.0
 		 * @since 5.6.4 Added the $show_search_cta parameter.
+		 * @since 5.6.7 - Allows the helper CTA when basic search is used in a Premium build.
 		 */
 		public function search_box( $text, $input_id, $show_search_cta = false ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display parameter, sanitized before use.
@@ -242,7 +259,6 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 			<p class="search-box" style="position:relative">
 				<label class="screen-reader-text" for="<?php echo \esc_attr( $input_id ); ?>"><?php echo \esc_attr( $text ); ?>:</label>
 					<?php
-					// @free:start
 					if ( $show_search_cta ) {
 						?>
 						<span class="wsal-search-helper-text">
@@ -252,14 +268,36 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 						</span>
 						<?php
 					}
-					// @free:end
 					?>
 					<span class="wsal-search-controls">
-						<input type="search" id="<?php echo \esc_attr( $input_id ); ?>" class="wsal_search_input" name="s" value="<?php _admin_search_query(); ?>" />
-						<?php submit_button( $text, '', '', false, array( 'id' => 'search-submit' ) ); ?>
+						<input type="search" id="<?php echo \esc_attr( $input_id ); ?>" class="wsal_search_input" name="s" value="<?php \_admin_search_query(); ?>" />
+						<?php \submit_button( $text, '', '', false, array( 'id' => 'search-submit' ) ); ?>
 					</span>
 			</p>
 			<?php
+		}
+
+		/**
+		 * Renders the basic search box when Premium search is unavailable.
+		 *
+		 * @param string $which - Navigation position.
+		 *
+		 * @return void - The basic search box is rendered when applicable.
+		 *
+		 * @since 5.6.7
+		 */
+		public static function render_basic_search_box( $which ) {
+			if ( 'top' !== $which || null === self::$current_instance ) {
+				return;
+			}
+
+			echo '<div style="clear:both; float:right">';
+			self::$current_instance->search_box(
+				\__( 'Search', 'wp-security-audit-log' ),
+				strtolower( self::$current_instance->table_name ) . '-find',
+				true
+			);
+			echo '</div>';
 		}
 
 		/**
@@ -573,6 +611,7 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 		 * @return mixed
 		 *
 		 * @since 4.6.1
+		 * @since 5.7.0 - Encodes existing entities in the tooltip attributes.
 		 */
 		public static function format_column_value( $item, $column_name ) {
 			switch ( $column_name ) {
@@ -592,12 +631,16 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 
 					$id = ' id="alert_' . $item['alert_id'] . '"';
 
+					$tooltip = (int) $item['alert_id'] . ' - ' . \esc_html( $desc );
+
 					if ( isset( $disabled_event ) && ! empty( $disabled_event ) ) {
-						return '<span' . $id . ' class="log-disable" data-disabled="disabled" data-disable-alert-nonce="' . \wp_create_nonce( 'disable-alert-nonce' . $item['alert_id'] ) . '" data-darktooltip="<strong>' . __( 'This event is disabled.', 'wp-security-audit-log' ) . '</strong><br>' . $item['alert_id'] . ' - ' . esc_html( $desc ) . '" data-alert-id="' . $item['alert_id'] . '">'
+						$tooltip = '<strong>' . \esc_html__( 'This event is disabled.', 'wp-security-audit-log' ) . '</strong><br>' . $tooltip;
+
+						return '<span' . $id . ' class="log-disable" data-disabled="disabled" data-disable-alert-nonce="' . \wp_create_nonce( 'disable-alert-nonce' . $item['alert_id'] ) . '" data-darktooltip="' . PHP_Helper::escape_tooltip_attribute( $tooltip ) . '" data-alert-id="' . $item['alert_id'] . '">'
 						. str_pad( (string) $item['alert_id'], 4, '0', STR_PAD_LEFT ) . ' </span>';
 					}
 
-					return '<span' . $id . ' class="log-disable" data-disable-alert-nonce="' . \wp_create_nonce( 'disable-alert-nonce' . $item['alert_id'] ) . '" data-darktooltip="' . $item['alert_id'] . ' - ' . esc_html( $desc ) . '" data-alert-id="' . $item['alert_id'] . '">'
+					return '<span' . $id . ' class="log-disable" data-disable-alert-nonce="' . \wp_create_nonce( 'disable-alert-nonce' . $item['alert_id'] ) . '" data-darktooltip="' . PHP_Helper::escape_tooltip_attribute( $tooltip ) . '" data-alert-id="' . $item['alert_id'] . '">'
 				. str_pad( (string) $item['alert_id'], 4, '0', STR_PAD_LEFT ) . ' </span>';
 				case 'code':
 					$code = 0;
@@ -609,7 +652,7 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 					$css_classes = array( 'log-type', 'log-type-' . $const['value'] );
 					array_push( $css_classes, 'log-type-' . $const['css'] );
 
-					return '<a class="tooltip" href="#" data-darktooltip="' . esc_html( $const['text'] ) . '"><span style="display:none; visibility:hidden">' . $const['text'] . '</span><span class="' . implode( ' ', $css_classes ) . '"></span></a>';
+					return '<a class="tooltip" href="#" data-darktooltip="' . PHP_Helper::escape_tooltip_attribute( \esc_html( $const['text'] ) ) . '"><span style="display:none; visibility:hidden">' . $const['text'] . '</span><span class="' . implode( ' ', $css_classes ) . '"></span></a>';
 				case 'crtd':
 					return $item['created_on']
 						? DateTime_Formatter_Helper::get_formatted_date_time( $item['created_on'], 'datetime', true, true )
@@ -632,7 +675,7 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 						// Additional user info tooltip.
 						$tooltip = User_Utils::get_tooltip_user_content( $user );
 
-						$uhtml = '<a class="tooltip" data-darktooltip="' . \esc_attr( $tooltip ) . '" data-user="' . \esc_attr( $user->user_login ) . '" href="' . \esc_url( $user_edit_link ) . '" target="_blank">' . \esc_html( $display_name ) . '</a>';
+						$uhtml = '<a class="tooltip" data-darktooltip="' . PHP_Helper::escape_tooltip_attribute( $tooltip ) . '" data-user="' . \esc_attr( $user->user_login ) . '" href="' . \esc_url( $user_edit_link ) . '" target="_blank">' . \esc_html( $display_name ) . '</a>';
 
 
 						$roles = User_Utils::get_roles_label( $item['user_roles'] );
@@ -643,7 +686,7 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 					} elseif ( 'Website Visitor' === $username || 'Unregistered user' === $username ) {
 						$uhtml = '<i style="display: inline-block;width: 65%;">' . __( 'Unregistered user', 'wp-security-audit-log' ) . '</i>';
 					} elseif ( isset( $username ) && ! empty( $username ) ) {
-						$uhtml = '<i style="display: inline-block;width: 65%;">' . $username . '</i>';
+						$uhtml = '<i style="display: inline-block;width: 65%;">' . \esc_html( $username ) . '</i>';
 						if ( isset( $item['user_id'] ) && $item['user_id'] ) {
 							$uhtml .= '<div>' . __( 'Deleted user', 'wp-security-audit-log' ) . '</div>';
 						}
@@ -697,10 +740,10 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 					$link = \esc_url( 'https://whatismyipaddress.com/ip/' . $scip . '?utm_source=plugin&utm_medium=referral&utm_campaign=wsal' );
 
 					if ( \class_exists( 'WSAL_SearchExtension' ) ) {
-						$tooltip = \esc_attr__( 'Show me all activity originating from this IP Address', 'wp-security-audit-log' );
+						$tooltip = \esc_html__( 'Show me all activity originating from this IP Address', 'wp-security-audit-log' );
 
 						if ( count( $oips ) < 2 ) {
-							return "<a class='search-ip' data-darktooltip='$tooltip' data-ip='" . \esc_attr( $scip ) . "' target='_blank' href='" . \esc_url( $link ) . "'>" . \esc_html( $scip ) . '</a>';
+							return "<a class='search-ip' data-darktooltip='" . PHP_Helper::escape_tooltip_attribute( $tooltip ) . "' data-ip='" . \esc_attr( $scip ) . "' target='_blank' href='" . \esc_url( $link ) . "'>" . \esc_html( $scip ) . '</a>';
 						}
 					} elseif ( count( $oips ) < 2 ) {
 						return "<a target='_blank' href='" . \esc_url( $link ) . "'>" . \esc_html( $scip ) . '</a>';
@@ -708,9 +751,9 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 
 					// If there are many IPs...
 					if ( \class_exists( 'WSAL_SearchExtension' ) ) {
-						$tooltip = \esc_attr__( 'Show me all activity originating from this IP Address', 'wp-security-audit-log' );
+						$tooltip = \esc_html__( 'Show me all activity originating from this IP Address', 'wp-security-audit-log' );
 
-						$html = "<a class='search-ip' data-darktooltip='$tooltip' data-ip='" . \esc_attr( $scip ) . "' target='_blank' href='" . \esc_url( 'https://whatismyipaddress.com/ip/' . $scip ) . "'>" . \esc_html( $scip ) . '</a> <a href="javascript:;" onclick="jQuery(this).hide().next().show();">(more&hellip;)</a><div style="display: none;">';
+						$html = "<a class='search-ip' data-darktooltip='" . PHP_Helper::escape_tooltip_attribute( $tooltip ) . "' data-ip='" . \esc_attr( $scip ) . "' target='_blank' href='" . \esc_url( 'https://whatismyipaddress.com/ip/' . $scip ) . "'>" . \esc_html( $scip ) . '</a> <a href="javascript:;" onclick="jQuery(this).hide().next().show();">(more&hellip;)</a><div style="display: none;">';
 
 						foreach ( $oips as $ip ) {
 							if ( $scip !== $ip ) {
@@ -760,9 +803,9 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 						\admin_url( 'admin-ajax.php' )
 					);
 
-					$tooltip = \esc_attr__( 'View all details of this change', 'wp-security-audit-log' );
+					$tooltip = \esc_html__( 'View all details of this change', 'wp-security-audit-log' );
 
-					$btns = '<a class="more-info button button-secondary data-event-inspector-link" data-darktooltip="' . $tooltip . '" data-inspector-active-text="' . \esc_attr__( 'Close inspector.', 'wp-security-audit-log' ) . '" title="' . \esc_attr__( 'Event data inspector', 'wp-security-audit-log' ) . '" href="' . \esc_url( $url ) . '">' . \esc_html__( 'More details...', 'wp-security-audit-log' ) . '</a>';
+					$btns = '<a class="more-info button button-secondary data-event-inspector-link" data-darktooltip="' . PHP_Helper::escape_tooltip_attribute( $tooltip ) . '" data-inspector-active-text="' . \esc_attr__( 'Close inspector.', 'wp-security-audit-log' ) . '" title="' . \esc_attr__( 'Event data inspector', 'wp-security-audit-log' ) . '" href="' . \esc_url( $url ) . '">' . \esc_html__( 'More details...', 'wp-security-audit-log' ) . '</a>';
 
 
 					// @free:start
@@ -820,6 +863,7 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 		 * Returns an associative array containing the bulk actions.
 		 *
 		 * @since 4.6.0
+		 * @since 5.6.8 - Uses Licensing_Factory for the free plan check.
 		 *
 		 * @return array
 		 */
@@ -1176,10 +1220,13 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 		/**
 		 * Alters the search query.
 		 *
-		 * @param array $query      - The current search query.
-		 * @param array $connection - The connection (not in use).
+		 * @param array      $query      - The current search query.
+		 * @param \wpdb|null $connection - The connection (not in use).
+		 *
+		 * @return array $query - Search query conditions.
 		 *
 		 * @since 4.6.0
+		 * @since 5.6.7 - Uses the Free-edition query when Premium search is unavailable.
 		 */
 		public function search( $query, $connection = null ): array {
 			global $wpdb;
@@ -1188,12 +1235,15 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 			$search_string = \sanitize_text_field( \wp_unslash( $_GET['s'] ?? '' ) );
 
 			if ( '' !== $search_string ) {
-				// @free:start
-				$column_names = $this->table::get_fields();
-				unset( $column_names['user_roles'] );
-				unset( $column_names['severity'] );
-				unset( $column_names['object'] );
-				// @free:end
+				$column_names                = $this->table::get_fields();
+				$is_premium_search_available = self::is_premium_search_available();
+
+				if ( ! $is_premium_search_available ) {
+					unset( $column_names['user_roles'] );
+					unset( $column_names['severity'] );
+					unset( $column_names['object'] );
+				}
+
 				unset( $column_names['created_on'] );
 				unset( $column_names['site_id'] );
 
@@ -1205,15 +1255,15 @@ if ( ! class_exists( '\WSAL\ListAdminEvents\List_Events' ) ) {
 
 				$query['OR'] = $search;
 
-				// @free:start
-				$query['OR'][] = array(
-					$this->table::get_table_name( self::$wsal_db ) . '.id IN (
-					SELECT DISTINCT occurrence_id
-						FROM ' . Metadata_Entity::get_table_name( self::$wsal_db ) . '
-						WHERE value LIKE %s
-					)' => '%' . $wpdb->esc_like( $search_string ) . '%',
-				);
-				// @free:end
+				if ( ! $is_premium_search_available ) {
+					$query['OR'][] = array(
+						$this->table::get_table_name( self::$wsal_db ) . '.id IN (
+						SELECT DISTINCT occurrence_id
+							FROM ' . Metadata_Entity::get_table_name( self::$wsal_db ) . '
+							WHERE value LIKE %s
+						)' => '%' . $wpdb->esc_like( $search_string ) . '%',
+					);
+				}
 			}
 
 			return $query;

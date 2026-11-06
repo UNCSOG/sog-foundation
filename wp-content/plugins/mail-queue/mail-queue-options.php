@@ -62,11 +62,10 @@ function wdm_wpma_add_testmail_action() {
 add_action('admin_post_wdm_wpma_add_testmail', 'wdm_wpma_add_testmail_action');
 
 function wdm_wpma_settings_page_assets () {
-    global $wdm_wpma_version;
     $screen = get_current_screen();
     if ( preg_match( '#wdm_wpma_mail_queue#', $screen->base ) ) {
-        wp_enqueue_style( 'wdm_wpma_style', plugins_url( 'assets/css/admin.css', __FILE__ ), /*deps*/array(), /*ver*/$wdm_wpma_version );
-        wp_enqueue_script( 'wdm_wpma_script', plugins_url( 'assets/js/wdm-wpma-admin.js', __FILE__ ), /*deps*/array( 'jquery' ), /*ver*/$wdm_wpma_version, /*in_footer*/true );
+        wp_enqueue_style( 'wdm_wpma_style', plugins_url( 'assets/css/admin.css', __FILE__ ), /*deps*/array(), /*ver*/WDM_WPMA_VERSION );
+        wp_enqueue_script( 'wdm_wpma_script', plugins_url( 'assets/js/wdm-wpma-admin.js', __FILE__ ), /*deps*/array( 'jquery' ), /*ver*/WDM_WPMA_VERSION, /*in_footer*/true );
 		wp_add_inline_script( 'wdm_wpma_script', wdm_wpma_settings_page_inline_script(), 'before' );
     }
 }
@@ -1063,6 +1062,132 @@ function wdm_wpma_render_option_pause_on_alert() {
     }
 }
 
+
+
+
+
+/* ***************************************************************
+Outdated-install notice
+**************************************************************** */
+
+// Reads the update state WP already has — no HTTP, no cache of our own.
+// Core refreshes the update_plugins transient twice daily; an entry in its
+// ->response means an update is available and carries the new version.
+// The version_compare() guard covers the window right after an update, where
+// the transient can still hold a stale entry for the version now installed.
+function wdm_wpma_get_available_update() {
+    $updates = get_site_transient('update_plugins');
+    if ( ! $updates || empty($updates->response[ WDM_WPMA_BASENAME ]) ) { return null; }
+
+    $info = $updates->response[ WDM_WPMA_BASENAME ];
+    if ( empty($info->new_version) ) { return null; }
+    if ( ! version_compare($info->new_version, WDM_WPMA_VERSION, '>') ) { return null; }
+
+    return array( 'new_version' => (string) $info->new_version );
+}
+
+// How far behind the install is, from the first two version components.
+// Version numbers are the only severity signal available: the wp.org update
+// API carries no security flag, so nothing here tries to infer one.
+function wdm_wpma_update_tier( $new_version ) {
+    $new = array_map('intval', explode('.', $new_version));
+    $cur = array_map('intval', explode('.', WDM_WPMA_VERSION));
+
+    $new_major = isset($new[0]) ? $new[0] : 0;
+    $cur_major = isset($cur[0]) ? $cur[0] : 0;
+    if ($new_major > $cur_major) { return 'major'; }
+
+    $new_minor = isset($new[1]) ? $new[1] : 0;
+    $cur_minor = isset($cur[1]) ? $cur[1] : 0;
+    if ($new_major == $cur_major && $new_minor > $cur_minor) { return 'minor'; }
+
+    return 'patch';
+}
+
+// Dismissal is stored per user as the dismissed version string, so the notice
+// comes back by itself on the next release instead of staying hidden forever.
+function wdm_wpma_update_notice_is_dismissed( $new_version ) {
+    $dismissed = get_user_meta( get_current_user_id(), 'wdm_wpma_update_notice_dismissed', true );
+    return is_string($dismissed) && $dismissed === $new_version;
+}
+
+function wdm_wpma_dismiss_update_notice_action() {
+    if ( ! current_user_can('update_plugins') ) {
+        wp_die( 'Sorry, you are not allowed to access this page.' );
+    }
+
+    check_admin_referer( 'wdm_wpma_dismiss_update_notice' );
+
+    $version = isset($_GET['version']) ? sanitize_text_field( wp_unslash($_GET['version']) ) : '';
+    if ($version) {
+        update_user_meta( get_current_user_id(), 'wdm_wpma_update_notice_dismissed', $version );
+    }
+
+    $back = wp_get_referer();
+    wp_safe_redirect( $back ? $back : admin_url() );
+    exit;
+}
+add_action('admin_post_wdm_wpma_dismiss_update_notice', 'wdm_wpma_dismiss_update_notice_action');
+
+// Escalation ladder. A patch behind stays silent globally — core's own update
+// bubble covers that — but still shows on the plugin's own pages. Anything
+// further behind is loud on every admin page, because this plugin sits in the
+// path of every mail the site sends, password resets included.
+function wdm_wpma_render_update_notice() {
+    if ( ! current_user_can('update_plugins') ) { return; }
+
+    $update = wdm_wpma_get_available_update();
+    if ( ! $update ) { return; }
+
+    $new_version = $update['new_version'];
+    $tier        = wdm_wpma_update_tier( $new_version );
+
+    $screen    = function_exists('get_current_screen') ? get_current_screen() : null;
+    $on_plugin_page = $screen && preg_match('#wdm_wpma_mail_queue#', $screen->base);
+
+    // Plugin pages always show it (own screen, no dismissal); elsewhere the
+    // ladder decides, and a dismissed version stays hidden until the next one.
+    if ( ! $on_plugin_page ) {
+        if ($tier == 'patch') { return; }
+        if ( wdm_wpma_update_notice_is_dismissed($new_version) ) { return; }
+    }
+
+    if ($tier == 'major') {
+        $class = 'notice notice-error';
+    } else if ($tier == 'minor') {
+        $class = 'notice notice-warning';
+    } else {
+        $class = 'notice notice-info';
+    }
+
+    $update_url  = wp_nonce_url(
+        self_admin_url('update.php?action=upgrade-plugin&plugin='.WDM_WPMA_BASENAME),
+        'upgrade-plugin_'.WDM_WPMA_BASENAME
+    );
+    $plugins_url = self_admin_url('plugins.php?plugin_status=upgrade');
+
+    $notice  = '<div class="'.esc_attr($class).'">';
+    $notice .=   '<p><b>A new version of Mail Queue is available.</b></p>';
+    $notice .=   '<p>You are running version '.esc_html(WDM_WPMA_VERSION).', version '.esc_html($new_version).' is available. ';
+    $notice .=     'This plugin handles every email your site sends, including password resets &mdash; please update.</p>';
+    $notice .=   '<p>';
+    $notice .=     '<a href="'.esc_url($update_url).'">Update now</a>';
+    $notice .=     ' &nbsp;|&nbsp; <a href="'.esc_url($plugins_url).'">View on the Plugins screen</a>';
+
+    if ( ! $on_plugin_page ) {
+        $dismiss_url = wp_nonce_url(
+            admin_url('admin-post.php?action=wdm_wpma_dismiss_update_notice&version='.rawurlencode($new_version)),
+            'wdm_wpma_dismiss_update_notice'
+        );
+        $notice .= ' &nbsp;|&nbsp; <a href="'.esc_url($dismiss_url).'">Don\'t remind me again for version '.esc_html($new_version).'</a>';
+    }
+
+    $notice .=   '</p>';
+    $notice .= '</div>';
+
+    echo $notice;
+}
+add_action('admin_notices', 'wdm_wpma_render_update_notice');
 
 
 

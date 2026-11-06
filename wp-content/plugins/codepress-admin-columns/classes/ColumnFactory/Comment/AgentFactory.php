@@ -6,12 +6,12 @@ namespace AC\ColumnFactory\Comment;
 
 use AC\Column\BaseColumnFactory;
 use AC\Formatter\Comment\Property;
+use AC\Formatter\EscapeHtml;
 use AC\FormatterCollection;
 use AC\Setting\Config;
 
 class AgentFactory extends BaseColumnFactory
 {
-
     public function get_label(): string
     {
         return __('Agent', 'codepress-admin-columns');
@@ -26,6 +26,7 @@ class AgentFactory extends BaseColumnFactory
     {
         $formatters = parent::get_formatters($config);
         $formatters->add(new Property('comment_agent'));
+        $formatters->add(new EscapeHtml());
 
         return $formatters;
     }

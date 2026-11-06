@@ -1,10 +1,10 @@
 === Admin Columns ===
 Contributors: codepress, tschutter, davidmosterd, engelen, dungengronovius
 Tags: columns, admin columns, custom fields, list table, woocommerce
-Requires at least: 5.9
-Tested up to: 7.0
+Requires at least: 6.2
+Tested up to: 7.1.3
 Requires PHP: 7.4
-Stable tag: 7.0.19
+Stable tag: 7.1.8
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -198,10 +198,16 @@ Head to Settings > Admin Columns and start customizing your columns. Check out t
 
 == Changelog ==
 
-= 7.0.19 =
-Release Date: May 29th, 2026
+= 7.1.8 =
+Release Date: October 27th, 2026
 
-* [Fixed] Hardened custom field value deserialization to improve validation of serialized data handling.
+* [Fixed] A comment's user agent could inject HTML into the Comments table.
+
+= 7.1.7 =
+Release Date: October 6th, 2026
+
+* [Fixed] The value modal now sanitizes its content, like the table does.
+* [Fixed] PHP 8.4 and newer showed deprecation notices.
 
 [See changelog for all versions](https://github.com/codepress/admin-columns/blob/main/changelog.txt).
 

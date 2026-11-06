@@ -18,13 +18,13 @@ msgstr ""
 msgid "Other"
 msgstr "Sonstige"
 
-#: classes/ListAdminEvents/class-list-events.php:1151
-#: classes/ListAdminEvents/class-list-events.php:1155
-#: classes/MainWPAddon/class-mainwp-helper.php:131
+#: classes/ListAdminEvents/class-list-events.php:1195
+#: classes/ListAdminEvents/class-list-events.php:1199
+#: classes/MainWPAddon/class-mainwp-helper.php:132
 msgid "All Sites"
 msgstr "Alle Websites des Netzwerks"
 
-#: classes/Views/ToggleAlerts.php:268
+#: classes/Views/ToggleAlerts.php:271
 msgid "Code"
 msgstr "Code"
 
@@ -34,7 +34,7 @@ msgstr "Code"
 msgid "Type"
 msgstr "Typ"
 
-#: classes/ListAdminEvents/class-list-events.php:277
+#: classes/ListAdminEvents/class-list-events.php:315
 #: classes/notification/class-notification-helper.php:170
 #: classes/PMPAddon/class-pmp-addon-member-edit-panel.php:142
 #: classes/WPSensors/class-yoast-seo-sensor.php:1573
@@ -50,13 +50,13 @@ msgstr "Benutzername"
 msgid "Source IP"
 msgstr "Quell-IP"
 
-#: classes/ListAdminEvents/class-list-events.php:286
-#: classes/ListAdminEvents/class-list-events.php:293
+#: classes/ListAdminEvents/class-list-events.php:324
+#: classes/ListAdminEvents/class-list-events.php:331
 #: classes/notification/class-notification-helper.php:182
 msgid "Site"
 msgstr "Website"
 
-#: classes/ListAdminEvents/class-list-events.php:297
+#: classes/ListAdminEvents/class-list-events.php:335
 #: classes/PMPAddon/class-pmp-addon-member-edit-panel.php:145
 msgid "Message"
 msgstr "Benachrichtigung"
@@ -69,19 +69,19 @@ msgstr "Unbekannter Fehlercode."
 #: classes/Controllers/class-constants.php:142
 #: classes/Controllers/class-constants.php:365
 #: classes/Helpers/class-user-utils.php:255
-#: classes/ListAdminEvents/class-list-events.php:616
-#: classes/WPSensors/class-wp-system-sensor.php:488
+#: classes/ListAdminEvents/class-list-events.php:659
 #: classes/WPSensors/class-wp-system-sensor.php:489
+#: classes/WPSensors/class-wp-system-sensor.php:490
 #: classes/WPSensors/Helpers/class-learndash-helper.php:747
 #: classes/WPSensors/Helpers/class-wp-ai-connectors-helper.php:224
 #: classes/WPSensors/Helpers/class-wp-ai-connectors-helper.php:228
 msgid "Unknown"
 msgstr "Unbekannt"
 
-#: classes/Controllers/class-alert-manager.php:1405
-#: classes/ListAdminEvents/class-list-events.php:651
+#: classes/Controllers/class-alert-manager.php:1407
+#: classes/ListAdminEvents/class-list-events.php:694
+#: classes/Migration/class-migration.php:831
 #: classes/Migration/class-migration.php:836
-#: classes/Migration/class-migration.php:841
 #: classes/notification/class-notification-template.php:1960
 #: classes/notification/class-notification-template.php:1977
 #: classes/notification/class-notification-template.php:1999
@@ -92,15 +92,15 @@ msgstr "System"
 
 #: classes/WPSensors/class-woocommerce-sensor-helper.php:290
 #: classes/WPSensors/class-woocommerce-sensor-helper.php:298
-#: classes/WPSensors/class-wp-content-sensor.php:1456
-#: classes/WPSensors/class-wp-content-sensor.php:1464
+#: classes/WPSensors/class-wp-content-sensor.php:1474
+#: classes/WPSensors/class-wp-content-sensor.php:1482
 msgid "Password Protected"
 msgstr "Kennwortgeschützt"
 
 #: classes/WPSensors/class-woocommerce-sensor-helper.php:292
 #: classes/WPSensors/class-woocommerce-sensor-helper.php:300
-#: classes/WPSensors/class-wp-content-sensor.php:1460
-#: classes/WPSensors/class-wp-content-sensor.php:1468
+#: classes/WPSensors/class-wp-content-sensor.php:1478
+#: classes/WPSensors/class-wp-content-sensor.php:1486
 msgid "Public"
 msgstr "Öffentlich"
 
@@ -108,42 +108,43 @@ msgstr "Öffentlich"
 #: classes/WPSensors/class-woocommerce-sensor-helper.php:302
 #: classes/WPSensors/class-woocommerce-sensor.php:483
 #: classes/WPSensors/class-woocommerce-sensor.php:547
-#: classes/WPSensors/class-wp-content-sensor.php:1458
-#: classes/WPSensors/class-wp-content-sensor.php:1466
+#: classes/WPSensors/class-wp-content-sensor.php:1476
+#: classes/WPSensors/class-wp-content-sensor.php:1484
 msgid "Private"
 msgstr "Nicht öffentlich"
 
-#: classes/Views/Settings.php:1226
+#: classes/Views/Settings.php:1274
 msgid "Learn More"
 msgstr "Mehr erfahren"
 
-#: classes/notification/class-notifications.php:722
-#: classes/notification/class-notifications.php:776
-#: classes/notification/class-notifications.php:1193
-#: classes/notification/class-notifications.php:1440
-#: classes/notification/class-notifications.php:1651
-#: classes/Views/AuditLog.php:301
-#: classes/Views/Settings.php:346
-#: classes/Views/ToggleAlerts.php:139
+#: classes/notification/class-notifications.php:741
+#: classes/notification/class-notifications.php:799
+#: classes/notification/class-notifications.php:1218
+#: classes/notification/class-notifications.php:1473
+#: classes/notification/class-notifications.php:1684
+#: classes/Views/AuditLog.php:306
+#: classes/Views/Settings.php:376
+#: classes/Views/Settings.php:2059
+#: classes/Views/ToggleAlerts.php:142
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Du hast nicht genügend Rechte, um diese Seite anzuschauen."
 
-#: classes/Views/Help.php:76
-#: classes/Views/Help.php:128
+#: classes/Views/Help.php:77
+#: classes/Views/Help.php:129
 msgid "Help"
 msgstr "Hilfe"
 
-#: classes/Views/Help.php:227
+#: classes/Views/Help.php:228
 msgid "Plugin Documentation"
 msgstr "Dokumentation zum Plugin"
 
-#: classes/Views/Settings.php:362
-#: classes/Views/ToggleAlerts.php:151
+#: classes/Views/Settings.php:392
+#: classes/Views/ToggleAlerts.php:154
 msgid "Settings have been saved."
 msgstr "Die Einstellungen wurden gesichert."
 
-#: classes/Views/Settings.php:369
-#: classes/Views/ToggleAlerts.php:157
+#: classes/Views/Settings.php:399
+#: classes/Views/ToggleAlerts.php:160
 msgid "Error: "
 msgstr "Fehler:"
 
@@ -160,14 +161,14 @@ msgid "Version"
 msgstr "Version"
 
 #: classes/WPSensors/class-mainwp-server-sensor.php:840
-#: classes/WPSensors/Helpers/class-wp-plugins-themes-helper.php:218
-#: classes/WPSensors/Helpers/class-wp-plugins-themes-helper.php:233
+#: classes/WPSensors/Helpers/class-wp-plugins-themes-helper.php:220
+#: classes/WPSensors/Helpers/class-wp-plugins-themes-helper.php:235
 msgid "Active"
 msgstr "Aktiv"
 
 #: classes/Free/assets/nav-bar.php:296
-#: classes/Views/Settings.php:183
-#: classes/Views/Settings.php:197
+#: classes/Views/Settings.php:207
+#: classes/Views/Settings.php:221
 #: classes/WPSensors/Helpers/class-gravityforms-helper.php:196
 msgid "Settings"
 msgstr "Einstellungen"
@@ -184,19 +185,19 @@ msgid "None"
 msgstr "Keine"
 
 #: classes/Helpers/class-widget-manager.php:90
-#: classes/Views/ToggleAlerts.php:245
-#: classes/Views/ToggleAlerts.php:270
+#: classes/Views/ToggleAlerts.php:248
+#: classes/Views/ToggleAlerts.php:273
 msgid "Description"
 msgstr "Beschreibung"
 
-#: classes/Controllers/class-alert-manager.php:1404
+#: classes/Controllers/class-alert-manager.php:1406
 #: classes/Helpers/class-widget-manager.php:87
-#: classes/ListAdminEvents/class-list-events.php:278
+#: classes/ListAdminEvents/class-list-events.php:316
 #: defaults.php:1812
 msgid "User"
 msgstr "Benutzer"
 
-#: classes/notification/class-notifications.php:1140
+#: classes/notification/class-notifications.php:1163
 msgid "User logs in"
 msgstr "Ein Benutzer hat sich angemeldet."
 
@@ -224,7 +225,7 @@ msgstr "Ein Benutzer hat eine neue Kategorie erstellt."
 msgid "User deleted category"
 msgstr "Ein Benutzer hat eine Kategorie gelöscht."
 
-#: classes/Views/ToggleAlerts.php:295
+#: classes/Views/ToggleAlerts.php:298
 #: defaults.php:1594
 msgid "Pages"
 msgstr "Seiten"
@@ -421,7 +422,7 @@ msgstr "Die Standard-Benutzerrolle für neue Benutzer wurde geändert."
 msgid "WordPress Administrator Notification email changed"
 msgstr "Die WordPress Einstellung zur E-Mail-Adresse zur Benachrichtigung von Administratoren wurde geändert."
 
-#: classes/notification/class-notifications.php:1125
+#: classes/notification/class-notifications.php:1148
 #: defaults.php:3044
 msgid "WordPress was updated"
 msgstr "WordPress wurde aktualisiert."
@@ -446,7 +447,7 @@ msgstr "Einem Benutzer wurden Super-Administrator-Rechte entzogen."
 msgid "Existing user added to a site"
 msgstr "Ein bestehender Benutzer wurde einer Website bzw. Seite des Netzwerks hinzugefügt."
 
-#: classes/notification/class-notifications.php:1157
+#: classes/notification/class-notifications.php:1180
 #: defaults.php:2163
 msgid "User removed from site"
 msgstr "Ein Benutzer wurde aus einer Website bzw. Seite des Netzwerks entfernt."
@@ -475,12 +476,12 @@ msgstr "Eine Website bzw. Seite des Netzwerks wurde deaktiviert."
 msgid "Existing site deleted from network"
 msgstr "Eine bestehende Website bzw. Seite des Netzwerks wurde gelöscht."
 
-#: classes/notification/class-notifications.php:1159
+#: classes/notification/class-notifications.php:1182
 #: defaults.php:2498
 msgid "Activated theme on network"
 msgstr "Ein Theme wurde netzwerkweit aktiviert."
 
-#: classes/notification/class-notifications.php:1160
+#: classes/notification/class-notifications.php:1183
 #: defaults.php:2511
 msgid "Deactivated theme from network"
 msgstr "Ein Theme wurde netzwerkweit deaktiviert."
@@ -539,219 +540,219 @@ msgstr ""
 msgid "Contact us"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1328
+#: classes/Controllers/class-alert-manager.php:1330
 msgid "Login"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1329
+#: classes/Controllers/class-alert-manager.php:1331
 msgid "Logout"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1330
-#: classes/Views/AuditLog.php:727
+#: classes/Controllers/class-alert-manager.php:1332
+#: classes/Views/AuditLog.php:756
 msgid "Installed"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1331
+#: classes/Controllers/class-alert-manager.php:1333
 #: classes/WPSensors/class-redirection-sensor.php:327
 #: classes/WPSensors/class-redirection-sensor.php:397
 msgid "Activated"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1332
+#: classes/Controllers/class-alert-manager.php:1334
 #: classes/WPSensors/class-redirection-sensor.php:327
 #: classes/WPSensors/class-redirection-sensor.php:397
 msgid "Deactivated"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1333
+#: classes/Controllers/class-alert-manager.php:1335
 msgid "Uninstalled"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1334
+#: classes/Controllers/class-alert-manager.php:1336
 msgid "Updated"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1335
+#: classes/Controllers/class-alert-manager.php:1337
 msgid "Created"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1336
+#: classes/Controllers/class-alert-manager.php:1338
 msgid "Modified"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1337
+#: classes/Controllers/class-alert-manager.php:1339
 msgid "Deleted"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1338
+#: classes/Controllers/class-alert-manager.php:1340
 msgid "Assigned"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1339
+#: classes/Controllers/class-alert-manager.php:1341
 msgid "Published"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1340
+#: classes/Controllers/class-alert-manager.php:1342
 msgid "Approved"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1341
+#: classes/Controllers/class-alert-manager.php:1343
 msgid "Unapproved"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1342
+#: classes/Controllers/class-alert-manager.php:1344
 #: classes/WPSensors/class-woocommerce-sensor-helper.php:1145
 #: classes/WPSensors/class-woocommerce-sensor-helper.php:1146
 msgid "Enabled"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1343
-#: classes/Helpers/class-plugin-settings-helper.php:311
+#: classes/Controllers/class-alert-manager.php:1345
+#: classes/Helpers/class-plugin-settings-helper.php:312
 #: classes/WPSensors/class-woocommerce-sensor-helper.php:1145
 #: classes/WPSensors/class-woocommerce-sensor-helper.php:1146
 #: classes/WPSensors/Helpers/class-paid-memberships-pro-helper.php:267
 msgid "Disabled"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1344
+#: classes/Controllers/class-alert-manager.php:1346
 msgid "Added"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1345
+#: classes/Controllers/class-alert-manager.php:1347
 msgid "Failed Login"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1346
+#: classes/Controllers/class-alert-manager.php:1348
 msgid "Blocked"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1347
+#: classes/Controllers/class-alert-manager.php:1349
 msgid "Uploaded"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1348
+#: classes/Controllers/class-alert-manager.php:1350
 msgid "Restored"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1349
+#: classes/Controllers/class-alert-manager.php:1351
 msgid "Opened"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1350
+#: classes/Controllers/class-alert-manager.php:1352
 msgid "Viewed"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1351
+#: classes/Controllers/class-alert-manager.php:1353
 msgid "Started"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1352
+#: classes/Controllers/class-alert-manager.php:1354
 msgid "Stopped"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1353
+#: classes/Controllers/class-alert-manager.php:1355
 msgid "Removed"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1354
+#: classes/Controllers/class-alert-manager.php:1356
 msgid "Unblocked"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1355
+#: classes/Controllers/class-alert-manager.php:1357
 msgid "Renamed"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1356
+#: classes/Controllers/class-alert-manager.php:1358
 msgid "Duplicated"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1357
+#: classes/Controllers/class-alert-manager.php:1359
 #: classes/WPSensors/Helpers/class-gravityforms-helper.php:146
 msgid "Submitted"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1358
+#: classes/Controllers/class-alert-manager.php:1360
 msgid "Revoked"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1359
+#: classes/Controllers/class-alert-manager.php:1361
 msgid "Sent"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1360
+#: classes/Controllers/class-alert-manager.php:1362
 msgid "Executed"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1361
+#: classes/Controllers/class-alert-manager.php:1363
 #: classes/WPSensors/Helpers/class-mainwp-server-helper.php:70
 msgid "Failed"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1362
+#: classes/Controllers/class-alert-manager.php:1364
 msgid "Denied"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1363
+#: classes/Controllers/class-alert-manager.php:1365
 msgid "Available"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1384
+#: classes/Controllers/class-alert-manager.php:1386
 msgid "unknown type"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1406
-#: classes/ListAdminEvents/class-list-events.php:640
+#: classes/Controllers/class-alert-manager.php:1408
+#: classes/ListAdminEvents/class-list-events.php:683
 #: defaults.php:2295
 #: defaults.php:2310
 msgid "Plugin"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1407
+#: classes/Controllers/class-alert-manager.php:1409
 msgid "Database"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1408
+#: classes/Controllers/class-alert-manager.php:1410
 #: defaults.php:985
 msgid "Post"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1409
+#: classes/Controllers/class-alert-manager.php:1411
 msgid "File"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1410
+#: classes/Controllers/class-alert-manager.php:1412
 msgid "Tag"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1411
-#: classes/Writers/class-html-writer.php:477
+#: classes/Controllers/class-alert-manager.php:1413
+#: classes/Writers/class-html-writer.php:518
 #: defaults.php:79
 msgid "Comment"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1412
+#: classes/Controllers/class-alert-manager.php:1414
 msgid "Setting"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1413
+#: classes/Controllers/class-alert-manager.php:1415
 msgid "System Setting"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1414
+#: classes/Controllers/class-alert-manager.php:1416
 msgid "Cron Jobs"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1415
+#: classes/Controllers/class-alert-manager.php:1417
 msgid "MainWP Network"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1416
+#: classes/Controllers/class-alert-manager.php:1418
 #: classes/WPSensors/Helpers/class-mainwp-server-helper.php:49
 msgid "MainWP"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1417
+#: classes/Controllers/class-alert-manager.php:1419
 #: classes/WPSensors/Alerts/class-learndash-custom-alerts.php:232
 #: classes/WPSensors/Alerts/class-learndash-custom-alerts.php:248
 #: classes/WPSensors/Alerts/class-learndash-custom-alerts.php:265
@@ -771,57 +772,57 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1418
+#: classes/Controllers/class-alert-manager.php:1420
 msgid "Custom Field"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1419
+#: classes/Controllers/class-alert-manager.php:1421
 msgid "Widget"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1420
+#: classes/Controllers/class-alert-manager.php:1422
 msgid "Menu"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1421
+#: classes/Controllers/class-alert-manager.php:1423
 msgid "Theme"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1422
+#: classes/Controllers/class-alert-manager.php:1424
 msgid "Activity log"
 msgstr ""
 
 #. Plugin Name of the plugin
 #: wp-security-audit-log.php
-#: classes/Controllers/class-alert-manager.php:1423
+#: classes/Controllers/class-alert-manager.php:1425
 #: classes/FeedbackForm/class-feedback-form.php:180
 #: classes/MainWPAddon/class-mainwp-addon.php:146
 msgid "WP Activity Log"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1424
+#: classes/Controllers/class-alert-manager.php:1426
 msgid "Multisite Network"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1425
+#: classes/Controllers/class-alert-manager.php:1427
 msgid "IP Address"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1443
+#: classes/Controllers/class-alert-manager.php:1445
 msgid "unknown object"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1659
-#: classes/Views/ToggleAlerts.php:380
+#: classes/Controllers/class-alert-manager.php:1661
+#: classes/Views/ToggleAlerts.php:383
 msgid "Keep a log when a visitor registers a user on the website. Only enable this if you allow visitors to register as users on your website. User registration is disabled by default in WordPress."
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1660
-#: classes/Views/ToggleAlerts.php:422
+#: classes/Controllers/class-alert-manager.php:1662
+#: classes/Views/ToggleAlerts.php:425
 msgid "Keep a log of user log in activity on custom login forms (such as WooCommerce & membership plugins)"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1661
+#: classes/Controllers/class-alert-manager.php:1663
 #: classes/WPSensors/Helpers/class-woocommerce-helper.php:115
 msgid "Keep a log of visitor orders, stock changes and other public events?"
 msgstr ""
@@ -830,31 +831,31 @@ msgstr ""
 msgid "Alert message not found."
 msgstr ""
 
-#: classes/Controllers/class-alert.php:367
+#: classes/Controllers/class-alert.php:366
 msgid "Query params:"
 msgstr ""
 
-#: classes/Controllers/class-alert.php:577
+#: classes/Controllers/class-alert.php:576
 msgid "Revisions are not enabled. Enable revisions to view the content changes. Read more."
 msgstr ""
 
-#: classes/Controllers/class-alert.php:579
+#: classes/Controllers/class-alert.php:578
 #: classes/Controllers/class-constants.php:509
 #: defaults.php:133
 msgid "View the content changes"
 msgstr ""
 
 #. translators: 1 - mysqli error code, 2 - mysqli error message
-#: classes/Controllers/class-connection.php:286
+#: classes/Controllers/class-connection.php:302
 #, php-format
 msgid "Code %1$d: %2$s"
 msgstr ""
 
-#: classes/Controllers/class-connection.php:318
+#: classes/Controllers/class-connection.php:341
 msgid "There are connectivity issues with the database where the WordPress activity log is stored."
 msgstr ""
 
-#: classes/Controllers/class-connection.php:647
+#: classes/Controllers/class-connection.php:680
 msgid "External Storage"
 msgstr ""
 
@@ -1026,59 +1027,59 @@ msgstr ""
 msgid "View plugin information"
 msgstr ""
 
-#: classes/Controllers/class-cron-jobs.php:260
+#: classes/Controllers/class-cron-jobs.php:273
 msgid "Every 6 hours"
 msgstr ""
 
-#: classes/Controllers/class-cron-jobs.php:264
+#: classes/Controllers/class-cron-jobs.php:277
 msgid "Every 45 minutes"
 msgstr ""
 
-#: classes/Controllers/class-cron-jobs.php:268
+#: classes/Controllers/class-cron-jobs.php:281
 msgid "Every 30 minutes"
 msgstr ""
 
-#: classes/Controllers/class-cron-jobs.php:272
+#: classes/Controllers/class-cron-jobs.php:285
 msgid "Every 15 minutes"
 msgstr ""
 
-#: classes/Controllers/class-cron-jobs.php:276
+#: classes/Controllers/class-cron-jobs.php:289
 msgid "Every 10 minutes"
 msgstr ""
 
-#: classes/Controllers/class-cron-jobs.php:280
+#: classes/Controllers/class-cron-jobs.php:293
 msgid "Every 5 minutes"
 msgstr ""
 
-#: classes/Controllers/class-cron-jobs.php:284
+#: classes/Controllers/class-cron-jobs.php:297
 msgid "Every minute"
 msgstr ""
 
-#: classes/Controllers/class-cron-jobs.php:288
+#: classes/Controllers/class-cron-jobs.php:301
 msgid "Once monthly"
 msgstr ""
 
-#: classes/Controllers/class-cron-jobs.php:292
+#: classes/Controllers/class-cron-jobs.php:305
 msgid "Once quarterly"
 msgstr ""
 
-#: classes/Controllers/class-cron-jobs.php:324
+#: classes/Controllers/class-cron-jobs.php:337
 msgid "Only one cron at a time"
 msgstr ""
 
-#: classes/Controllers/class-cron-jobs.php:346
+#: classes/Controllers/class-cron-jobs.php:359
 msgid "Invalid cron job format"
 msgstr ""
 
 #: classes/Controllers/slack/class-slack.php:103
 #: classes/Controllers/twilio/class-twilio.php:121
-#: classes/notification/class-notifications.php:786
+#: classes/notification/class-notifications.php:809
 msgid "Nonce checking failed"
 msgstr ""
 
 #: classes/Controllers/slack/class-slack.php:106
 #: classes/Controllers/twilio/class-twilio.php:124
-#: classes/notification/class-notifications.php:789
+#: classes/notification/class-notifications.php:812
 msgid "Nonce is not provided"
 msgstr ""
 
@@ -1120,7 +1121,7 @@ msgid "Unsupported type \""
 msgstr ""
 
 #. Translators: 1: html that opens a link, 2: html that closes a link.
-#: classes/Entities/class-occurrences-entity.php:380
+#: classes/Entities/class-occurrences-entity.php:358
 #, php-format
 msgid "This type of activity / change is no longer monitored. You can create your own custom event IDs to keep a log of such change. Read more about custom events %1$shere%2$s."
 msgstr ""
@@ -1135,19 +1136,19 @@ msgid "Log viewer"
 msgstr ""
 
 #: classes/Free/assets/nav-bar.php:282
-#: classes/notification/class-notifications.php:387
-#: classes/notification/class-notifications.php:396
+#: classes/notification/class-notifications.php:397
+#: classes/notification/class-notifications.php:406
 msgid "Notifications"
 msgstr ""
 
 #: classes/Free/assets/nav-bar.php:310
-#: classes/Views/ToggleAlerts.php:37
-#: classes/Views/ToggleAlerts.php:51
+#: classes/Views/ToggleAlerts.php:38
+#: classes/Views/ToggleAlerts.php:52
 msgid "Enable/Disable Events"
 msgstr ""
 
 #: classes/Free/assets/nav-bar.php:324
-#: classes/Views/Help.php:142
+#: classes/Views/Help.php:143
 msgid "Help & Contact Us"
 msgstr ""
 
@@ -1155,47 +1156,47 @@ msgstr ""
 msgid "Unlock extra features with WP Activity Log Premium"
 msgstr ""
 
-#: classes/Free/assets/upgrade-to-premium.php:161
+#: classes/Free/assets/upgrade-to-premium.php:154
 msgid "Upgrade to Premium and benefit:"
 msgstr ""
 
-#: classes/Free/assets/upgrade-to-premium.php:165
+#: classes/Free/assets/upgrade-to-premium.php:158
 msgid "Quickly find what you need"
 msgstr ""
 
-#: classes/Free/assets/upgrade-to-premium.php:165
+#: classes/Free/assets/upgrade-to-premium.php:158
 msgid " with advanced search filters"
 msgstr ""
 
-#: classes/Free/assets/upgrade-to-premium.php:166
+#: classes/Free/assets/upgrade-to-premium.php:159
 msgid "Stay informed"
 msgstr ""
 
-#: classes/Free/assets/upgrade-to-premium.php:166
+#: classes/Free/assets/upgrade-to-premium.php:159
 msgid " with real-time email and SMS notifications"
 msgstr ""
 
-#: classes/Free/assets/upgrade-to-premium.php:167
+#: classes/Free/assets/upgrade-to-premium.php:160
 msgid "Monitor and manage user sessions"
 msgstr ""
 
-#: classes/Free/assets/upgrade-to-premium.php:167
+#: classes/Free/assets/upgrade-to-premium.php:160
 msgid " in real-time"
 msgstr ""
 
-#: classes/Free/assets/upgrade-to-premium.php:168
+#: classes/Free/assets/upgrade-to-premium.php:161
 msgid "Automate reporting"
 msgstr ""
 
-#: classes/Free/assets/upgrade-to-premium.php:168
+#: classes/Free/assets/upgrade-to-premium.php:161
 msgid " by creating and scheduling activity log reports"
 msgstr ""
 
-#: classes/Free/assets/upgrade-to-premium.php:169
+#: classes/Free/assets/upgrade-to-premium.php:162
 msgid "Seamlessly integrate"
 msgstr ""
 
-#: classes/Free/assets/upgrade-to-premium.php:169
+#: classes/Free/assets/upgrade-to-premium.php:162
 msgid " with Loggly, AWS CloudWatch, and other logging solutions"
 msgstr ""
 
@@ -1235,54 +1236,54 @@ msgstr ""
 msgid "Current memory usage: "
 msgstr ""
 
-#: classes/Helpers/class-notices.php:391
-#: classes/Helpers/class-notices.php:412
-#: classes/Helpers/class-notices.php:431
-#: classes/Helpers/class-notices.php:464
-#: classes/Helpers/class-notices.php:746
+#: classes/Helpers/class-notices.php:439
+#: classes/Helpers/class-notices.php:460
+#: classes/Helpers/class-notices.php:479
+#: classes/Helpers/class-notices.php:512
+#: classes/Helpers/class-notices.php:789
 #: classes/Writers/class-csv-writer.php:411
 msgid "nonce is not provided or incorrect"
 msgstr ""
 
-#: classes/Helpers/class-notices.php:470
-#: classes/Helpers/class-notices.php:494
+#: classes/Helpers/class-notices.php:518
+#: classes/Helpers/class-notices.php:542
 msgid "Failed to dismiss the survey. Please try again."
 msgstr ""
 
-#: classes/Helpers/class-notices.php:572
+#: classes/Helpers/class-notices.php:620
 msgid "Want to know what the state of WordPress security is in 2025?"
 msgstr ""
 
-#: classes/Helpers/class-notices.php:574
+#: classes/Helpers/class-notices.php:622
 msgid "Discover the latest insights in our 2025 WordPress Security Survey Report."
 msgstr ""
 
-#: classes/Helpers/class-notices.php:576
+#: classes/Helpers/class-notices.php:624
 msgid "Read the survey"
 msgstr ""
 
-#: classes/Helpers/class-notices.php:577
-#: classes/Helpers/class-notices.php:600
-#: classes/Helpers/class-notices.php:626
-#: classes/Helpers/class-notices.php:797
+#: classes/Helpers/class-notices.php:625
+#: classes/Helpers/class-notices.php:648
+#: classes/Helpers/class-notices.php:674
+#: classes/Helpers/class-notices.php:838
 msgid "Dismiss this notice."
 msgstr ""
 
-#: classes/Helpers/class-plugin-settings-helper.php:303
+#: classes/Helpers/class-plugin-settings-helper.php:304
 #: classes/WPSensors/class-learndash-sensor.php:373
 #: classes/WPSensors/Helpers/class-learndash-helper.php:221
 msgid "Not set"
 msgstr ""
 
-#: classes/Helpers/class-plugin-settings-helper.php:315
+#: classes/Helpers/class-plugin-settings-helper.php:316
 msgid "Custom Proxy IP Header"
 msgstr ""
 
-#: classes/Helpers/class-plugin-settings-helper.php:319
+#: classes/Helpers/class-plugin-settings-helper.php:320
 msgid "Selected Proxy IP Header"
 msgstr ""
 
-#: classes/Helpers/class-settings-helper.php:1181
+#: classes/Helpers/class-settings-helper.php:1232
 #: classes/WPSensors/class-wp-2fa-sensor.php:90
 #: classes/WPSensors/class-wp-2fa-sensor.php:91
 #: classes/WPSensors/class-wp-2fa-sensor.php:100
@@ -1294,17 +1295,17 @@ msgstr ""
 msgid "None provided"
 msgstr ""
 
-#: classes/Helpers/class-settings-helper.php:1921
-#: classes/Helpers/class-settings-helper.php:1939
-#: classes/Helpers/class-settings-helper.php:1955
-#: classes/Helpers/class-settings-helper.php:1956
+#: classes/Helpers/class-settings-helper.php:1972
+#: classes/Helpers/class-settings-helper.php:1990
+#: classes/Helpers/class-settings-helper.php:2006
+#: classes/Helpers/class-settings-helper.php:2007
 msgid "Delete events older than "
 msgstr ""
 
-#: classes/Helpers/class-settings-helper.php:1922
-#: classes/Helpers/class-settings-helper.php:1938
-#: classes/Views/class-setup-wizard.php:691
-#: classes/Views/Settings.php:1957
+#: classes/Helpers/class-settings-helper.php:1973
+#: classes/Helpers/class-settings-helper.php:1989
+#: classes/Views/class-setup-wizard.php:693
+#: classes/Views/Settings.php:2098
 msgid "Keep all data"
 msgstr ""
 
@@ -1333,24 +1334,25 @@ msgstr ""
 msgid "Nickname: "
 msgstr ""
 
-#: classes/Helpers/class-view-manager.php:147
+#: classes/Helpers/class-view-manager.php:139
 msgid "WP Activity Log requires Website File Changes Monitor 1.6.0. Please upgrade that plugin."
 msgstr ""
 
-#: classes/Helpers/class-view-manager.php:304
+#: classes/Helpers/class-view-manager.php:297
 msgid "Get Premium!"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:100
-#: classes/Views/Settings.php:233
-#: classes/Views/Settings.php:1891
-#: classes/Views/Settings.php:1913
+#: classes/Views/class-setup-wizard.php:101
+#: classes/Views/Settings.php:257
+#: classes/Views/Settings.php:330
+#: classes/Views/Settings.php:2001
+#: classes/Views/Settings.php:2023
 msgid "Access Denied."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:113
-#: classes/Views/Settings.php:246
-#: classes/Views/Settings.php:1881
+#: classes/Views/class-setup-wizard.php:114
+#: classes/Views/Settings.php:270
+#: classes/Views/Settings.php:1991
 msgid "Nonce verification failed."
 msgstr ""
 
@@ -1363,20 +1365,20 @@ msgid "No events found."
 msgstr ""
 
 #: classes/Helpers/class-widget-manager.php:88
-#: classes/ListAdminEvents/class-list-events.php:280
+#: classes/ListAdminEvents/class-list-events.php:318
 #: classes/notification/class-notification-helper.php:104
 #: classes/PMPAddon/class-pmp-addon-member-edit-panel.php:143
 msgid "Object"
 msgstr ""
 
 #: classes/Helpers/class-widget-manager.php:89
-#: classes/ListAdminEvents/class-list-events.php:281
+#: classes/ListAdminEvents/class-list-events.php:319
 #: classes/PMPAddon/class-pmp-addon-member-edit-panel.php:144
 msgid "Event Type"
 msgstr ""
 
-#: classes/Helpers/class-wp-helper.php:791
-#: classes/Helpers/class-wp-helper.php:803
+#: classes/Helpers/class-wp-helper.php:839
+#: classes/Helpers/class-wp-helper.php:851
 msgid "Unknown Site"
 msgstr ""
 
@@ -1398,89 +1400,89 @@ msgstr ""
 
 #: classes/Helpers/settings/class-settings-builder.php:828
 #: classes/Helpers/settings/class-settings-builder.php:857
-#: classes/Helpers/settings/class-settings-builder.php:2025
+#: classes/Helpers/settings/class-settings-builder.php:2028
 msgid "Upload"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:1827
-#: classes/Helpers/settings/class-settings-builder.php:1877
+#: classes/Helpers/settings/class-settings-builder.php:1829
+#: classes/Helpers/settings/class-settings-builder.php:1879
 msgid "Add Image"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:1882
+#: classes/Helpers/settings/class-settings-builder.php:1884
 msgid "Select"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2037
+#: classes/Helpers/settings/class-settings-builder.php:2040
 msgid "no-repeat"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2043
+#: classes/Helpers/settings/class-settings-builder.php:2046
 msgid "Tile"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2049
+#: classes/Helpers/settings/class-settings-builder.php:2052
 msgid "Tile Horizontally"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2055
+#: classes/Helpers/settings/class-settings-builder.php:2058
 msgid "Tile Vertically"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2066
+#: classes/Helpers/settings/class-settings-builder.php:2069
 msgid "Fixed"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2072
+#: classes/Helpers/settings/class-settings-builder.php:2075
 msgid "Scroll"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2078
+#: classes/Helpers/settings/class-settings-builder.php:2081
 msgid "Cover"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2089
+#: classes/Helpers/settings/class-settings-builder.php:2092
 msgid "Left"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2095
+#: classes/Helpers/settings/class-settings-builder.php:2098
 msgid "Right"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2101
-#: classes/Helpers/settings/class-settings-builder.php:2124
+#: classes/Helpers/settings/class-settings-builder.php:2104
+#: classes/Helpers/settings/class-settings-builder.php:2127
 msgid "Center"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2112
+#: classes/Helpers/settings/class-settings-builder.php:2115
 msgid "Top"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2118
+#: classes/Helpers/settings/class-settings-builder.php:2121
 msgid "Bottom"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2143
-#: classes/Views/Settings.php:886
-#: classes/Views/Settings.php:1270
-#: classes/Views/Settings.php:1291
-#: classes/Views/Settings.php:1312
-#: classes/Views/Settings.php:1334
-#: classes/Views/Settings.php:1356
-#: classes/Views/Settings.php:1413
-#: classes/Views/Settings.php:1648
+#: classes/Helpers/settings/class-settings-builder.php:2146
+#: classes/Views/Settings.php:903
+#: classes/Views/Settings.php:1318
+#: classes/Views/Settings.php:1339
+#: classes/Views/Settings.php:1360
+#: classes/Views/Settings.php:1382
+#: classes/Views/Settings.php:1404
+#: classes/Views/Settings.php:1461
+#: classes/Views/Settings.php:1713
 msgid "Remove"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2173
+#: classes/Helpers/settings/class-settings-builder.php:2176
 msgid "Font Size in Pixels"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2174
-#: classes/Helpers/settings/class-settings-builder.php:2188
-#: classes/Helpers/settings/class-settings-builder.php:2207
-#: classes/Helpers/settings/class-settings-builder.php:2235
-#: classes/WPSensors/class-wp-content-sensor.php:965
+#: classes/Helpers/settings/class-settings-builder.php:2177
+#: classes/Helpers/settings/class-settings-builder.php:2191
+#: classes/Helpers/settings/class-settings-builder.php:2210
+#: classes/Helpers/settings/class-settings-builder.php:2238
+#: classes/WPSensors/class-wp-content-sensor.php:983
 #: classes/WPSensors/class-yoast-seo-sensor.php:679
 #: classes/WPSensors/class-yoast-seo-sensor.php:680
 #: classes/WPSensors/class-yoast-seo-sensor.php:1444
@@ -1491,157 +1493,157 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2187
+#: classes/Helpers/settings/class-settings-builder.php:2190
 msgid "Line Height"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2206
+#: classes/Helpers/settings/class-settings-builder.php:2209
 msgid "Font Weight"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2209
+#: classes/Helpers/settings/class-settings-builder.php:2212
 msgid "Thin 100"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2211
+#: classes/Helpers/settings/class-settings-builder.php:2214
 msgid "Extra 200 Light"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2213
+#: classes/Helpers/settings/class-settings-builder.php:2216
 msgid "Light 300"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2215
+#: classes/Helpers/settings/class-settings-builder.php:2218
 msgid "Regular 400"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2217
+#: classes/Helpers/settings/class-settings-builder.php:2220
 msgid "Medium 500"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2219
+#: classes/Helpers/settings/class-settings-builder.php:2222
 msgid "Semi 600 Bold"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2221
+#: classes/Helpers/settings/class-settings-builder.php:2224
 msgid "Bold 700"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2223
+#: classes/Helpers/settings/class-settings-builder.php:2226
 msgid "Extra 800 Bold"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2225
+#: classes/Helpers/settings/class-settings-builder.php:2228
 msgid "Black 900"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2234
+#: classes/Helpers/settings/class-settings-builder.php:2237
 msgid "Capitalization"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2237
+#: classes/Helpers/settings/class-settings-builder.php:2240
 msgid "UPPERCASE"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2239
+#: classes/Helpers/settings/class-settings-builder.php:2242
 msgid "Capitalize"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2241
+#: classes/Helpers/settings/class-settings-builder.php:2244
 msgid "lowercase"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2362
-#: classes/Views/ToggleAlerts.php:257
-#: classes/Views/ToggleAlerts.php:437
+#: classes/Helpers/settings/class-settings-builder.php:2366
+#: classes/Views/ToggleAlerts.php:260
+#: classes/Views/ToggleAlerts.php:440
 msgid "Save changes"
 msgstr ""
 
-#: classes/Helpers/settings/class-settings-builder.php:2364
+#: classes/Helpers/settings/class-settings-builder.php:2368
 msgid "Create custom notification"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:182
+#: classes/ListAdminEvents/class-list-events.php:296
 msgid "Search"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:275
+#: classes/ListAdminEvents/class-list-events.php:313
 #: defaults.php:763
 #: defaults.php:778
 msgid "ID"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:276
+#: classes/ListAdminEvents/class-list-events.php:314
 #: classes/notification/class-notification-helper.php:86
 #: classes/PMPAddon/class-pmp-addon-member-edit-panel.php:141
-#: classes/Views/ToggleAlerts.php:244
-#: classes/Views/ToggleAlerts.php:269
+#: classes/Views/ToggleAlerts.php:247
+#: classes/Views/ToggleAlerts.php:272
 msgid "Severity"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:279
+#: classes/ListAdminEvents/class-list-events.php:317
 msgid "IP"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:435
+#: classes/ListAdminEvents/class-list-events.php:473
 msgid "No logs found"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:586
+#: classes/ListAdminEvents/class-list-events.php:625
 msgid "Alert description not found."
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:596
+#: classes/ListAdminEvents/class-list-events.php:637
 msgid "This event is disabled."
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:642
+#: classes/ListAdminEvents/class-list-events.php:685
 #: defaults.php:2218
 msgid "Plugins"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:644
+#: classes/ListAdminEvents/class-list-events.php:687
 msgid "Unregistered user"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:648
+#: classes/ListAdminEvents/class-list-events.php:691
 msgid "Deleted user"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:700
-#: classes/ListAdminEvents/class-list-events.php:711
+#: classes/ListAdminEvents/class-list-events.php:743
+#: classes/ListAdminEvents/class-list-events.php:754
 msgid "Show me all activity originating from this IP Address"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:763
+#: classes/ListAdminEvents/class-list-events.php:806
 msgid "View all details of this change"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:765
+#: classes/ListAdminEvents/class-list-events.php:808
 msgid "Close inspector."
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:765
+#: classes/ListAdminEvents/class-list-events.php:808
 msgid "Event data inspector"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:765
+#: classes/ListAdminEvents/class-list-events.php:808
 msgid "More details..."
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:838
+#: classes/ListAdminEvents/class-list-events.php:882
 msgid "Disable this type of event IDs"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:839
+#: classes/ListAdminEvents/class-list-events.php:883
 msgid "Do not keep a log of this user(s)' actions"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:840
+#: classes/ListAdminEvents/class-list-events.php:884
 msgid "Do not keep a log of these IP addresses"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:1083
+#: classes/ListAdminEvents/class-list-events.php:1127
 msgid "Records per page"
 msgstr ""
 
@@ -1658,22 +1660,22 @@ msgstr ""
 msgid "Extension Settings"
 msgstr ""
 
-#: classes/MainWPAddon/class-mainwp-helper.php:132
+#: classes/MainWPAddon/class-mainwp-helper.php:133
 #: classes/MainWPAddon/class-mainwp-helper.php:722
 #: classes/MainWPAddon/class-mainwp-helper.php:725
 #: classes/WPSensors/Alerts/class-mainwp-server-custom-alerts.php:45
 msgid "MainWP Dashboard"
 msgstr ""
 
-#: classes/MainWPAddon/class-mainwp-helper.php:136
+#: classes/MainWPAddon/class-mainwp-helper.php:137
 msgid " (Current site)"
 msgstr ""
 
-#: classes/MainWPAddon/class-mainwp-helper.php:157
+#: classes/MainWPAddon/class-mainwp-helper.php:158
 msgid "Retrieve Activity Logs Now"
 msgstr ""
 
-#: classes/MainWPAddon/class-mainwp-helper.php:299
+#: classes/MainWPAddon/class-mainwp-helper.php:300
 msgid "Client site is using older version of the plugin - please update all client sites"
 msgstr ""
 
@@ -1681,7 +1683,7 @@ msgstr ""
 msgid "Activity log database update in progress."
 msgstr ""
 
-#: classes/Migration/class-migration.php:777
+#: classes/Migration/class-migration.php:772
 msgid "Report Type"
 msgstr ""
 
@@ -2027,19 +2029,19 @@ msgid "In order to send notifications via Slack messages please configure the Sl
 msgstr ""
 
 #: classes/notification/class-notification-helper.php:523
-#: classes/notification/options/notifications-highlights.php:26
+#: classes/notification/options/notifications-highlights.php:27
 #: classes/notification/options/wordpress-notifications.php:28
 msgid " Currently default email is set to: "
 msgstr ""
 
 #: classes/notification/class-notification-helper.php:530
-#: classes/notification/options/notifications-highlights.php:33
+#: classes/notification/options/notifications-highlights.php:34
 #: classes/notification/options/wordpress-notifications.php:35
 msgid " Currently default phone is set to: "
 msgstr ""
 
 #: classes/notification/class-notification-helper.php:537
-#: classes/notification/options/notifications-highlights.php:40
+#: classes/notification/options/notifications-highlights.php:41
 #: classes/notification/options/wordpress-notifications.php:42
 msgid " Currently default slack channel is set to: "
 msgstr ""
@@ -2283,156 +2285,156 @@ msgstr ""
 msgid "Upgrade to Premium to see these events specifically"
 msgstr ""
 
-#: classes/notification/class-notifications.php:524
-#: classes/notification/options/notifications-highlights.php:55
+#: classes/notification/class-notifications.php:533
+#: classes/notification/options/notifications-highlights.php:56
 msgid "Activity log highlights"
 msgstr ""
 
-#: classes/notification/class-notifications.php:647
+#: classes/notification/class-notifications.php:666
 msgid "Back"
 msgstr ""
 
-#: classes/notification/class-notifications.php:795
+#: classes/notification/class-notifications.php:818
 msgid "Daily report is empty"
 msgstr ""
 
-#: classes/notification/class-notifications.php:822
+#: classes/notification/class-notifications.php:845
 msgid "The plugin failed to send the email. Is your email set up correctly? Please consult with your website administrator or contact us to assist you with the troubleshooting."
 msgstr ""
 
-#: classes/notification/class-notifications.php:1122
+#: classes/notification/class-notifications.php:1145
 msgid "Failed login for WordPress users"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1123
+#: classes/notification/class-notifications.php:1146
 msgid "Failed login for non existing WordPress users"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1127
+#: classes/notification/class-notifications.php:1150
 msgid "New plugin is installed"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1128
+#: classes/notification/class-notifications.php:1151
 msgid "Installed plugin is activated"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1129
+#: classes/notification/class-notifications.php:1152
 msgid "Plugin file is modified"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1130
+#: classes/notification/class-notifications.php:1153
 msgid "Installed plugin is deactivated"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1131
+#: classes/notification/class-notifications.php:1154
 msgid "A plugin is uninstalled"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1132
+#: classes/notification/class-notifications.php:1155
 msgid "Installed plugin is upgraded"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1134
+#: classes/notification/class-notifications.php:1157
 msgid "New theme is installed"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1135
+#: classes/notification/class-notifications.php:1158
 msgid "Installed theme is activated"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1136
+#: classes/notification/class-notifications.php:1159
 msgid "Theme file is modified"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1137
+#: classes/notification/class-notifications.php:1160
 msgid "A theme is uninstalled"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1138
+#: classes/notification/class-notifications.php:1161
 msgid "Installed theme is updated"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1141
+#: classes/notification/class-notifications.php:1164
 msgid "User changed password"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1143
+#: classes/notification/class-notifications.php:1166
 msgid "User changed email address"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1144
+#: classes/notification/class-notifications.php:1167
 msgid "User's role has changed"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1145
+#: classes/notification/class-notifications.php:1168
 msgid "User changed the password of another user"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1146
+#: classes/notification/class-notifications.php:1169
 msgid "New user is created"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1148
+#: classes/notification/class-notifications.php:1171
 msgid "New content is published"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1149
+#: classes/notification/class-notifications.php:1172
 msgid "Content in a post, page or custom post type is changed"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1150
+#: classes/notification/class-notifications.php:1173
 msgid "Post is permanently deleted from the trash"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1151
+#: classes/notification/class-notifications.php:1174
 msgid "Post is moved to the trash"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1152
+#: classes/notification/class-notifications.php:1175
 msgid "Anything but content in a post is changed"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1154
+#: classes/notification/class-notifications.php:1177
 msgid "User granted super admin"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1155
+#: classes/notification/class-notifications.php:1178
 msgid "User revoked super admin"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1156
+#: classes/notification/class-notifications.php:1179
 msgid "User added to site"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1158
+#: classes/notification/class-notifications.php:1181
 msgid "Site changes"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1162
+#: classes/notification/class-notifications.php:1185
 msgid "Any product change"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1163
+#: classes/notification/class-notifications.php:1186
 msgid "Any store settings change"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1164
+#: classes/notification/class-notifications.php:1187
 msgid "Any coupon code changes"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1165
+#: classes/notification/class-notifications.php:1188
 msgid "Any orders changes"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1167
+#: classes/notification/class-notifications.php:1190
 msgid "Critical event is generated"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1402
+#: classes/notification/class-notifications.php:1435
 msgid "Use default"
 msgstr ""
 
-#: classes/notification/class-notifications.php:1681
+#: classes/notification/class-notifications.php:1714
 msgid "Custom notification - no name"
 msgstr ""
 
@@ -2448,38 +2450,38 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: classes/notification/options/notifications-highlights.php:71
+#: classes/notification/options/notifications-highlights.php:72
 msgid "Use this section to configure a daily or weekly activity log summary, or both. This gives you a regular overview of key events."
 msgstr ""
 
-#: classes/notification/options/notifications-highlights.php:84
+#: classes/notification/options/notifications-highlights.php:85
 msgid "Daily Activity log highlights email"
 msgstr ""
 
-#: classes/notification/options/notifications-highlights.php:93
+#: classes/notification/options/notifications-highlights.php:94
 msgid "Send me a summary of what happens every day. "
 msgstr ""
 
-#: classes/notification/options/notifications-highlights.php:108
-#: classes/notification/options/notifications-highlights.php:169
+#: classes/notification/options/notifications-highlights.php:109
+#: classes/notification/options/notifications-highlights.php:170
 msgid "Send empty summary emails "
 msgstr ""
 
-#: classes/notification/options/notifications-highlights.php:115
-#: classes/notification/options/notifications-highlights.php:176
+#: classes/notification/options/notifications-highlights.php:116
+#: classes/notification/options/notifications-highlights.php:177
 msgid "Do you want to receive an email even if there are no event IDs that match the criteria for the periodic reports? "
 msgstr ""
 
-#: classes/notification/options/notifications-highlights.php:136
-#: classes/notification/options/notifications-highlights.php:188
+#: classes/notification/options/notifications-highlights.php:137
+#: classes/notification/options/notifications-highlights.php:189
 msgid "Send test report now (one day data)"
 msgstr ""
 
-#: classes/notification/options/notifications-highlights.php:145
+#: classes/notification/options/notifications-highlights.php:146
 msgid "Weekly Activity log highlights email"
 msgstr ""
 
-#: classes/notification/options/notifications-highlights.php:154
+#: classes/notification/options/notifications-highlights.php:155
 msgid "Send me a summary of what happens every week. "
 msgstr ""
 
@@ -2507,13 +2509,13 @@ msgstr ""
 msgid "View WP Activity Logs"
 msgstr ""
 
-#: classes/MainWPAddon/class-mainwp-helper.php:206
+#: classes/MainWPAddon/class-mainwp-helper.php:207
 #: classes/Select2/class-select2-wpws.php:111
-#: classes/Views/Settings.php:280
+#: classes/Views/Settings.php:326
 msgid "Insecure request."
 msgstr ""
 
-#: classes/Free/assets/upgrade-to-premium.php:173
+#: classes/Free/assets/upgrade-to-premium.php:166
 #: classes/Views/addons/html-view.php:89
 #: classes/Views/addons/html-view.php:114
 #: classes/Views/class-premium-features.php:303
@@ -2532,80 +2534,80 @@ msgstr ""
 msgid "Activity Log Viewer"
 msgstr ""
 
-#: classes/Views/AuditLog.php:368
+#: classes/Views/AuditLog.php:373
 msgid "Thank you for installing WP Activity Log! To help you get started, we’ve prepared a setup wizard to guide you through configuring the plugin’s basic settings. Would you like to run the setup wizard now?"
 msgstr ""
 
-#: classes/Views/AuditLog.php:370
+#: classes/Views/AuditLog.php:375
 msgid "Note: You can adjust all the settings configured in the wizard later from the plugin's settings page."
 msgstr ""
 
-#: classes/Views/AuditLog.php:373
-#: classes/Views/class-setup-wizard.php:622
-#: classes/Views/Settings.php:503
-#: classes/Views/Settings.php:527
-#: classes/Views/Settings.php:594
-#: classes/Views/Settings.php:1170
-#: classes/Views/Settings.php:1488
-#: classes/Views/Settings.php:1518
-#: classes/Views/Settings.php:1549
+#: classes/Views/AuditLog.php:378
+#: classes/Views/class-setup-wizard.php:623
+#: classes/Views/Settings.php:520
+#: classes/Views/Settings.php:544
+#: classes/Views/Settings.php:611
+#: classes/Views/Settings.php:1209
+#: classes/Views/Settings.php:1548
+#: classes/Views/Settings.php:1578
+#: classes/Views/Settings.php:1609
 msgid "Yes"
 msgstr ""
 
-#: classes/Views/AuditLog.php:374
-#: classes/Views/class-setup-wizard.php:627
-#: classes/Views/Settings.php:508
-#: classes/Views/Settings.php:532
-#: classes/Views/Settings.php:626
-#: classes/Views/Settings.php:753
-#: classes/Views/Settings.php:1175
-#: classes/Views/Settings.php:1495
-#: classes/Views/Settings.php:1525
-#: classes/Views/Settings.php:1550
+#: classes/Views/AuditLog.php:379
+#: classes/Views/class-setup-wizard.php:628
+#: classes/Views/Settings.php:525
+#: classes/Views/Settings.php:549
+#: classes/Views/Settings.php:643
+#: classes/Views/Settings.php:770
+#: classes/Views/Settings.php:1214
+#: classes/Views/Settings.php:1555
+#: classes/Views/Settings.php:1585
+#: classes/Views/Settings.php:1610
 msgid "No"
 msgstr ""
 
-#: classes/Views/AuditLog.php:625
+#: classes/Views/AuditLog.php:654
 msgid "No users found."
 msgstr ""
 
-#: classes/Views/AuditLog.php:721
+#: classes/Views/AuditLog.php:750
 msgid "Close inspector"
 msgstr ""
 
-#: classes/Views/AuditLog.php:724
+#: classes/Views/AuditLog.php:753
 msgid "Install and activate extension"
 msgstr ""
 
-#: classes/Views/AuditLog.php:725
+#: classes/Views/AuditLog.php:754
 msgid "Installing extension"
 msgstr ""
 
-#: classes/Views/AuditLog.php:726
+#: classes/Views/AuditLog.php:755
 msgid "Other extension installing"
 msgstr ""
 
-#: classes/Views/AuditLog.php:728
+#: classes/Views/AuditLog.php:757
 msgid "Installed... reloading page"
 msgstr ""
 
-#: classes/Views/AuditLog.php:729
+#: classes/Views/AuditLog.php:758
 msgid "Problem enabling"
 msgstr ""
 
-#: classes/Views/AuditLog.php:826
+#: classes/Views/AuditLog.php:855
 msgid "WordPress Activity Log"
 msgstr ""
 
-#: classes/Views/AuditLog.php:827
+#: classes/Views/AuditLog.php:856
 msgid "When a user makes a change on your website the plugin will keep a record of that event here. Right now there is nothing because this is a new install."
 msgstr ""
 
-#: classes/Views/AuditLog.php:828
+#: classes/Views/AuditLog.php:857
 msgid "Thank you for using WP Activity Log"
 msgstr ""
 
-#: classes/Views/AuditLog.php:885
+#: classes/Views/AuditLog.php:914
 msgid "You do not have sufficient permissions to dismiss this notice."
 msgstr ""
 
@@ -2614,193 +2616,193 @@ msgstr ""
 msgid "Premium Features"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:123
-#: classes/Views/Settings.php:256
+#: classes/Views/class-setup-wizard.php:124
+#: classes/Views/Settings.php:280
 msgid "Invalid input."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:204
+#: classes/Views/class-setup-wizard.php:205
 msgid "Log Details"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:209
+#: classes/Views/class-setup-wizard.php:210
 msgid "Log In"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:214
+#: classes/Views/class-setup-wizard.php:215
 msgid "User Registrations"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:219
+#: classes/Views/class-setup-wizard.php:220
 msgid "Log Retention"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:224
+#: classes/Views/class-setup-wizard.php:225
 msgid "Send summary"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:232
-#: classes/Views/class-setup-wizard.php:771
+#: classes/Views/class-setup-wizard.php:233
+#: classes/Views/class-setup-wizard.php:773
 msgid "Where should the plugin send your activity log summary?"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:239
-#: classes/Views/class-setup-wizard.php:1014
+#: classes/Views/class-setup-wizard.php:240
+#: classes/Views/class-setup-wizard.php:1016
 msgid "Finish"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:298
+#: classes/Views/class-setup-wizard.php:299
 msgid "Specified value in not a user."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:299
+#: classes/Views/class-setup-wizard.php:300
 msgid "Specified value in not a role."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:300
+#: classes/Views/class-setup-wizard.php:301
 msgid "Specified value in not an IP address."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:306
+#: classes/Views/class-setup-wizard.php:307
 msgid "Installing, please wait"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:307
+#: classes/Views/class-setup-wizard.php:308
 msgid "Already installed"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:308
+#: classes/Views/class-setup-wizard.php:309
 msgid "Extension installed"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:309
+#: classes/Views/class-setup-wizard.php:310
 msgid "Extension activated"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:310
+#: classes/Views/class-setup-wizard.php:311
 msgid "Install failed"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:311
+#: classes/Views/class-setup-wizard.php:312
 msgid "Reloading page"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:342
+#: classes/Views/class-setup-wizard.php:343
 msgid "WP Activity Log &rsaquo; Setup Wizard"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:363
+#: classes/Views/class-setup-wizard.php:364
 msgid "Close Wizard"
 msgstr ""
 
 #. translators: 1 - an opening link tag, 2 - a closing link tag.
-#: classes/Views/class-setup-wizard.php:464
+#: classes/Views/class-setup-wizard.php:465
 #, php-format
 msgid "You have reached an invaild step - %1$sreturn to the start of the wizard%2$s."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:482
+#: classes/Views/class-setup-wizard.php:483
 msgid "This wizard helps you configure the basic plugin settings. All these settings can be changed at a later stage from the plugin settings."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:487
+#: classes/Views/class-setup-wizard.php:488
 msgid "Start Configuring the Plugin"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:491
+#: classes/Views/class-setup-wizard.php:492
 msgid "Exit Wizard"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:506
+#: classes/Views/class-setup-wizard.php:507
 msgid "Let's get started. Select your preferred level of activity log detail:"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:510
+#: classes/Views/class-setup-wizard.php:511
 msgid "Basic: Get a high-level overview of activity without too much detail."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:515
+#: classes/Views/class-setup-wizard.php:516
 msgid "Comprehensive: Track everything happening on your WordPress site for full transparency."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:517
+#: classes/Views/class-setup-wizard.php:518
 msgid "Note: you can always enable or disable individual event IDs that report specific website changes or user actions from the Enable/Disable Events section in the plugin."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:520
-#: classes/Views/class-setup-wizard.php:581
-#: classes/Views/class-setup-wizard.php:633
-#: classes/Views/class-setup-wizard.php:710
-#: classes/Views/class-setup-wizard.php:711
-#: classes/Views/class-setup-wizard.php:800
-#: classes/Views/class-setup-wizard.php:801
-#: classes/Views/class-setup-wizard.php:892
-#: classes/Views/class-setup-wizard.php:893
+#: classes/Views/class-setup-wizard.php:521
+#: classes/Views/class-setup-wizard.php:582
+#: classes/Views/class-setup-wizard.php:634
+#: classes/Views/class-setup-wizard.php:712
+#: classes/Views/class-setup-wizard.php:713
+#: classes/Views/class-setup-wizard.php:802
+#: classes/Views/class-setup-wizard.php:803
+#: classes/Views/class-setup-wizard.php:894
+#: classes/Views/class-setup-wizard.php:895
 msgid "Next"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:566
+#: classes/Views/class-setup-wizard.php:567
 msgid "Do you or your users log in to WordPress through pages other than the default login page (/wp-admin/)?"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:570
+#: classes/Views/class-setup-wizard.php:571
 msgid "Yes, we use other login pages."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:575
+#: classes/Views/class-setup-wizard.php:576
 msgid "No, we only use the default login page."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:577
+#: classes/Views/class-setup-wizard.php:578
 msgid "If your website is a membership site, eCommerce store, or similar, most likely you have additional login pages. If unsure, select \"Yes.\""
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:618
+#: classes/Views/class-setup-wizard.php:619
 msgid "Can visitors register as users on your website?"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:629
+#: classes/Views/class-setup-wizard.php:630
 msgid "If unsure, check the “Membership” option in the WordPress General Settings. If it’s not enabled (default), select \"No.\""
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:671
+#: classes/Views/class-setup-wizard.php:673
 msgid "How long would you like to keep activity log data?"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:676
+#: classes/Views/class-setup-wizard.php:678
 msgid "3 months (Older data will be deleted.)"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:681
+#: classes/Views/class-setup-wizard.php:683
 msgid "6 months (Older data will be deleted.)"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:686
+#: classes/Views/class-setup-wizard.php:688
 msgid "12 months (Older data will be deleted.)"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:778
+#: classes/Views/class-setup-wizard.php:780
 msgid ""
 "WP Activity Log will send you a weekly summary of key activities happening on your website. This includes important events such as user logins, password changes, plugin updates, activations, and changes to WordPress settings.\n"
 "\n"
 "\t\t\t\t\t\t\t<p>Please provide the email address where you'd like to receive these emails:</p>"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:790
-#: classes/Views/class-setup-wizard.php:882
+#: classes/Views/class-setup-wizard.php:792
+#: classes/Views/class-setup-wizard.php:884
 #: classes/WPSensors/Alerts/class-mainwp-server-custom-alerts.php:303
 msgid "Email address:"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:812
+#: classes/Views/class-setup-wizard.php:814
 msgid "Upgrade to <a href=\"https://melapress.com/wordpress-activity-log/features/?utm_source=plugin&amp;utm_medium=wsal&amp;utm_campaign=install-wizard-link-2\" rel=\"nofollow\"  target=\"_blank\">WP Activity Log Premium</a> to customize your activity log summary. Include additional details and choose exactly what to track"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:861
+#: classes/Views/class-setup-wizard.php:863
 msgid "Set a Default notifications email address"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:868
+#: classes/Views/class-setup-wizard.php:870
 msgid ""
 "In WP Activity Log you can configure email, SMS, or Slack notifications so you are alerted of important activity that occurs on your website — for example, if a user logs in outside of office hours.\n"
 "\n"
@@ -2809,765 +2811,765 @@ msgid ""
 "\t\t\t\t\t\t\t<p>Enter the email address where you'd like to receive notifications:</p>"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:955
+#: classes/Views/class-setup-wizard.php:957
 msgid "You’re all set!"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:983
+#: classes/Views/class-setup-wizard.php:985
 msgid "Getting started with WP Activity Log"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:998
+#: classes/Views/class-setup-wizard.php:1000
 msgid "Knowledge base and support documentation"
 msgstr ""
 
-#: classes/Views/Help.php:85
-#: classes/Views/Help.php:264
+#: classes/Views/Help.php:86
+#: classes/Views/Help.php:265
 msgid "Contact Us"
 msgstr ""
 
-#: classes/Views/Help.php:92
-#: classes/Views/Help.php:296
+#: classes/Views/Help.php:93
+#: classes/Views/Help.php:302
 msgid "System Info"
 msgstr ""
 
-#: classes/Views/Help.php:202
+#: classes/Views/Help.php:203
 msgid "Getting Started"
 msgstr ""
 
-#: classes/Views/Help.php:203
+#: classes/Views/Help.php:204
 msgid "Getting started with WP Activity Log is really easy; once the plugin is installed it will automatically keep a log of everything that is happening on your website and you do not need to do anything. Watch the video below for a quick overview of the plugin."
 msgstr ""
 
-#: classes/Views/Help.php:229
+#: classes/Views/Help.php:230
 msgid "For more technical information about the WP Activity Log plugin please visit the plugin’s knowledge base."
 msgstr ""
 
-#: classes/Views/Help.php:230
+#: classes/Views/Help.php:231
 msgid "Refer to the list of WordPress security events for a complete list of Events and IDs that the plugin uses to keep a log of all the changes in the WordPress activity log."
 msgstr ""
 
-#: classes/Views/Help.php:232
+#: classes/Views/Help.php:233
 msgid "Plugin Website"
 msgstr ""
 
-#: classes/Views/Help.php:233
+#: classes/Views/Help.php:234
 msgid "Knowledge Base"
 msgstr ""
 
-#: classes/Views/Help.php:234
+#: classes/Views/Help.php:235
 msgid "List of activity logs event IDs"
 msgstr ""
 
-#: classes/Views/Help.php:238
+#: classes/Views/Help.php:239
 msgid "Rate WP Activity Log"
 msgstr ""
 
-#: classes/Views/Help.php:240
+#: classes/Views/Help.php:241
 msgid "We work really hard to deliver a plugin that enables you to keep a record of all the changes that are happening on your WordPress."
 msgstr ""
 
-#: classes/Views/Help.php:241
+#: classes/Views/Help.php:242
 msgid "It takes thousands of man-hours every year and endless amount of dedication to research, develop and maintain the free edition of WP Activity Log."
 msgstr ""
 
-#: classes/Views/Help.php:242
+#: classes/Views/Help.php:243
 msgid "Therefore if you like what you see, and find WP Activity Log useful we ask you nothing more than to please rate our plugin."
 msgstr ""
 
-#: classes/Views/Help.php:243
+#: classes/Views/Help.php:244
 msgid "We appreciate every star!"
 msgstr ""
 
-#: classes/Views/Help.php:253
+#: classes/Views/Help.php:254
 msgid "Rate Plugin"
 msgstr ""
 
 #. translators: Link to our contact form
-#: classes/Views/Help.php:283
+#: classes/Views/Help.php:289
 #, php-format
 msgid "Please refer to the Help tab for links and information on how to open a support ticket, or access the database. If you have any other queries, please use our %1$scontact form %2$s"
 msgstr ""
 
-#: classes/Views/Help.php:314
+#: classes/Views/Help.php:320
 msgid "Add an extra layer of security to your login pages with 2FA & require your users to use it."
 msgstr ""
 
-#: classes/Views/Help.php:320
+#: classes/Views/Help.php:326
 msgid "Create, edit, and delete and easily manage WordPress user roles like a pro"
 msgstr ""
 
-#: classes/Views/Help.php:326
+#: classes/Views/Help.php:332
 msgid "Boost WordPress security with login & password policies."
 msgstr ""
 
-#: classes/Views/Help.php:332
+#: classes/Views/Help.php:338
 msgid "Our other WordPress plugins"
 msgstr ""
 
-#: classes/Views/Help.php:343
+#: classes/Views/Help.php:349
 msgid "LEARN MORE"
 msgstr ""
 
-#: classes/Views/Settings.php:107
+#: classes/Views/Settings.php:124
 msgid "General"
 msgstr ""
 
-#: classes/Views/Settings.php:114
+#: classes/Views/Settings.php:131
 msgid "Activity log viewer"
 msgstr ""
 
-#: classes/Views/Settings.php:121
+#: classes/Views/Settings.php:138
 msgid "File changes"
 msgstr ""
 
-#: classes/Views/Settings.php:127
+#: classes/Views/Settings.php:144
 msgid "Exclude objects"
 msgstr ""
 
-#: classes/Views/Settings.php:134
+#: classes/Views/Settings.php:151
 msgid "Advanced settings"
 msgstr ""
 
-#: classes/Views/Settings.php:215
+#: classes/Views/Settings.php:239
 msgid "Current user is not allowed to save settings."
 msgstr ""
 
-#: classes/Views/Settings.php:221
+#: classes/Views/Settings.php:245
 msgid "Unknown settings tab."
 msgstr ""
 
-#: classes/Views/Settings.php:358
+#: classes/Views/Settings.php:388
 msgid "Message sent successfully."
 msgstr ""
 
-#: classes/Views/Settings.php:382
+#: classes/Views/Settings.php:2067
 msgid "Old data successfully purged."
 msgstr ""
 
-#: classes/Views/Settings.php:388
+#: classes/Views/Settings.php:2073
 msgid "No data is old enough to be purged."
 msgstr ""
 
-#: classes/Views/Settings.php:417
+#: classes/Views/Settings.php:434
 msgid "Send Message"
 msgstr ""
 
-#: classes/Views/Settings.php:427
+#: classes/Views/Settings.php:444
 msgid "Do you want to remove all data when the plugin is deleted?"
 msgstr ""
 
-#: classes/Views/Settings.php:484
+#: classes/Views/Settings.php:501
 msgid "Display latest events widget in Dashboard & Admin bar"
 msgstr ""
 
 #. translators: Max number of dashboard widget alerts.
-#: classes/Views/Settings.php:489
+#: classes/Views/Settings.php:506
 #, php-format
 msgid "The events widget displays the latest %d security events in the dashboard and the admin bar notification displays the latest event."
 msgstr ""
 
-#: classes/Views/Settings.php:497
+#: classes/Views/Settings.php:514
 msgid "Dashboard widget"
 msgstr ""
 
-#: classes/Views/Settings.php:518
+#: classes/Views/Settings.php:535
 msgid "Admin bar notification"
 msgstr ""
 
-#: classes/Views/Settings.php:545
+#: classes/Views/Settings.php:562
 msgid "Admin bar notification updates"
 msgstr ""
 
-#: classes/Views/Settings.php:554
+#: classes/Views/Settings.php:571
 msgid "Update in near real time"
 msgstr ""
 
-#: classes/Views/Settings.php:559
+#: classes/Views/Settings.php:576
 msgid "Update only on page refreshes"
 msgstr ""
 
-#: classes/Views/Settings.php:570
+#: classes/Views/Settings.php:587
 msgid "Add user notification on the WordPress login page"
 msgstr ""
 
-#: classes/Views/Settings.php:571
+#: classes/Views/Settings.php:588
 msgid "Many compliance regulations (such as the GDPR) require website administrators to tell the users of their website that all the changes they do when logged in are being logged."
 msgstr ""
 
-#: classes/Views/Settings.php:575
+#: classes/Views/Settings.php:592
 msgid "Login page notification"
 msgstr ""
 
-#: classes/Views/Settings.php:620
+#: classes/Views/Settings.php:637
 msgid "<strong>Note: </strong>"
 msgstr ""
 
-#: classes/Views/Settings.php:620
+#: classes/Views/Settings.php:637
 msgid "The only HTML code allowed in the login page notification is for links ( < a href >< /a > )."
 msgstr ""
 
-#: classes/Views/Settings.php:636
+#: classes/Views/Settings.php:653
 msgid "Is your website running behind a firewall or reverse proxy?"
 msgstr ""
 
 #. translators: Learn more link.
-#: classes/Views/Settings.php:641
+#: classes/Views/Settings.php:658
 #, php-format
 msgid "If your website is running behind a web application firewall or reverse proxy, use the setting below to select the HTTP header the plugin should retrieve the end user IP from - %s."
 msgstr ""
 
-#: classes/Views/Settings.php:642
-#: classes/Views/Settings.php:777
-#: classes/Views/Settings.php:825
+#: classes/Views/Settings.php:659
+#: classes/Views/Settings.php:794
+#: classes/Views/Settings.php:842
 msgid "learn more"
 msgstr ""
 
-#: classes/Views/Settings.php:649
+#: classes/Views/Settings.php:666
 msgid "Reverse proxy / firewall options"
 msgstr ""
 
-#: classes/Views/Settings.php:664
+#: classes/Views/Settings.php:681
 msgid "Yes (select the HTTP header your proxy / firewall uses)"
 msgstr ""
 
-#: classes/Views/Settings.php:743
+#: classes/Views/Settings.php:760
 msgid "Custom (specify the name of the HTTP header)"
 msgstr ""
 
-#: classes/Views/Settings.php:764
+#: classes/Views/Settings.php:781
 msgid "Who can change the plugin settings?"
 msgstr ""
 
 #. translators: Learn more link.
-#: classes/Views/Settings.php:776
+#: classes/Views/Settings.php:793
 #, php-format
 msgid "By default only users with administrator role (single site) and super administrator role (multisite) can change the settings of the plugin. Though you can restrict the privileges to just your user - %s."
 msgstr ""
 
-#: classes/Views/Settings.php:787
+#: classes/Views/Settings.php:804
 msgid "Restrict plugin access"
 msgstr ""
 
-#: classes/Views/Settings.php:792
-#: classes/Views/Settings.php:840
+#: classes/Views/Settings.php:809
+#: classes/Views/Settings.php:857
 msgid "Only me"
 msgstr ""
 
-#: classes/Views/Settings.php:799
+#: classes/Views/Settings.php:816
 msgid "All superadmins"
 msgstr ""
 
-#: classes/Views/Settings.php:801
+#: classes/Views/Settings.php:818
 msgid "All administrators"
 msgstr ""
 
-#: classes/Views/Settings.php:814
+#: classes/Views/Settings.php:831
 msgid "Allow other users to view the activity log"
 msgstr ""
 
-#: classes/Views/Settings.php:819
+#: classes/Views/Settings.php:836
 msgid "By default only super administrators and the child sites' administrators can view the WordPress activity log. Though you can change this by using the setting below."
 msgstr ""
 
-#: classes/Views/Settings.php:821
+#: classes/Views/Settings.php:838
 msgid "You can specify the username of the user that you want to allow. If you want to add all the users with a specific role, you can also specify their role here."
 msgstr ""
 
-#: classes/Views/Settings.php:834
-#: classes/Views/Settings.php:863
+#: classes/Views/Settings.php:851
+#: classes/Views/Settings.php:880
 msgid "Can view events"
 msgstr ""
 
-#: classes/Views/Settings.php:841
+#: classes/Views/Settings.php:858
 msgid "Super administators only"
 msgstr ""
 
-#: classes/Views/Settings.php:842
+#: classes/Views/Settings.php:859
 msgid "Super administators and site administrators"
 msgstr ""
 
-#: classes/Views/Settings.php:858
+#: classes/Views/Settings.php:875
 msgid "To allow someone who does not have an admin role to view the activity log, specify them in the below setting."
 msgstr ""
 
-#: classes/Views/Settings.php:863
+#: classes/Views/Settings.php:880
 msgid "Can also view events"
 msgstr ""
 
-#: classes/Views/Settings.php:869
-#: classes/Views/Settings.php:1263
-#: classes/Views/Settings.php:1284
-#: classes/Views/Settings.php:1305
-#: classes/Views/Settings.php:1327
-#: classes/Views/Settings.php:1349
-#: classes/Views/Settings.php:1405
+#: classes/Views/Settings.php:886
+#: classes/Views/Settings.php:1311
+#: classes/Views/Settings.php:1332
+#: classes/Views/Settings.php:1353
+#: classes/Views/Settings.php:1375
+#: classes/Views/Settings.php:1397
+#: classes/Views/Settings.php:1453
 msgid "Add"
 msgstr ""
 
-#: classes/Views/Settings.php:872
+#: classes/Views/Settings.php:889
 msgid "Specify the username or the users which do not have an admin role but can also see the WordPress activity role. You can also specify roles."
 msgstr ""
 
-#: classes/Views/Settings.php:898
+#: classes/Views/Settings.php:915
 msgid "Which email address should the plugin use as a from address?"
 msgstr ""
 
 #. translators: 1 - domain name derived from site URL.
-#: classes/Views/Settings.php:903
+#: classes/Views/Settings.php:920
 #, php-format
 msgid "By default, the plugin sends emails from wp-activity-log@%1$s. You can customize both the “From” email address and display name using the settings below."
 msgstr ""
 
-#: classes/Views/Settings.php:908
+#: classes/Views/Settings.php:925
 msgid "If you are using an SMTP plugin or an external email service, ensure the email address you configure here is allowed by your provider. Some providers may reject or block emails if the “From” address does not match the authenticated sending account."
 msgstr ""
 
-#: classes/Views/Settings.php:912
+#: classes/Views/Settings.php:929
 msgid "From e-mail & name"
 msgstr ""
 
-#: classes/Views/Settings.php:918
+#: classes/Views/Settings.php:935
 msgid "Use the email address "
 msgstr ""
 
-#: classes/Views/Settings.php:924
+#: classes/Views/Settings.php:941
 msgid "Use another email address"
 msgstr ""
 
-#: classes/Views/Settings.php:928
+#: classes/Views/Settings.php:945
 msgid "Email Address"
 msgstr ""
 
-#: classes/Views/Settings.php:933
+#: classes/Views/Settings.php:950
 msgid "Display Name"
 msgstr ""
 
-#: classes/Views/Settings.php:947
+#: classes/Views/Settings.php:964
 msgid "Do you want to hide the plugin from the list of installed plugins?"
 msgstr ""
 
-#: classes/Views/Settings.php:948
+#: classes/Views/Settings.php:965
 msgid "By default all installed plugins are listed in the Plugins page. Setting this option to \"Yes\" will remove WP Activity Log from the list of installed plugins for all users."
 msgstr ""
 
-#: classes/Views/Settings.php:949
+#: classes/Views/Settings.php:966
 msgid "NOTE: when a plugin update will be available for the plugin, it will be visible until the plugin is updated."
 msgstr ""
 
-#: classes/Views/Settings.php:953
+#: classes/Views/Settings.php:970
 msgid "Hide plugin in plugins page"
 msgstr ""
 
-#: classes/Views/Settings.php:958
+#: classes/Views/Settings.php:975
 msgid "Yes, hide the plugin from the list of installed plugins"
 msgstr ""
 
-#: classes/Views/Settings.php:963
+#: classes/Views/Settings.php:980
 msgid "No, do not hide the plugin"
 msgstr ""
 
-#: classes/Views/Settings.php:1025
+#: classes/Views/Settings.php:1070
 msgid "For how long do you want to keep the activity log events (Retention settings)?"
 msgstr ""
 
-#: classes/Views/Settings.php:1028
+#: classes/Views/Settings.php:1073
 msgid "The plugin uses an efficient way to store the activity log data in the WordPress database, though the more data you keep the more disk space will be required. "
 msgstr ""
 
-#: classes/Views/Settings.php:1050
+#: classes/Views/Settings.php:1089
 msgid "What timestamp you would like to see in the WordPress activity log?"
 msgstr ""
 
-#: classes/Views/Settings.php:1051
+#: classes/Views/Settings.php:1090
 msgid "Note that the WordPress' timezone might be different from that configured on the server so when you switch from UTC to WordPress timezone or vice versa you might notice a big difference."
 msgstr ""
 
-#: classes/Views/Settings.php:1055
+#: classes/Views/Settings.php:1094
 msgid "Events timestamp"
 msgstr ""
 
-#: classes/Views/Settings.php:1075
+#: classes/Views/Settings.php:1114
 msgid "UTC"
 msgstr ""
 
-#: classes/Views/Settings.php:1081
+#: classes/Views/Settings.php:1120
 msgid "Timezone configured on this WordPress website"
 msgstr ""
 
-#: classes/Views/Settings.php:1088
+#: classes/Views/Settings.php:1127
 msgid "Show milliseconds"
 msgstr ""
 
-#: classes/Views/Settings.php:1095
+#: classes/Views/Settings.php:1134
 msgid "Show Milliseconds in list view"
 msgstr ""
 
-#: classes/Views/Settings.php:1105
+#: classes/Views/Settings.php:1144
 msgid "Show the Query string from URLs (URL parameters) in the event metadata?"
 msgstr ""
 
-#: classes/Views/Settings.php:1106
+#: classes/Views/Settings.php:1145
 msgid "Some URLs contain a Query string with URL parameters, such as the UTM parameters. Use the below setting to configure the plugin to show these parameters are event metadata."
 msgstr ""
 
-#: classes/Views/Settings.php:1110
+#: classes/Views/Settings.php:1149
 msgid "Show Query string details in event metadata"
 msgstr ""
 
-#: classes/Views/Settings.php:1126
+#: classes/Views/Settings.php:1165
 msgid "What user information should be displayed in the WordPress activity log?"
 msgstr ""
 
-#: classes/Views/Settings.php:1127
+#: classes/Views/Settings.php:1166
 msgid "Usernames might not be the same as a user's first and last name so it can be difficult to recognize whose user was that did a change. When there is no first & last name or public display name configured the plugin will revert back to the WordPress username."
 msgstr ""
 
-#: classes/Views/Settings.php:1131
+#: classes/Views/Settings.php:1170
 msgid "User information in activity log"
 msgstr ""
 
-#: classes/Views/Settings.php:1137
+#: classes/Views/Settings.php:1176
 msgid "WordPress username"
 msgstr ""
 
-#: classes/Views/Settings.php:1142
+#: classes/Views/Settings.php:1181
 msgid "First name & last name"
 msgstr ""
 
-#: classes/Views/Settings.php:1147
+#: classes/Views/Settings.php:1186
 msgid "Configured public display name"
 msgstr ""
 
-#: classes/Views/Settings.php:1158
+#: classes/Views/Settings.php:1197
 msgid "Do you want to keep a log of WordPress background activity?"
 msgstr ""
 
-#: classes/Views/Settings.php:1160
+#: classes/Views/Settings.php:1199
 msgid "WordPress does a lot of things in the background that you do not necessarily need to know about, such as; deletion of post revisions, deletion of auto saved drafts etc. By default the plugin does not report them since there might be a lot and are irrelevant to the user."
 msgstr ""
 
-#: classes/Views/Settings.php:1165
+#: classes/Views/Settings.php:1204
 msgid "Enable events for WordPress background activity"
 msgstr ""
 
-#: classes/Views/Settings.php:1224
+#: classes/Views/Settings.php:1272
 msgid "Melapress File Monitor"
 msgstr ""
 
-#: classes/Views/Settings.php:1225
+#: classes/Views/Settings.php:1273
 msgid "To keep a log of file changes please install Melapress File Monitor, a plugin which is also developed by us."
 msgstr ""
 
-#: classes/Views/Settings.php:1226
+#: classes/Views/Settings.php:1274
 msgid "Install plugin now"
 msgstr ""
 
-#: classes/Views/Settings.php:1236
+#: classes/Views/Settings.php:1284
 msgid "Configure how often file changes scan run and other settings from the"
 msgstr ""
 
-#: classes/Views/Settings.php:1236
+#: classes/Views/Settings.php:1284
 msgid "Melapress File Monitor plugin settings"
 msgstr ""
 
-#: classes/Views/Settings.php:1255
+#: classes/Views/Settings.php:1303
 msgid "By default the plugin keeps a log of all user changes done on your WordPress website. Use the setting below to exclude any objects from the activity log. When an object is excluded from the activity log, any event in which that object is referred will not be logged in the activity log."
 msgstr ""
 
-#: classes/Views/Settings.php:1259
+#: classes/Views/Settings.php:1307
 msgid "Exclude users:"
 msgstr ""
 
-#: classes/Views/Settings.php:1280
+#: classes/Views/Settings.php:1328
 msgid "Exclude roles:"
 msgstr ""
 
-#: classes/Views/Settings.php:1301
+#: classes/Views/Settings.php:1349
 msgid "Exclude IP address(es):"
 msgstr ""
 
-#: classes/Views/Settings.php:1317
+#: classes/Views/Settings.php:1365
 msgid "You can exclude an individual IP address or a range of IP addresses. To exclude a range use the following format: [first IP]-[last octet of the last IP]. Example: 172.16.180.6-127."
 msgstr ""
 
-#: classes/Views/Settings.php:1323
+#: classes/Views/Settings.php:1371
 msgid "Exclude post type:"
 msgstr ""
 
-#: classes/Views/Settings.php:1339
+#: classes/Views/Settings.php:1387
 msgid "WordPress has the post and page post types by default though your website might use more post types (custom post types). You can exclude all post types, including the default WordPress ones."
 msgstr ""
 
-#: classes/Views/Settings.php:1345
+#: classes/Views/Settings.php:1393
 msgid "Exclude post status:"
 msgstr ""
 
-#: classes/Views/Settings.php:1361
+#: classes/Views/Settings.php:1409
 msgid "You can exclude posts which have a specific Post Status from the activity logs by specifying the Post Status in this setting."
 msgstr ""
 
-#: classes/Views/Settings.php:1368
+#: classes/Views/Settings.php:1416
 msgid "Exclude custom post fields:"
 msgstr ""
 
-#: classes/Views/Settings.php:1377
+#: classes/Views/Settings.php:1425
 msgid "Exclude custom user fields:"
 msgstr ""
 
-#: classes/Views/Settings.php:1418
+#: classes/Views/Settings.php:1466
 msgid "You can use the * wildcard to exclude multiple matching custom fields. For example to exclude all custom fields starting with wp123 enter wp123*"
 msgstr ""
 
-#: classes/Views/Settings.php:1446
+#: classes/Views/Settings.php:1506
 msgid "These settings are for advanced users."
 msgstr ""
 
-#: classes/Views/Settings.php:1450
+#: classes/Views/Settings.php:1510
 msgid "Reset plugin settings to default"
 msgstr ""
 
-#: classes/Views/Settings.php:1451
+#: classes/Views/Settings.php:1511
 msgid "Use this button to <em>factory reset</em> the plugin. This means that all the configured settings will be reset to default and all email notifications, scheduled reports, external database / third party services connections, archiving and mirroring rule will be deleted. NOTE: the activity log data will not be purged. Use the setting below to purge the activity log."
 msgstr ""
 
-#: classes/Views/Settings.php:1455
+#: classes/Views/Settings.php:1515
 msgid "Reset Settings"
 msgstr ""
 
-#: classes/Views/Settings.php:1457
+#: classes/Views/Settings.php:1517
 msgid "RESET"
 msgstr ""
 
-#: classes/Views/Settings.php:1463
+#: classes/Views/Settings.php:1523
 msgid "Purge the WordPress activity log"
 msgstr ""
 
-#: classes/Views/Settings.php:1464
+#: classes/Views/Settings.php:1524
 msgid "Click the Purge button below to delete all the data from the WordPress activity log and start afresh."
 msgstr ""
 
-#: classes/Views/Settings.php:1468
+#: classes/Views/Settings.php:1528
 msgid "Purge Activity Log"
 msgstr ""
 
-#: classes/Views/Settings.php:1470
+#: classes/Views/Settings.php:1530
 msgid "PURGE"
 msgstr ""
 
-#: classes/Views/Settings.php:1471
+#: classes/Views/Settings.php:1531
 msgid "Activity log successfully purged"
 msgstr ""
 
-#: classes/Views/Settings.php:1478
+#: classes/Views/Settings.php:1538
 msgid "MainWP child site stealth mode"
 msgstr ""
 
-#: classes/Views/Settings.php:1479
+#: classes/Views/Settings.php:1539
 msgid "This option is enabled automatically when the plugin detects the MainWP Child plugin on the site. When this setting is enabled plugin access is restricted to the administrator who installs the plugin, the plugin is not shown in the list of installed plugins and no admin notifications are shown. Disable this option to change the plugin to the default setup."
 msgstr ""
 
-#: classes/Views/Settings.php:1483
+#: classes/Views/Settings.php:1543
 msgid "Enable MainWP child site stealth mode"
 msgstr ""
 
-#: classes/Views/Settings.php:1506
+#: classes/Views/Settings.php:1566
 msgid "Do you want to delete the plugin data from the database upon uninstall?"
 msgstr ""
 
-#: classes/Views/Settings.php:1507
+#: classes/Views/Settings.php:1567
 msgid "The plugin saves the activity log data and settings in the WordPress database. By default upon uninstalling the plugin the data is kept in the database so if it is installed again, you can still access the data. If the data is deleted it is not possible to recover it so you won't be able to access it again even when you reinstall the plugin."
 msgstr ""
 
-#: classes/Views/Settings.php:1511
+#: classes/Views/Settings.php:1571
 msgid "Remove data on uninstall"
 msgstr ""
 
-#: classes/Views/Settings.php:1536
+#: classes/Views/Settings.php:1596
 msgid "Are you sure you want to reset all the plugin settings to default? This action cannot be undone."
 msgstr ""
 
-#: classes/Views/Settings.php:1546
+#: classes/Views/Settings.php:1606
 msgid "Are you sure you want to purge all the activity log data?"
 msgstr ""
 
-#: classes/Views/Settings.php:1570
+#: classes/Views/Settings.php:1635
 msgid "MainWP Child plugin is not active on this website."
 msgstr ""
 
-#: classes/Views/Settings.php:1640
+#: classes/Views/Settings.php:1705
 msgid "The specified value is not a valid URL!"
 msgstr ""
 
-#: classes/Views/Settings.php:1641
+#: classes/Views/Settings.php:1706
 msgid "The specified value is not a valid post type!"
 msgstr ""
 
-#: classes/Views/Settings.php:1642
+#: classes/Views/Settings.php:1707
 msgid "The specified value is not a valid post status!"
 msgstr ""
 
-#: classes/Views/Settings.php:1643
+#: classes/Views/Settings.php:1708
 msgid "The specified value is not a valid IP address!"
 msgstr ""
 
-#: classes/Views/Settings.php:1644
+#: classes/Views/Settings.php:1709
 msgid "The specified value is not a user nor a role!"
 msgstr ""
 
-#: classes/Views/Settings.php:1645
+#: classes/Views/Settings.php:1710
 msgid "Filename cannot be added because it contains invalid characters."
 msgstr ""
 
-#: classes/Views/Settings.php:1646
+#: classes/Views/Settings.php:1711
 msgid "File extension cannot be added because it contains invalid characters."
 msgstr ""
 
-#: classes/Views/Settings.php:1647
+#: classes/Views/Settings.php:1712
 msgid "Directory cannot be added because it contains invalid characters."
 msgstr ""
 
-#: classes/Views/Settings.php:1649
+#: classes/Views/Settings.php:1714
 msgid "Please save any changes before switching tabs."
 msgstr ""
 
-#: classes/Views/Settings.php:1662
+#: classes/Views/Settings.php:1727
 msgid "You have to select at least one column!"
 msgstr ""
 
-#: classes/Views/Settings.php:1896
-#: classes/Views/Settings.php:1918
+#: classes/Views/Settings.php:2006
+#: classes/Views/Settings.php:2028
 msgid "Nonce Verification Failed."
 msgstr ""
 
-#: classes/Views/Settings.php:1904
+#: classes/Views/Settings.php:2014
 msgid "Plugin settings have been reset."
 msgstr ""
 
-#: classes/Views/Settings.php:1933
+#: classes/Views/Settings.php:2043
 msgid "Tables has been reset."
 msgstr ""
 
-#: classes/Views/Settings.php:1935
+#: classes/Views/Settings.php:2045
 msgid "Reset query failed."
 msgstr ""
 
-#: classes/Views/Settings.php:1950
+#: classes/Views/Settings.php:2091
 msgid "Activity log retention"
 msgstr ""
 
-#: classes/Views/Settings.php:1973
+#: classes/Views/Settings.php:2114
 msgid "Days"
 msgstr ""
 
-#: classes/Views/Settings.php:1974
+#: classes/Views/Settings.php:2115
 msgid "Months"
 msgstr ""
 
-#: classes/Views/Settings.php:1975
+#: classes/Views/Settings.php:2116
 msgid "Years"
 msgstr ""
 
-#: classes/Views/Settings.php:1990
+#: classes/Views/Settings.php:2131
 msgid "Delete events older than"
 msgstr ""
 
-#: classes/Views/Settings.php:2019
+#: classes/Views/Settings.php:2160
 msgid "You can run the purging process now by clicking the button below."
 msgstr ""
 
-#: classes/Views/Settings.php:2035
+#: classes/Views/Settings.php:2176
 msgid "Purge Old Data"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:189
+#: classes/Views/ToggleAlerts.php:192
 msgid "Basic"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:190
+#: classes/Views/ToggleAlerts.php:193
 msgid "Geek"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:191
+#: classes/Views/ToggleAlerts.php:194
 msgid "Custom"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:208
+#: classes/Views/ToggleAlerts.php:211
 msgid "Enable/Disable alerts"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:210
+#: classes/Views/ToggleAlerts.php:213
 msgid "Third party plugins"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:221
+#: classes/Views/ToggleAlerts.php:224
 msgid "Log Level: "
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:241
+#: classes/Views/ToggleAlerts.php:244
 msgid "Choose your query and enter your search term"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:243
+#: classes/Views/ToggleAlerts.php:246
 msgid "Event code"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:249
+#: classes/Views/ToggleAlerts.php:252
 msgid "OR"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:251
+#: classes/Views/ToggleAlerts.php:254
 msgid "Choose a category"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:253
+#: classes/Views/ToggleAlerts.php:256
 msgid "All categories"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:295
+#: classes/Views/ToggleAlerts.php:298
 #: defaults.php:1385
 msgid "Custom Post Types"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:319
+#: classes/Views/ToggleAlerts.php:322
 msgid "Please activate WooCommerce to enable this alert"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:327
+#: classes/Views/ToggleAlerts.php:330
 msgid "Please activate the Yoast SEO Plugin"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:335
+#: classes/Views/ToggleAlerts.php:338
 msgid "Your website is a single site so the multisite events have been disabled."
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:447
+#: classes/Views/ToggleAlerts.php:450
 msgid "Log Level Updated"
 msgstr ""
 
 #. translators: Alerts log level.
-#: classes/Views/ToggleAlerts.php:451
+#: classes/Views/ToggleAlerts.php:454
 #, php-format
 msgid "The %s log level has been successfully loaded and applied."
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:455
+#: classes/Views/ToggleAlerts.php:458
 msgid "OK"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:470
+#: classes/Views/ToggleAlerts.php:473
 msgid "Enable File Integrity Scanner"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:472
+#: classes/Views/ToggleAlerts.php:475
 msgid "The file integrity scanner is switched off. To enable this event it has to be switched on."
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:476
+#: classes/Views/ToggleAlerts.php:479
 msgid "SWITCH ON"
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:477
+#: classes/Views/ToggleAlerts.php:480
 msgid "DISABLE EVENT"
 msgstr ""
 
@@ -9380,7 +9382,7 @@ msgstr ""
 #: classes/WPSensors/class-acf-sensor.php:228
 #: classes/WPSensors/class-acf-sensor.php:242
 #: classes/WPSensors/class-acf-sensor.php:243
-#: classes/WPSensors/class-gravity-forms-sensor.php:1519
+#: classes/WPSensors/class-gravity-forms-sensor.php:1513
 #: classes/WPSensors/class-paid-memberships-pro-sensor.php:152
 #: classes/WPSensors/class-paid-memberships-pro-sensor.php:153
 #: classes/WPSensors/class-paid-memberships-pro-sensor.php:185
@@ -9388,7 +9390,7 @@ msgstr ""
 #: classes/WPSensors/class-paid-memberships-pro-sensor.php:219
 #: classes/WPSensors/class-paid-memberships-pro-sensor.php:220
 #: classes/WPSensors/class-woocommerce-public-sensor.php:740
-#: classes/WPSensors/class-woocommerce-sensor.php:1124
+#: classes/WPSensors/class-woocommerce-sensor.php:1132
 #: classes/WPSensors/class-yoast-seo-sensor.php:373
 #: classes/WPSensors/class-yoast-seo-sensor.php:567
 #: classes/WPSensors/class-yoast-seo-sensor.php:1126
@@ -9418,16 +9420,16 @@ msgstr ""
 msgid "none"
 msgstr ""
 
-#: classes/WPSensors/class-gravity-forms-sensor.php:1269
+#: classes/WPSensors/class-gravity-forms-sensor.php:1263
 msgid "moved to trash"
 msgstr ""
 
-#: classes/WPSensors/class-gravity-forms-sensor.php:1298
+#: classes/WPSensors/class-gravity-forms-sensor.php:1292
 msgid "restored"
 msgstr ""
 
-#: classes/Helpers/class-wp-helper.php:1211
-#: classes/WPSensors/class-gravity-forms-sensor.php:1604
+#: classes/Helpers/class-wp-helper.php:1259
+#: classes/WPSensors/class-gravity-forms-sensor.php:1598
 msgid "Not found"
 msgstr ""
 
@@ -10057,8 +10059,8 @@ msgid "Emails"
 msgstr ""
 
 #: classes/WPSensors/class-paid-memberships-pro-sensor.php:132
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1619
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1627
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1648
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1656
 #: classes/WPSensors/Helpers/class-paid-memberships-pro-helper.php:225
 msgid "Never"
 msgstr ""
@@ -10155,12 +10157,12 @@ msgstr ""
 msgid "On backorder"
 msgstr ""
 
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:914
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:972
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:952
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1001
 msgid "Guest"
 msgstr ""
 
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:936
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:966
 #: classes/WPSensors/class-yoast-seo-sensor.php:1744
 #: classes/WPSensors/class-yoast-seo-sensor.php:1745
 #: classes/WPSensors/class-yoast-seo-sensor.php:1746
@@ -10170,43 +10172,43 @@ msgstr ""
 msgid "None supplied"
 msgstr ""
 
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1485
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1486
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1514
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1515
 msgid "Visible"
 msgstr ""
 
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1485
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1486
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1514
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1515
 msgid "Non-Visible"
 msgstr ""
 
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1547
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1548
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1555
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1556
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1564
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1565
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1566
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1567
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1576
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1577
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1584
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1585
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1593
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1594
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1595
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1596
 msgid "File is missing"
 msgstr ""
 
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1615
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1623
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1644
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1652
 msgid "Unlimited"
 msgstr ""
 
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1746
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:1775
 msgid "Store Default"
 msgstr ""
 
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:2246
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:2247
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:2275
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:2276
 msgid "Does not expire"
 msgstr ""
 
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:2443
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:2500
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:2472
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:2529
 msgid "Not supplied"
 msgstr ""
 
@@ -10308,19 +10310,19 @@ msgstr ""
 msgid "Excluded users"
 msgstr ""
 
-#: classes/WPSensors/class-wp-content-sensor.php:964
+#: classes/WPSensors/class-wp-content-sensor.php:982
 msgid "Default template"
 msgstr ""
 
-#: classes/WPSensors/class-wp-content-sensor.php:1073
+#: classes/WPSensors/class-wp-content-sensor.php:1091
 msgid "No previous image"
 msgstr ""
 
-#: classes/WPSensors/class-wp-content-sensor.php:1074
+#: classes/WPSensors/class-wp-content-sensor.php:1092
 msgid "No image"
 msgstr ""
 
-#: classes/WPSensors/class-wp-content-sensor.php:1641
+#: classes/WPSensors/class-wp-content-sensor.php:1659
 msgid "no tags"
 msgstr ""
 
@@ -10340,25 +10342,25 @@ msgstr ""
 msgid "sites & users can be registered"
 msgstr ""
 
-#: classes/WPSensors/class-wp-system-sensor.php:326
+#: classes/WPSensors/class-wp-system-sensor.php:327
 msgid "Unknown or Invalid (non-existing)"
 msgstr ""
 
-#: classes/WPSensors/class-wp-system-sensor.php:912
-#: classes/WPSensors/class-wp-system-sensor.php:913
+#: classes/WPSensors/class-wp-system-sensor.php:919
+#: classes/WPSensors/class-wp-system-sensor.php:920
 msgid "latest posts"
 msgstr ""
 
-#: classes/WPSensors/class-wp-system-sensor.php:912
-#: classes/WPSensors/class-wp-system-sensor.php:913
+#: classes/WPSensors/class-wp-system-sensor.php:919
+#: classes/WPSensors/class-wp-system-sensor.php:920
 msgid "static page"
 msgstr ""
 
-#: classes/WPSensors/class-wp-system-sensor.php:1087
+#: classes/WPSensors/class-wp-system-sensor.php:1094
 msgid "automatically update to all new versions of WordPress"
 msgstr ""
 
-#: classes/WPSensors/class-wp-system-sensor.php:1087
+#: classes/WPSensors/class-wp-system-sensor.php:1094
 msgid "automatically update maintenance and security releases only"
 msgstr ""
 
@@ -10839,19 +10841,19 @@ msgstr ""
 msgid "WooCommerce Order"
 msgstr ""
 
-#: classes/WPSensors/Helpers/class-woocommerce-helper.php:378
+#: classes/WPSensors/Helpers/class-woocommerce-helper.php:415
 msgid "Product stock changes:"
 msgstr ""
 
-#: classes/WPSensors/Helpers/class-woocommerce-helper.php:381
+#: classes/WPSensors/Helpers/class-woocommerce-helper.php:418
 msgid "Product admin:"
 msgstr ""
 
-#: classes/WPSensors/Helpers/class-woocommerce-helper.php:384
+#: classes/WPSensors/Helpers/class-woocommerce-helper.php:421
 msgid "Product changes:"
 msgstr ""
 
-#: classes/WPSensors/Helpers/class-woocommerce-helper.php:387
+#: classes/WPSensors/Helpers/class-woocommerce-helper.php:424
 msgid "Product attributes:"
 msgstr ""
 
@@ -10907,39 +10909,39 @@ msgstr ""
 msgid "records is not provided or incorrect"
 msgstr ""
 
-#: classes/Writers/class-html-writer.php:430
+#: classes/Writers/class-html-writer.php:471
 msgid "Report Date"
 msgstr ""
 
-#: classes/Writers/class-html-writer.php:431
+#: classes/Writers/class-html-writer.php:472
 msgid "Report Time"
 msgstr ""
 
-#: classes/Writers/class-html-writer.php:450
+#: classes/Writers/class-html-writer.php:491
 msgid "Timezone"
 msgstr ""
 
-#: classes/Writers/class-html-writer.php:451
+#: classes/Writers/class-html-writer.php:492
 msgid "Generated by"
 msgstr ""
 
-#: classes/Writers/class-html-writer.php:454
+#: classes/Writers/class-html-writer.php:495
 msgid "Business Name"
 msgstr ""
 
-#: classes/Writers/class-html-writer.php:455
+#: classes/Writers/class-html-writer.php:496
 msgid "Contact Name"
 msgstr ""
 
-#: classes/Writers/class-html-writer.php:456
+#: classes/Writers/class-html-writer.php:497
 msgid "Contact Email"
 msgstr ""
 
-#: classes/Writers/class-html-writer.php:457
+#: classes/Writers/class-html-writer.php:498
 msgid "Contact Phone"
 msgstr ""
 
-#: classes/Writers/class-html-writer.php:488
+#: classes/Writers/class-html-writer.php:529
 msgid "Report Criteria"
 msgstr ""
 
@@ -13696,11 +13698,11 @@ msgstr ""
 msgid "WordPress deleted these tables from the database."
 msgstr ""
 
-#: classes/Views/AuditLog.php:491
+#: classes/Views/AuditLog.php:508
 msgid "Add Note"
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1365
+#: classes/Controllers/class-alert-manager.php:1367
 msgid "Connected"
 msgstr ""
 
@@ -13708,11 +13710,11 @@ msgstr ""
 msgid "Please enter one or more valid email addresses separated by commas, with no spaces."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:319
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:322
 msgid "Email can not be empty!"
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:359
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:362
 msgid "There are builder errors that needs to be fixed!"
 msgstr ""
 
@@ -13720,11 +13722,11 @@ msgstr ""
 msgid "You do not have permission to install plugins."
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1364
+#: classes/Controllers/class-alert-manager.php:1366
 msgid "Completed"
 msgstr ""
 
-#: classes/Controllers/class-connection.php:278
+#: classes/Controllers/class-connection.php:294
 msgid "Error establishing a database connection. DB username or password are not valid."
 msgstr ""
 
@@ -13830,71 +13832,67 @@ msgstr ""
 msgid "This value is currently defined via the %s PHP constant and takes priority over the value saved in the database."
 msgstr ""
 
-#: classes/Helpers/class-notices.php:518
+#: classes/Helpers/class-notices.php:566
 msgid "Failed to save the survey preference. Please try again."
 msgstr ""
 
-#: classes/Helpers/class-notices.php:541
-#: classes/Helpers/class-notices.php:763
+#: classes/Helpers/class-notices.php:589
+#: classes/Helpers/class-notices.php:795
 msgid "Failed to dismiss the notice. Please try again."
 msgstr ""
 
-#: classes/Helpers/class-notices.php:598
+#: classes/Helpers/class-notices.php:646
 msgid "Got 2 minutes? Help us shape the future of WP Activity Log"
 msgstr ""
 
-#: classes/Helpers/class-notices.php:599
+#: classes/Helpers/class-notices.php:647
 msgid "Take the survey"
 msgstr ""
 
-#: classes/Helpers/class-notices.php:621
+#: classes/Helpers/class-notices.php:669
 msgid "Great news! We've added support for LearnDash LMS."
 msgstr ""
 
-#: classes/Helpers/class-notices.php:622
+#: classes/Helpers/class-notices.php:670
 msgid "You can now track course creation, lesson modifications, student enrollments, quiz completions, and more."
 msgstr ""
 
-#: classes/Helpers/class-notices.php:623
+#: classes/Helpers/class-notices.php:671
 msgid "To help keep your activity log focused and efficient, we've carefully selected which events are enabled by default. You can review and customize which LearnDash events you want to track at any time."
 msgstr ""
 
-#: classes/Helpers/class-notices.php:624
+#: classes/Helpers/class-notices.php:672
 msgid "Review Settings"
 msgstr ""
 
-#: classes/Helpers/class-notices.php:625
+#: classes/Helpers/class-notices.php:673
 msgid "Not Now"
 msgstr ""
 
-#: classes/Helpers/class-notices.php:790
+#: classes/Helpers/class-notices.php:831
 msgid "Upgrade to premium"
 msgstr ""
 
-#: classes/Helpers/class-notices.php:793
+#: classes/Helpers/class-notices.php:834
 msgid "Black Friday"
 msgstr ""
 
-#: classes/Helpers/class-notices.php:793
+#: classes/Helpers/class-notices.php:834
 msgid "sale now live!"
 msgstr ""
 
-#: classes/Helpers/class-notices.php:795
-msgid "Get offer now"
-msgstr ""
-
 #. translators: The column name.
-#: classes/ListAdminEvents/class-list-events.php:813
+#: classes/ListAdminEvents/class-list-events.php:856
 #, php-format
 msgid "Select %s"
 msgstr ""
 
-#: classes/notification/class-notifications.php:748
+#: classes/notification/class-notifications.php:771
 msgid "One or more notification settings could not be enabled because no email was set for them. Please specify custom recipients for all notification settings enabled, or, configure at least one default recipient in the Notification Settings tab."
 msgstr ""
 
 #. translators: 1: retention period, 2: time until next scheduled cleanup.
-#: classes/Views/Settings.php:2014
+#: classes/Views/Settings.php:2155
 #, php-format
 msgid "The next scheduled purging of activity log data that is older than %1$s is in %2$s."
 msgstr ""
@@ -14406,21 +14404,23 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:2576
+#: classes/WPSensors/class-woocommerce-sensor-helper-second.php:2619
 msgid "No product title found"
 msgstr ""
 
-#: classes/WPSensors/class-wp-plugins-themes-sensor.php:428
-#: classes/WPSensors/class-wp-plugins-themes-sensor.php:525
-#: classes/WPSensors/class-wp-plugins-themes-sensor.php:605
-#: classes/WPSensors/class-wp-plugins-themes-sensor.php:673
+#: classes/WPSensors/class-wp-plugins-themes-sensor.php:470
+#: classes/WPSensors/class-wp-plugins-themes-sensor.php:567
+#: classes/WPSensors/class-wp-plugins-themes-sensor.php:647
+#: classes/WPSensors/class-wp-plugins-themes-sensor.php:720
+#: classes/WPSensors/class-wp-plugins-themes-sensor.php:1327
 msgid "True"
 msgstr ""
 
-#: classes/WPSensors/class-wp-plugins-themes-sensor.php:428
-#: classes/WPSensors/class-wp-plugins-themes-sensor.php:525
-#: classes/WPSensors/class-wp-plugins-themes-sensor.php:605
-#: classes/WPSensors/class-wp-plugins-themes-sensor.php:673
+#: classes/WPSensors/class-wp-plugins-themes-sensor.php:470
+#: classes/WPSensors/class-wp-plugins-themes-sensor.php:567
+#: classes/WPSensors/class-wp-plugins-themes-sensor.php:647
+#: classes/WPSensors/class-wp-plugins-themes-sensor.php:720
+#: classes/WPSensors/class-wp-plugins-themes-sensor.php:1327
 msgid "False"
 msgstr ""
 
@@ -14540,8 +14540,8 @@ msgid_plural "payments"
 msgstr[0] ""
 msgstr[1] ""
 
-#: classes/WPSensors/Helpers/class-wp-plugins-themes-helper.php:219
-#: classes/WPSensors/Helpers/class-wp-plugins-themes-helper.php:234
+#: classes/WPSensors/Helpers/class-wp-plugins-themes-helper.php:221
+#: classes/WPSensors/Helpers/class-wp-plugins-themes-helper.php:236
 msgid "Inactive"
 msgstr ""
 
@@ -14579,7 +14579,7 @@ msgstr ""
 msgid "User entered the wrong password while trying to access the password-protected post %PostTitle%."
 msgstr ""
 
-#: classes/MainWPAddon/class-mainwp-helper.php:210
+#: classes/MainWPAddon/class-mainwp-helper.php:211
 msgid "Access denied."
 msgstr ""
 
@@ -14591,60 +14591,60 @@ msgstr ""
 msgid "Deactivating..."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:403
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:406
 msgid "An error occurred while saving notification settings. Please try again."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:664
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:708
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:667
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:711
 msgid "Please fill in all required fields."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:767
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:770
 msgid "Please provide email body (text)."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:770
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:773
 msgid "Please provide email subject."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:773
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:776
 msgid "Please specify a default email address in the settings to send a test email."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:819
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:822
 msgid "Please provide Twilio SID."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:822
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:825
 msgid "Please provide Twilio AUTH."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:825
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:828
 msgid "Please provide Twilio number."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:845
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:848
 msgid "Please provide SMS text."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:848
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:851
 msgid "Please provide an SMS number to send a test message. You can add this in the default settings at the top of this page."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:895
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:898
 msgid "Please provide a Slack bot token."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:915
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:918
 msgid "Please provide Slack text."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:918
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:921
 msgid "Invalid Slack bot token or channel. Please provide both a Slack channel and a valid bot token to send a test message."
 msgstr ""
 
-#: classes/Helpers/settings/admin/wsal-notification-settings.js:950
+#: classes/Helpers/settings/admin/wsal-notification-settings.js:953
 msgid "An error occurred while sending the test Slack message. Please try again."
 msgstr ""
 
@@ -14754,20 +14754,59 @@ msgstr ""
 msgid "Changed the Site Icon from %old_filename% to %filename%."
 msgstr ""
 
-#: classes/Controllers/class-alert-manager.php:1366
+#. translators: %s: WordPress user the AI agent acted as.
+#: classes/AtarimAddon/class-atarim-addon.php:206
+#, php-format
+msgid "(via %s)"
+msgstr ""
+
+#: classes/Controllers/class-alert-manager.php:1368
 msgid "Disconnected"
 msgstr ""
 
-#: classes/Controllers/class-alert.php:546
+#: classes/Controllers/class-alert.php:545
 msgid "Get instant alerts for events like this with Premium"
 msgstr ""
 
-#: classes/Controllers/class-alert.php:547
+#: classes/Controllers/class-alert.php:546
 msgid "Monitor and manage active user sessions with Premium"
 msgstr ""
 
-#: classes/Controllers/class-connection.php:294
+#: classes/Controllers/class-connection.php:310
 msgid "Error establishing a database connection."
+msgstr ""
+
+#. translators: %s: database name.
+#: classes/Controllers/class-connection.php:316
+#, php-format
+msgid "Error: Database %s is unknown."
+msgstr ""
+
+#: classes/Controllers/class-connection.php:886
+msgid "Could not connect to the archive database."
+msgstr ""
+
+#: classes/Controllers/class-connection.php:922
+#: classes/Entities/Archive/class-archive-records.php:151
+msgid "An activity log transfer is already running. Please try again later."
+msgstr ""
+
+#: classes/Entities/Archive/class-archive-records.php:80
+#: classes/Entities/Archive/class-archive-records.php:129
+msgid "Could not transfer the activity log. Check the database connection and permissions, then try again."
+msgstr ""
+
+#: classes/Entities/Archive/class-archive-records.php:177
+msgid "Another activity log transfer took over. The source records have been retained, please try again."
+msgstr ""
+
+#: classes/Entities/Archive/class-archive-records.php:530
+#: classes/Entities/Archive/class-archive-records.php:553
+msgid "A separate archive database connection is required."
+msgstr ""
+
+#: classes/Entities/Archive/class-archive-records.php:545
+msgid "Could not connect to the activity log database."
 msgstr ""
 
 #. translators: 1: Bolded "Submit & Deactivate" label. 2: Bolded "Skip & Deactivate" label.
@@ -14802,38 +14841,74 @@ msgstr ""
 msgid "Unlock Priority Support with Premium"
 msgstr ""
 
+#: classes/Free/assets/upgrade-to-premium.php:140
+msgid "Black Friday Sale"
+msgstr ""
+
 #. translators: 1: Plugin name. 2: Plugin version number.
-#: classes/Helpers/class-notices.php:199
+#: classes/Helpers/class-notices.php:247
 #, php-format
 msgid "%1$s has been updated to version %2$s"
 msgstr ""
 
-#: classes/Helpers/class-notices.php:258
+#: classes/Helpers/class-notices.php:306
 msgid "view changelog"
 msgstr ""
 
-#: classes/Helpers/class-notices.php:260
-#: classes/Helpers/class-notices.php:365
+#: classes/Helpers/class-notices.php:308
+#: classes/Helpers/class-notices.php:413
 msgid "Dismiss this notice"
 msgstr ""
 
-#: classes/Helpers/class-notices.php:361
+#: classes/Helpers/class-notices.php:409
 msgid "Know about important changes before they become problems"
 msgstr ""
 
-#: classes/Helpers/class-notices.php:362
+#: classes/Helpers/class-notices.php:410
 msgid "Receive alerts for critical activity, monitor active user sessions, and keep a complete audit trail of everything happening on your site."
 msgstr ""
 
-#: classes/Helpers/class-notices.php:363
+#: classes/Helpers/class-notices.php:411
 msgid "Unlock Premium Features"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:250
+#: classes/Helpers/class-notices.php:836
+msgid "Get Offer Now"
+msgstr ""
+
+#: classes/Licensing/class-licensing-factory.php:689
+msgid "Please enter a license key."
+msgstr ""
+
+#: classes/Licensing/class-licensing-factory.php:695
+msgid "This license key is not valid. Please check it and try again."
+msgstr ""
+
+#: classes/Licensing/class-licensing-factory.php:701
+msgid "This type of license key is not supported by this version of WP Activity Log."
+msgstr ""
+
+#: classes/Licensing/class-licensing-factory.php:711
+msgid "The license could not be activated."
+msgstr ""
+
+#: classes/Licensing/class-licensing-helper.php:219
+msgid "Unknown error"
+msgstr ""
+
+#. translators: 1: number of sites of the network, 2: plugin name, 3: available license activations
+#: classes/Licensing/class-licensing-helper.php:299
+#, php-format
+msgid "This network has %1$d sites, but your %2$s license only has %3$d activation available. Upgrade your license or remove sites from the network, then try again."
+msgid_plural "This network has %1$d sites, but your %2$s license only has %3$d activations available. Upgrade your license or remove sites from the network, then try again."
+msgstr[0] ""
+msgstr[1] ""
+
+#: classes/ListAdminEvents/class-list-events.php:266
 msgid "Quickly find the exact log data you need with advanced filters and saved searches with"
 msgstr ""
 
-#: classes/ListAdminEvents/class-list-events.php:251
+#: classes/ListAdminEvents/class-list-events.php:267
 msgid "Premium"
 msgstr ""
 
@@ -14841,35 +14916,35 @@ msgstr ""
 msgid "<strong>UPGRADE notice: </strong> WP Activity Log is updating the database tables where the activity log is stored. The duration of this process varies depending on the size of the activity log. The upgrade is running in the background and won't affect your website. For more information please refer to this <a href=\"https://melapress.com/support/kb/upgrade-database-process-442/?utm_source=plugin&utm_medium=wsal&utm_campaign=db-upgrade-notice-kb\" target=\"_blank\">knowledge base entry</a>."
 msgstr ""
 
-#: classes/notification/options/notifications-highlights.php:202
+#: classes/notification/options/notifications-highlights.php:203
 msgid "Custom activity log notifications"
 msgstr ""
 
-#: classes/notification/options/notifications-highlights.php:214
+#: classes/notification/options/notifications-highlights.php:215
 msgid "Create custom report schedules, get instant alerts via email, SMS, and Slack, create advanced notification rules, and more."
 msgstr ""
 
-#: classes/notification/options/notifications-highlights.php:215
+#: classes/notification/options/notifications-highlights.php:216
 msgid "Unlock Advanced Notifications"
 msgstr ""
 
-#: classes/Views/AuditLog.php:470
+#: classes/Views/AuditLog.php:487
 msgid "Get scheduled reports for content and publishing activity with Premium"
 msgstr ""
 
-#: classes/Views/AuditLog.php:529
+#: classes/Views/AuditLog.php:546
 msgid "Add Notes to Activity Log Entries"
 msgstr ""
 
-#: classes/Views/AuditLog.php:530
+#: classes/Views/AuditLog.php:547
 msgid "Keep important context alongside your activity log data by adding notes to individual log entries. Document investigations, explain changes, track follow-up actions, and collaborate more effectively with your team."
 msgstr ""
 
-#: classes/Views/AuditLog.php:531
+#: classes/Views/AuditLog.php:548
 msgid "Available in WP Activity Log Premium."
 msgstr ""
 
-#: classes/Views/AuditLog.php:532
+#: classes/Views/AuditLog.php:549
 msgid "Upgrade to Premium"
 msgstr ""
 
@@ -14957,83 +15032,87 @@ msgstr ""
 msgid "Get fast, professional support from a real human with an average response time of under 8 hours."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:699
+#: classes/Views/class-setup-wizard.php:701
 msgid "While the plugin efficiently stores data in your WordPress database, keeping more data will use more storage space. If you need to retain large amounts of activity log data, we recommend <a href=\"https://melapress.com/wordpress-activity-log/features/?utm_source=plugin&amp;utm_medium=wsal&amp;utm_campaign=install-wizard-retention-upgrade\" rel=\"nofollow\" target=\"_blank\">upgrading to Premium</a> and using our database tools to store the activity log in an external database. You can also store the logs in third party services such as Loggly, AWS CloudWatch, Slack and other solutions"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:965
+#: classes/Views/class-setup-wizard.php:967
 msgid "Monitor your website more efficiently with Premium"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:968
+#: classes/Views/class-setup-wizard.php:970
 msgid "Save time with automated reports, stay informed with instant email notifications, and find important activity faster with advanced search and filtering."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:968
+#: classes/Views/class-setup-wizard.php:970
 msgid "See what’s included in Premium"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:976
+#: classes/Views/class-setup-wizard.php:978
 msgid "WP Activity Log is now configured and has already started recording changes and user activity on your WordPress website."
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:978
+#: classes/Views/class-setup-wizard.php:980
 msgid "To help you get the most out of the plugin, here are some useful resources:"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:988
+#: classes/Views/class-setup-wizard.php:990
 msgid "Complete list of event IDs"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:993
+#: classes/Views/class-setup-wizard.php:995
 msgid "Understanding events and event IDs"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:1003
+#: classes/Views/class-setup-wizard.php:1005
 msgid "WP Activity Log features and documentation"
 msgstr ""
 
-#: classes/Views/class-setup-wizard.php:1015
+#: classes/Views/class-setup-wizard.php:1017
 msgid "Open Activity Log"
 msgstr ""
 
-#: classes/Views/Help.php:207
+#: classes/Views/Help.php:208
 msgid "Do you need help or want to report an issue?"
 msgstr ""
 
-#: classes/Views/Help.php:210
+#: classes/Views/Help.php:211
 msgid "If you've encountered a problem or would like to report an issue while using WP Activity Log, click the button below to open a support ticket. As a Premium user, you receive dedicated 1-to-1 email support."
 msgstr ""
 
-#: classes/Views/Help.php:213
+#: classes/Views/Help.php:214
 msgid "Open a support ticket"
 msgstr ""
 
-#: classes/Views/Help.php:217
+#: classes/Views/Help.php:218
 msgid "If you've encountered a problem or have something to report while using WP Activity Log, support for the free plugin users is provided via the plugin support forums. Dedicated 1-to-1 email support is available for premium users."
 msgstr ""
 
-#: classes/Views/Help.php:220
+#: classes/Views/Help.php:221
 msgid "Free Support Forums"
 msgstr ""
 
-#: classes/Views/Help.php:222
+#: classes/Views/Help.php:223
 msgid "Upgrade to Get 1-to-1 Email Support"
 msgstr ""
 
-#: classes/Views/Settings.php:601
+#: classes/Views/Settings.php:618
 msgid "For security and auditing purposes, a record of all of your logged-in actions and changes within the WordPress dashboard will be recorded in an activity log with the <a href=\"https://melapress.com/?utm_source=plugin&utm_medium=wsal&utm_campaign=login-page-notification\" target=\"_blank\">WP Activity Log plugin</a>. The audit log also includes the IP address where you accessed this site from."
 msgstr ""
 
-#: classes/Views/Settings.php:1029
+#: classes/Views/Settings.php:1074
 msgid "<a href=\"https://melapress.com/wordpress-activity-log/pricing/?utm_source=plugin&utm_medium=wsal&utm_campaign=settings-retention-upgrade\" target=\"_blank\">Upgrade to Premium</a> to store the activity log data in an external database."
 msgstr ""
 
-#: classes/Views/Settings.php:1447
+#: classes/Views/Settings.php:1507
 msgid "If you have any questions <a href=\"https://melapress.com/contact/?utm_source=plugin&utm_medium=wsal&utm_campaign=settings-advanced-contact-us\" target=\"_blank\">contact us</a>."
 msgstr ""
 
-#: classes/Views/ToggleAlerts.php:229
+#: classes/Views/Settings.php:2079
+msgid "Old data could not be purged."
+msgstr ""
+
+#: classes/Views/ToggleAlerts.php:232
 msgid "Use the Log level drop down menu above to use one of our preset log levels. Alternatively you can enable or disable any of the individual events from the below tabs. Refer to <a href=\"https://melapress.com/support/kb/wp-activity-log-list-event-ids/?utm_source=plugin&utm_medium=wsal&utm_campaign=toggle-events-event-ids-list\" target=\"_blank\">the complete list of WordPress activity log event IDs</a> for reference on all the events the plugin can keep a log of."
 msgstr ""
 
@@ -15069,7 +15148,7 @@ msgstr ""
 msgid "Unlock more Paid Memberships Pro events with Premium."
 msgstr ""
 
-#: classes/WPSensors/class-wp-user-profile-sensor.php:485
+#: classes/WPSensors/class-wp-user-profile-sensor.php:503
 msgid "no role"
 msgstr ""
 

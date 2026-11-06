@@ -4,7 +4,7 @@
  * Plugin Name:       Mail Queue
  * Plugin URI:        https://www.webdesign-muenchen.de/wordpress-plugin-mail-queue/
  * Description:       Take Control and improve Security of wp_mail(). Queue and log outgoing emails, and get alerted, if your website wants to send more emails than usual.
- * Version:           1.6.1
+ * Version:           1.6.2
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Author:            WDM
@@ -20,7 +20,25 @@ if (!defined('ABSPATH')) { exit; }
 PLUGIN VERSION
 **************************************************************** */
 
-$wdm_wpma_version = '1.6.1';
+// Constant, not (only) a global: WP-CLI includes plugin files from function
+// scope, so a top-level assignment never reaches $GLOBALS and every
+// `global $wdm_wpma_version` inside a function reads null (same root cause as
+// the WP-CLI null-global bug fixed for the settings in 1.5.2). Everything in
+// the plugin reads the constant; the variable is kept for one release in case
+// a host or MU plugin still reads it.
+define('WDM_WPMA_VERSION', '1.6.2');
+
+$wdm_wpma_version = WDM_WPMA_VERSION;
+
+// The plugin's own basename, i.e. the key WP uses for this plugin in the
+// update_plugins transient, the upgrade-plugin nonce action and the Plugins
+// screen. Not derived via plugin_basename(__FILE__): the update transient is
+// keyed by the directory name wp.org ships ("mail-queue"), and a renamed
+// plugin folder must not silently produce a key that matches nothing. A typo
+// in a repeated literal would fail silently (wrong nonce action = dead link),
+// so it is written once. Deliberately un-guarded like WDM_WPMA_VERSION above:
+// this is the plugin's identity, not a tunable.
+define('WDM_WPMA_BASENAME', 'mail-queue/mail-queue.php');
 
 
 
@@ -238,17 +256,61 @@ $wdm_wpma_options = wdm_wpma_get_settings(); // Get Settings
 /* ***************************************************************
 Overwrite wp_mail() if Plugin enabled
 **************************************************************** */
-$wdm_wpma_pre_wp_mail_priority = 99999;
+// Interceptor priority as a constant, NOT a mutable global. add_filter() and
+// remove_filter() must agree on the exact priority or the detach silently does
+// nothing (WP_Hook looks the callback up under its priority key). Under WP-CLI
+// the plugin is included from function scope, so the former top-level
+// `$wdm_wpma_pre_wp_mail_priority = 99999;` never reached $GLOBALS: the
+// bootstrap add_filter() below still saw the local 99999, but every
+// `global $wdm_wpma_pre_wp_mail_priority` inside a function read null. The
+// dispatch bracket therefore removed nothing, our own wp_mail() was intercepted
+// again and re-queued, and each cron tick produced a fresh duplicate.
+// (Reported by bitkurier for 1.6.1; same root cause as the 1.5.2 settings bug.)
+if ( !defined('WDM_WPMA_PRE_WP_MAIL_PRIORITY') ) { define('WDM_WPMA_PRE_WP_MAIL_PRIORITY', 99999); }
+
+$wdm_wpma_pre_wp_mail_priority = WDM_WPMA_PRE_WP_MAIL_PRIORITY; // kept for one release, no longer read by the plugin
 
 // Intercept in EVERY context, WP-Cron included: a mail sent from a cron job
 // (WooCommerce follow-ups, newsletters, or malware via wp_schedule_single_event)
 // must be queued, logged and counted towards the alert like any other. The
-// plugin's own sends stay exempt by bracketing wp_mail() with
-// remove_filter/add_filter at each dispatch site, not by disarming the filter
-// wholesale for the whole cron request.
+// plugin's own sends stay exempt by sending through wdm_wpma_wp_mail_direct(),
+// which brackets wp_mail() with remove_filter/add_filter at each dispatch site,
+// not by disarming the filter wholesale for the whole cron request.
 if (in_array($wdm_wpma_options['enabled'], ['1', 'paused'], /*strict*/true)) {
     // High priority: run late in the game to react to previous filters
-    add_filter('pre_wp_mail', 'wdm_wpma_prewpmail', $wdm_wpma_pre_wp_mail_priority, 2);
+    add_filter('pre_wp_mail', 'wdm_wpma_prewpmail', WDM_WPMA_PRE_WP_MAIL_PRIORITY, 2);
+}
+
+
+// Send a mail PAST our own interceptor: detach, send, re-attach. Every dispatch
+// site in the plugin must go through this - a mail sent without the bracket is
+// caught by wdm_wpma_prewpmail() and queued instead of sent (for a queued item
+// that means it is re-queued forever). try/finally so a PHPMailer exception
+// cannot leave the interceptor detached for the rest of the request.
+//
+// Detach and re-attach use the priority has_filter() REPORTS, not the constant:
+// WP_Hook stores callbacks under their priority key, so remove_filter() with a
+// priority the callback is not registered under silently removes nothing - the
+// exact failure mode of the WP-CLI null-priority bug. Should a host or MU plugin
+// ever re-register the interceptor at another priority, reading it back keeps the
+// bracket working and restores the original priority instead of forcing ours.
+function wdm_wpma_wp_mail_direct($to, $subject, $message, $headers = '', $attachments = array()) {
+    // has_filter() returns the registered priority (int) or false. Priority 0 is
+    // valid and falsy, so this must be a strict comparison against false.
+    $attached_at = has_filter('pre_wp_mail', 'wdm_wpma_prewpmail');
+    if ($attached_at !== false) {
+        remove_filter('pre_wp_mail', 'wdm_wpma_prewpmail', $attached_at);
+    }
+    try {
+        return wp_mail($to, $subject, $message, $headers, $attachments);
+    } finally {
+        // Only re-attach if it was attached before: with the plugin disabled the
+        // filter is never registered at bootstrap, and re-adding it here would
+        // silently arm the interceptor for the rest of the request.
+        if ($attached_at !== false) {
+            add_filter('pre_wp_mail', 'wdm_wpma_prewpmail', $attached_at, 2);
+        }
+    }
 }
 
 // pre WP Mail Filter
@@ -475,7 +537,7 @@ add_action('wp_mail_failed','wdm_wpma_mail_failed',10,1);
 
 // really send email function to send an email item immediately, without being added to the queue again
 function wdm_wpma_really_send_mail($item, $args = null) {
-    global $wpdb, $wdm_wpma_pre_wp_mail_priority;
+    global $wpdb;
     $wdm_wpma_options = wdm_wpma_options();
 
     $currentstatus = isset($item['status']) ? $item['status'] : '';
@@ -525,9 +587,7 @@ function wdm_wpma_really_send_mail($item, $args = null) {
 
     wdm_wpma_set_current_mail_id( $item['id'] );
 
-    remove_filter('pre_wp_mail', 'wdm_wpma_prewpmail', $wdm_wpma_pre_wp_mail_priority);
-    $sendstatus = wp_mail($to,$item['subject'],$item['message'],$headers,$attachments); // Send the email for real
-    add_filter('pre_wp_mail', 'wdm_wpma_prewpmail', $wdm_wpma_pre_wp_mail_priority, 2);
+    $sendstatus = wdm_wpma_wp_mail_direct($to,$item['subject'],$item['message'],$headers,$attachments); // Send the email for real, past our own interceptor
 
     wdm_wpma_set_current_mail_id( 0 );
 
@@ -698,7 +758,7 @@ function wdm_wpma_search_mail_from_queue() {
 }
 
 function wdm_wpma_search_mail_from_queue_locked() {
-    global $wpdb, $wdm_wpma_pre_wp_mail_priority;
+    global $wpdb;
     $wdm_wpma_options = wdm_wpma_options();
 
     $tableName = wdm_wpma_table();
@@ -768,9 +828,7 @@ function wdm_wpma_search_mail_from_queue_locked() {
             // queue itself behind the very congestion it warns about (and never go out
             // at all once pause_on_alert has paused sending). The row above is the log
             // entry ('alert'), not a queue entry - it is never dispatched.
-            remove_filter('pre_wp_mail', 'wdm_wpma_prewpmail', $wdm_wpma_pre_wp_mail_priority);
-            wp_mail($wdm_wpma_options['email'],$alertSubject,$alertMessage);
-            add_filter('pre_wp_mail', 'wdm_wpma_prewpmail', $wdm_wpma_pre_wp_mail_priority, 2);
+            wdm_wpma_wp_mail_direct($wdm_wpma_options['email'],$alertSubject,$alertMessage);
         }
 
         if ($must_trigger_auto_pause) {
@@ -811,15 +869,20 @@ add_filter('cron_schedules','wdm_wpma_cron_interval');
 // Set, Remove, or Reschedule Cron.
 // Reschedule when the stored interval no longer matches the configured one,
 // otherwise a settings change would only take effect after disable+enable.
-$scheduled_event   = wp_get_scheduled_event('wp_mail_queue_hook');
-$should_be_active  = in_array($wdm_wpma_options['enabled'], ['1', 'paused'], true);
-$configured_interval = intval($wdm_wpma_options['queue_interval']);
-if ($scheduled_event && !$should_be_active) {
-    wp_unschedule_event($scheduled_event->timestamp,'wp_mail_queue_hook');
-} else if (!$scheduled_event && $should_be_active) {
+// Prefixed, like every other top-level symbol here: these run at file scope, so
+// on a normal HTTP request they land in $GLOBALS. Unprefixed names ($scheduled_event,
+// $should_be_active, $configured_interval) are generic enough that another plugin
+// could be using the same globals - we would clobber theirs, or read a value they
+// left behind.
+$wdm_wpma_scheduled_event      = wp_get_scheduled_event('wp_mail_queue_hook');
+$wdm_wpma_should_be_active     = in_array($wdm_wpma_options['enabled'], ['1', 'paused'], true);
+$wdm_wpma_configured_interval  = intval($wdm_wpma_options['queue_interval']);
+if ($wdm_wpma_scheduled_event && !$wdm_wpma_should_be_active) {
+    wp_unschedule_event($wdm_wpma_scheduled_event->timestamp,'wp_mail_queue_hook');
+} else if (!$wdm_wpma_scheduled_event && $wdm_wpma_should_be_active) {
     wp_schedule_event(time(),'wdm_wpma_interval','wp_mail_queue_hook');
-} else if ($scheduled_event && $should_be_active && intval($scheduled_event->interval) !== $configured_interval) {
-    wp_unschedule_event($scheduled_event->timestamp,'wp_mail_queue_hook');
+} else if ($wdm_wpma_scheduled_event && $wdm_wpma_should_be_active && intval($wdm_wpma_scheduled_event->interval) !== $wdm_wpma_configured_interval) {
+    wp_unschedule_event($wdm_wpma_scheduled_event->timestamp,'wp_mail_queue_hook');
     wp_schedule_event(time(),'wdm_wpma_interval','wp_mail_queue_hook');
 }
 
@@ -921,7 +984,7 @@ register_deactivation_hook( __FILE__, 'wdm_wpma_deactivate' );
 
 /* Create/Upgrade MySQL Table on Activation/Upgrade: https://codex.wordpress.org/Creating_Tables_with_Plugins */
 function wdm_wpma_updateDatabaseTables() {
-    global $wpdb, $wdm_wpma_version;
+    global $wpdb;
 
     // Resolve the table the same way every read/write path does (honours the
     // tableName setting). Hardcoding the default here would migrate/create
@@ -949,7 +1012,7 @@ function wdm_wpma_updateDatabaseTables() {
     require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
     dbDelta( $sql );
 
-    update_option( 'wdm_wpma_version', $wdm_wpma_version, /*autoload*/true );
+    update_option( 'wdm_wpma_version', WDM_WPMA_VERSION, /*autoload*/true );
 }
 
 /* Update database and register hooks on activation */
@@ -961,8 +1024,7 @@ register_activation_hook( __FILE__, 'wdm_wpma_activate' );
 
 /* Upgrade routine: check for mismatching version numbers and run database update if necessary */
 function wdm_wpma_check_update_db () {
-    global $wdm_wpma_version;
-    if ( get_option( 'wdm_wpma_version' ) !== $wdm_wpma_version ) {
+    if ( get_option( 'wdm_wpma_version' ) !== WDM_WPMA_VERSION ) {
         wdm_wpma_updateDatabaseTables();
     }
 }
