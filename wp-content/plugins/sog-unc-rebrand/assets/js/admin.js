@@ -30,9 +30,21 @@ jQuery(function ($) {
 			$field.wpColorPicker({ palettes: uncPalette });
 			$field.data('sogColorInit', true);
 
-			// Add hex code tooltips to palette swatches.
-			$field.closest('.wp-picker-container').find('.iris-palette').each(function () {
-				$(this).attr('title', String($(this).data('color') || ''));
+			const $palette = $field.closest('.wp-picker-container').find('.iris-palette');
+			$palette.each(function () {
+				const $swatch = $(this);
+				$swatch.css({
+					width: '28px',
+					height: '28px',
+					'margin-left': '3px',
+					'margin-right': '3px',
+					'display': 'inline-block',
+					'float': 'none',
+					'border-radius': '4px',
+					'box-shadow': '0 1px 2px rgba(0,0,0,.25)',
+					'cursor': 'pointer'
+				});
+				$swatch.attr('title', String($swatch.data('color') || ''));
 			});
 		});
 	}

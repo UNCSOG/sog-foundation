@@ -92,6 +92,7 @@ $show_below_give_button = $has_any_give_mode
 	&& ! empty( $settings['footer_give_button_below_columns'] )
 	&& ! empty( $settings['footer_give_button_text'] )
 	&& ! empty( $settings['footer_give_button_url'] );
+$hide_footer_menus_mobile = ! empty( $settings['footer_menus_hide_mobile'] );
 
 ?>
 <section class="sog-rebrand__footer-row sog-rebrand__footer-row--core">
@@ -109,7 +110,7 @@ $show_below_give_button = $has_any_give_mode
 
 	<div class="sog-rebrand__footer-grid"<?php echo $footer_grid_style ? ' style="' . esc_attr( $footer_grid_style ) . '"' : ''; ?>>
 		<?php if ( null !== $first_column ) : ?>
-			<section class="sog-rebrand__footer-column sog-rebrand__footer-column--1 sog-rebrand__footer-column--show-medium-up<?php echo !empty($settings['footer_bottom_hide_mobile']) ? ' sog-rebrand__footer-column--hide-mobile' : ''; ?>" data-sog-rebrand-alignment="<?php echo esc_attr( (string) ( $settings['footer_column_1_alignment'] ?? 'center' ) ); ?>">
+			<section class="sog-rebrand__footer-column sog-rebrand__footer-column--1 sog-rebrand__footer-column--show-medium-up<?php echo ! empty( $first_column['hidden'] ) ? ' sog-rebrand__footer-column--hide-mobile' : ''; ?><?php echo $hide_footer_menus_mobile && in_array( $first_column['mode'], $menu_modes, true ) ? ' sog-rebrand__footer-column--hide-menus-mobile' : ''; ?>" data-sog-rebrand-alignment="<?php echo esc_attr( (string) ( $settings['footer_column_1_alignment'] ?? 'center' ) ); ?>">
 				<?php if ( in_array( $first_column['mode'], $wysiwyg_modes, true ) && ! empty( $first_column['content'] ) ) : ?>
 					<div class="sog-rebrand__footer-richtext" style="<?php echo esc_attr( $column_1_content_font_style_attr ); ?>"><?php echo wp_kses_post( $first_column['content'] ); ?></div>
 				<?php endif; ?>
@@ -123,13 +124,13 @@ $show_below_give_button = $has_any_give_mode
 
 				<?php if ( in_array( $first_column['mode'], $menu_modes, true ) ) : ?>
 					<?php if ( ! empty( $first_column['heading'] ) ) : ?>
-						<h3 class="sog-rebrand__footer-column-heading" style="text-transform:<?php echo esc_attr( $column_1_heading_text_transform ); ?>;text-decoration:<?php echo esc_attr( $column_1_heading_text_decoration ); ?>;"><?php echo esc_html( $first_column['heading'] ); ?></h3>
+						<h3 class="sog-rebrand__footer-column-heading sog-rebrand__footer-column-heading--menu" style="text-transform:<?php echo esc_attr( $column_1_heading_text_transform ); ?>;text-decoration:<?php echo esc_attr( $column_1_heading_text_decoration ); ?>;"><?php echo esc_html( $first_column['heading'] ); ?></h3>
 					<?php endif; ?>
 
 					<?php if ( $first_column['menu'] ) : ?>
 						<?php echo wp_kses_post( $first_column['menu'] ); ?>
 					<?php else : ?>
-						<p class="sog-rebrand__placeholder"><?php echo esc_html( sprintf( /* translators: %d: column number */ __( 'Assign a menu to footer column %d.', 'sog-unc-rebrand' ), 1 ) ); ?></p>
+						<p class="sog-rebrand__placeholder sog-rebrand__footer-menu-placeholder"><?php echo esc_html( sprintf( /* translators: %d: column number */ __( 'Assign a menu to footer column %d.', 'sog-unc-rebrand' ), 1 ) ); ?></p>
 					<?php endif; ?>
 				<?php endif; ?>
 
@@ -137,7 +138,7 @@ $show_below_give_button = $has_any_give_mode
 					<?php $first_column_heading2 = isset( $first_column['heading2'] ) ? (string) $first_column['heading2'] : ''; ?>
 
 					<?php if ( ! empty( $first_column_heading2 ) ) : ?>
-						<h3 class="sog-rebrand__footer-column-heading" style="text-transform:<?php echo esc_attr( $column_1_heading_text_transform ); ?>;text-decoration:<?php echo esc_attr( $column_1_heading_text_decoration ); ?>;"><?php echo esc_html( $first_column_heading2 ); ?></h3>
+						<h3 class="sog-rebrand__footer-column-heading sog-rebrand__footer-column-heading--menu" style="text-transform:<?php echo esc_attr( $column_1_heading_text_transform ); ?>;text-decoration:<?php echo esc_attr( $column_1_heading_text_decoration ); ?>;"><?php echo esc_html( $first_column_heading2 ); ?></h3>
 					<?php endif; ?>
 
 					<?php $first_column_menu2 = isset( $first_column['menu2'] ) ? $first_column['menu2'] : ''; ?>
@@ -145,7 +146,7 @@ $show_below_give_button = $has_any_give_mode
 					<?php if ( $first_column_menu2 ) : ?>
 						<?php echo wp_kses_post( $first_column_menu2 ); ?>
 					<?php else : ?>
-						<p class="sog-rebrand__placeholder"><?php echo esc_html( sprintf( /* translators: %d: column number */ __( 'Assign a second menu to footer column %d.', 'sog-unc-rebrand' ), 1 ) ); ?></p>
+						<p class="sog-rebrand__placeholder sog-rebrand__footer-menu-placeholder"><?php echo esc_html( sprintf( /* translators: %d: column number */ __( 'Assign a second menu to footer column %d.', 'sog-unc-rebrand' ), 1 ) ); ?></p>
 					<?php endif; ?>
 				<?php endif; ?>
 
@@ -170,16 +171,16 @@ $show_below_give_button = $has_any_give_mode
 							// $column_gap = (int) ( $settings[ 'footer_column_' . $column_id . '_gap' ] ?? 41 );
 							?>
 
-							<section class="sog-rebrand__footer-column sog-rebrand__footer-column--<?php echo (int) $column_id; ?><?php echo ! empty( $settings['footer_bottom_hide_mobile'] ) ? ' sog-rebrand__footer-column--hide-mobile' : ''; ?>" data-sog-rebrand-alignment="<?php echo esc_attr( (string) ( $settings['footer_column_' . $column_id . '_alignment'] ?? 'center' ) ); ?>">
+							<section class="sog-rebrand__footer-column sog-rebrand__footer-column--<?php echo (int) $column_id; ?><?php echo ! empty( $column['hidden'] ) ? ' sog-rebrand__footer-column--hide-mobile' : ''; ?><?php echo $hide_footer_menus_mobile && in_array( $column['mode'], $menu_modes, true ) ? ' sog-rebrand__footer-column--hide-menus-mobile' : ''; ?>" data-sog-rebrand-alignment="<?php echo esc_attr( (string) ( $settings['footer_column_' . $column_id . '_alignment'] ?? 'center' ) ); ?>">
 								<?php if ( ! empty( $column['heading'] ) ) : ?>
-									<h3 class="sog-rebrand__footer-column-heading" style="text-transform:<?php echo esc_attr( $column_heading_text_transform ); ?>;text-decoration:<?php echo esc_attr( $column_heading_text_decoration ); ?>;"><?php echo esc_html( $column['heading'] ); ?></h3>
+									<h3 class="sog-rebrand__footer-column-heading<?php echo in_array( $column['mode'], $menu_modes, true ) ? ' sog-rebrand__footer-column-heading--menu' : ''; ?>" style="text-transform:<?php echo esc_attr( $column_heading_text_transform ); ?>;text-decoration:<?php echo esc_attr( $column_heading_text_decoration ); ?>;"><?php echo esc_html( $column['heading'] ); ?></h3>
 								<?php endif; ?>
 
 								<?php if ( in_array( $column['mode'], $menu_modes, true ) ) : ?>
 									<?php if ( $column['menu'] ) : ?>
 										<?php echo wp_kses_post( $column['menu'] ); ?>
 									<?php else : ?>
-										<p class="sog-rebrand__placeholder"><?php echo esc_html( sprintf( /* translators: %d: column number */ __( 'Assign a menu to footer column %d.', 'sog-unc-rebrand' ), (int) $column_id ) ); ?></p>
+										<p class="sog-rebrand__placeholder sog-rebrand__footer-menu-placeholder"><?php echo esc_html( sprintf( /* translators: %d: column number */ __( 'Assign a menu to footer column %d.', 'sog-unc-rebrand' ), (int) $column_id ) ); ?></p>
 									<?php endif; ?>
 								<?php endif; ?>
 
@@ -187,7 +188,7 @@ $show_below_give_button = $has_any_give_mode
 									<?php $col_heading2 = isset( $column['heading2'] ) ? (string) $column['heading2'] : ''; ?>
 
 									<?php if ( ! empty( $col_heading2 ) ) : ?>
-										<h3 class="sog-rebrand__footer-column-heading" style="text-transform:<?php echo esc_attr( $column_heading_text_transform ); ?>;text-decoration:<?php echo esc_attr( $column_heading_text_decoration ); ?>;"><?php echo esc_html( $col_heading2 ); ?></h3>
+										<h3 class="sog-rebrand__footer-column-heading sog-rebrand__footer-column-heading--menu" style="text-transform:<?php echo esc_attr( $column_heading_text_transform ); ?>;text-decoration:<?php echo esc_attr( $column_heading_text_decoration ); ?>;"><?php echo esc_html( $col_heading2 ); ?></h3>
 									<?php endif; ?>
 
 									<?php $col_menu2 = isset( $column['menu2'] ) ? $column['menu2'] : ''; ?>
@@ -195,7 +196,7 @@ $show_below_give_button = $has_any_give_mode
 									<?php if ( $col_menu2 ) : ?>
 										<?php echo wp_kses_post( $col_menu2 ); ?>
 									<?php else : ?>
-										<p class="sog-rebrand__placeholder"><?php echo esc_html( sprintf( /* translators: %d: column number */ __( 'Assign a second menu to footer column %d.', 'sog-unc-rebrand' ), (int) $column_id ) ); ?></p>
+										<p class="sog-rebrand__placeholder sog-rebrand__footer-menu-placeholder"><?php echo esc_html( sprintf( /* translators: %d: column number */ __( 'Assign a second menu to footer column %d.', 'sog-unc-rebrand' ), (int) $column_id ) ); ?></p>
 									<?php endif; ?>
 								<?php endif; ?>
 

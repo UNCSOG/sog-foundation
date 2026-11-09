@@ -476,6 +476,71 @@
 	}
 }
 
+/* Keep column visibility ahead of alignment and mobile placement rules. */
+.sog-rebrand__footer[data-sog-rebrand-component="footer"].sog-rebrand--is-mobile {
+	& .sog-rebrand__footer-column.sog-rebrand__footer-column--hide-mobile,
+	& .sog-rebrand__footer-column.sog-rebrand__footer-column--show-small-mobile-only.sog-rebrand__footer-column--hide-mobile,
+	& .sog-rebrand__footer-separator.sog-rebrand__footer-separator--hide-mobile,
+	& .sog-rebrand__footer-give-button-container.sog-rebrand__footer-column--hide-mobile,
+	& .sog-rebrand__menu.sog-rebrand__menu--social.sog-rebrand__footer-column--hide-mobile,
+	& .sog-rebrand__footer-logo-item.sog-rebrand__footer-logo-item--hide-mobile {
+		display: none !important;
+		border: none !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		height: 0 !important;
+	}
+	
+	& .sog-rebrand__footer-row.sog-rebrand__footer-row--bottom.sog-rebrand__footer-row--bottom-hide-mobile,
+	& .sog-rebrand__footer-bottom-menu.sog-rebrand__footer-bottom-menu--hide-mobile {
+		display: none !important;
+	}
+}
+
+/* Small-screen visibility also applies before responsive JavaScript runs. */
+@media (max-width: 782.98px) {
+	.sog-rebrand__footer[data-sog-rebrand-component="footer"] {
+		& .sog-rebrand__footer-column.sog-rebrand__footer-column--hide-mobile,
+		& .sog-rebrand__footer-column.sog-rebrand__footer-column--show-small-mobile-only.sog-rebrand__footer-column--hide-mobile,
+		& .sog-rebrand__footer-separator.sog-rebrand__footer-separator--hide-mobile,
+		& .sog-rebrand__footer-give-button-container.sog-rebrand__footer-column--hide-mobile,
+		& .sog-rebrand__menu.sog-rebrand__menu--social.sog-rebrand__footer-column--hide-mobile,
+		& .sog-rebrand__footer-logo-item.sog-rebrand__footer-logo-item--hide-mobile {
+			display: none !important;
+			border: none !important;
+			margin: 0 !important;
+			padding: 0 !important;
+			height: 0 !important;
+		}
+		
+		& .sog-rebrand__footer-row.sog-rebrand__footer-row--bottom.sog-rebrand__footer-row--bottom-hide-mobile,
+		& .sog-rebrand__footer-bottom-menu.sog-rebrand__footer-bottom-menu--hide-mobile {
+			display: none !important;
+		}
+	}
+}
+
+/* Direct CSS rules for hide-mobile classes without requiring parent context. */
+.sog-rebrand__footer-separator.sog-rebrand__footer-separator--hide-mobile {
+	display: none !important;
+	border: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	height: 0 !important;
+}
+
+.sog-rebrand__footer-give-button-container.sog-rebrand__footer-column--hide-mobile {
+	display: none !important;
+}
+
+.sog-rebrand__menu.sog-rebrand__menu--social.sog-rebrand__footer-column--hide-mobile {
+	display: none !important;
+}
+
+.sog-rebrand__footer-logo-item.sog-rebrand__footer-logo-item--hide-mobile {
+	display: none !important;
+}
+
 @media (max-width: 782px) {
     :is(
         .sog-rebrand__footer[data-sog-rebrand-component="footer"]

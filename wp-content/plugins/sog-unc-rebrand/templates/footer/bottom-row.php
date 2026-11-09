@@ -20,6 +20,7 @@ $first_column       = isset( $footer_columns[1] ) && is_array( $footer_columns[1
 $menu_modes         = isset( $args['menu_modes'] ) && is_array( $args['menu_modes'] ) ? $args['menu_modes'] : array( 'menu', 'menu_shortcode', 'menu_wysiwyg', 'menu_social', 'menu_give', 'menu_social_give', 'menu_social_shortcode', 'menu_social_wysiwyg', 'menu_give_shortcode', 'menu_give_wysiwyg', 'menu_social_give_shortcode', 'menu_social_give_wysiwyg' );
 $wysiwyg_modes      = array( 'wysiwyg', 'menu_wysiwyg', 'social_wysiwyg', 'give_wysiwyg', 'menu_social_wysiwyg', 'social_give_wysiwyg', 'menu_give_wysiwyg', 'menu_social_give_wysiwyg' );
 $shortcode_modes    = array( 'shortcode', 'menu_shortcode', 'social_shortcode', 'give_shortcode', 'menu_social_shortcode', 'social_give_shortcode', 'menu_give_shortcode', 'menu_social_give_shortcode' );
+$hide_footer_menus_mobile = ! empty( $settings['footer_menus_hide_mobile'] );
 
 if ( empty( $settings['footer_bottom_enabled'] ) ) {
 	return;
@@ -108,13 +109,13 @@ jQuery(function($) {
 		<?php endif; ?>
 
 		<?php if ( ! empty( $settings['footer_bottom_show_menu'] ) && $footer_bottom_menu ) : ?>
-			<nav class="sog-rebrand__nav" style="<?php echo esc_attr( $copyright_links_style ); ?>" aria-label="<?php echo esc_attr__( 'Footer bottom navigation', 'sog-unc-rebrand' ); ?>">
+			<nav class="sog-rebrand__nav<?php echo $hide_footer_menus_mobile ? ' sog-rebrand__footer-bottom-menu--hide-mobile' : ''; ?>" style="<?php echo esc_attr( $copyright_links_style ); ?>" aria-label="<?php echo esc_attr__( 'Footer bottom navigation', 'sog-unc-rebrand' ); ?>">
 				<?php echo wp_kses_post( $footer_bottom_menu ); ?>
 			</nav>
 		<?php endif; ?>
 
 		<?php if ( ! $first_column_hidden && empty( $settings['footer_bottom_hide_mobile'] ) && ( ( in_array( $first_column_mode, $wysiwyg_modes, true ) && '' !== $first_column_content ) || ( in_array( $first_column_mode, $shortcode_modes, true ) && '' !== $first_column_content ) || in_array( $first_column_mode, $menu_modes, true ) ) ) : ?>
-			<section class="sog-rebrand__footer-column <?php echo empty($settings['footer_column_1_copyright_enabled']) ? 'sog-rebrand__footer-column--show-small-mobile-only' : ' sog-rebrand__footer-column--hide-medium-mobile'; ?>">
+			<section class="sog-rebrand__footer-column<?php echo empty( $settings['footer_column_1_copyright_enabled'] ) ? ' sog-rebrand__footer-column--show-small-mobile-only' : ' sog-rebrand__footer-column--hide-medium-mobile'; ?><?php echo $hide_footer_menus_mobile && in_array( $first_column_mode, $menu_modes, true ) ? ' sog-rebrand__footer-column--hide-menus-mobile' : ''; ?>">
 				<?php if ( in_array( $first_column_mode, $wysiwyg_modes, true ) && '' !== $first_column_content ) : ?>
 					<div class="sog-rebrand__footer-richtext"><?php echo wp_kses_post( $first_column_content ); ?></div>
 				<?php endif; ?>
@@ -128,13 +129,13 @@ jQuery(function($) {
 
 				<?php if ( in_array( $first_column_mode, $menu_modes, true ) ) : ?>
 					<?php if ( '' !== $first_column_heading ) : ?>
-						<h3 class="sog-rebrand__footer-column-heading" style="text-transform:<?php echo esc_attr( $first_column_heading_text_transform ); ?>;text-decoration:<?php echo esc_attr( $first_column_heading_text_decoration ); ?>;"><?php echo esc_html( $first_column_heading ); ?></h3>
+						<h3 class="sog-rebrand__footer-column-heading sog-rebrand__footer-column-heading--menu" style="text-transform:<?php echo esc_attr( $first_column_heading_text_transform ); ?>;text-decoration:<?php echo esc_attr( $first_column_heading_text_decoration ); ?>;"><?php echo esc_html( $first_column_heading ); ?></h3>
 					<?php endif; ?>
 
 					<?php if ( $first_column_menu ) : ?>
 						<?php echo wp_kses_post( $first_column_menu ); ?>
 					<?php else : ?>
-						<p class="sog-rebrand__placeholder"><?php echo esc_html( sprintf( /* translators: %d: column number */ __( 'Assign a menu to footer column %d.', 'sog-unc-rebrand' ), 1 ) ); ?></p>
+						<p class="sog-rebrand__placeholder sog-rebrand__footer-menu-placeholder"><?php echo esc_html( sprintf( /* translators: %d: column number */ __( 'Assign a menu to footer column %d.', 'sog-unc-rebrand' ), 1 ) ); ?></p>
 					<?php endif; ?>
 				<?php endif; ?>
 
