@@ -320,10 +320,118 @@ class Yaml {
 				continue;
 			}
 
+			if ( self::is_inline_map_entry( $value_raw ) ) {
+				$result[] = self::parse_list_map_item( $lines, $index, $current_indent, $value_raw );
+				continue;
+			}
+
 			$result[] = self::parse_inline_scalar( $value_raw );
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Parse a list item whose initial entry is a YAML mapping pair.
+	 *
+	 * @param array<int, string> $lines YAML lines.
+	 * @param int                $index Cursor position.
+	 * @param int                $current_indent List indentation.
+	 * @param string             $value_raw Inline value for the first key/value pair.
+	 * @return array<string, mixed>
+	 */
+	private static function parse_list_map_item( array $lines, int &$index, int $current_indent, string $value_raw ): array {
+		$map = array();
+		$parts = explode( ':', $value_raw, 2 );
+
+		if ( 2 !== count( $parts ) ) {
+			return self::parse_inline_scalar( $value_raw );
+		}
+
+		$key = trim( $parts[0] );
+		$raw_value = ltrim( $parts[1] );
+		$map[ $key ] = self::parse_inline_mapping_value( $lines, $index, $current_indent, $raw_value );
+
+		while ( isset( $lines[ $index ] ) ) {
+			if ( self::is_ignored_line( $lines[ $index ] ) ) {
+				$index++;
+				continue;
+			}
+
+			$next_indent = self::count_indent( $lines[ $index ] );
+
+			if ( $next_indent <= $current_indent ) {
+				break;
+			}
+
+			if ( $next_indent < $current_indent + 2 ) {
+				break;
+			}
+
+			$trimmed = trim( $lines[ $index ] );
+
+			if ( 0 === strpos( $trimmed, '- ' ) || '-' === $trimmed ) {
+				break;
+			}
+
+			$child_parts = explode( ':', $trimmed, 2 );
+
+			if ( 2 !== count( $child_parts ) ) {
+				$index++;
+				continue;
+			}
+
+			$child_key = trim( $child_parts[0] );
+			$child_value = ltrim( $child_parts[1] );
+			$index++;
+
+			$map[ $child_key ] = self::parse_inline_mapping_value( $lines, $index, $next_indent, $child_value );
+		}
+
+		return $map;
+	}
+
+	/**
+	 * Parse a list item mapping value, including nested blocks.
+	 *
+	 * @param array<int, string> $lines YAML lines.
+	 * @param int                $index Cursor position.
+	 * @param int                $current_indent Current mapping indentation.
+	 * @param string             $value_raw Raw YAML value.
+	 * @return mixed
+	 */
+	private static function parse_inline_mapping_value( array $lines, int &$index, int $current_indent, string $value_raw ) {
+		if ( '' === $value_raw ) {
+			$next_indent = self::next_significant_indent( $lines, $index );
+
+			if ( $next_indent > $current_indent ) {
+				return self::parse_block( $lines, $index, $current_indent + 2 );
+			}
+
+			return null;
+		}
+
+		if ( self::is_block_scalar( $value_raw ) ) {
+			return self::parse_block_scalar( $lines, $index, $current_indent + 2, $value_raw );
+		}
+
+		return self::parse_inline_scalar( $value_raw );
+	}
+
+	/**
+	 * Check whether a list entry starts with a map-style key/value pair.
+	 *
+	 * @param string $value_raw Raw value from the list item.
+	 * @return bool
+	 */
+	private static function is_inline_map_entry( string $value_raw ): bool {
+		$trimmed = trim( $value_raw );
+
+		if ( '' === $trimmed ) {
+			return false;
+		}
+
+		return 1 === preg_match( '/^[A-Za-z0-9_\-\/\.@ ]+\s*:/', $trimmed );
 	}
 
 	/**

@@ -587,6 +587,7 @@ class Settings {
 		$this->render_number_field( 'header_mobile_navigation_item_padding_right', __( 'Header mobile navigation item [a tag] padding right (px)', 'sog-unc-rebrand' ), (int) $settings['header_mobile_navigation_item_padding_right'] );
 		$this->render_number_field( 'header_mobile_navigation_item_padding_bottom', __( 'Header mobile navigation item [a tag] padding bottom (px)', 'sog-unc-rebrand' ), (int) $settings['header_mobile_navigation_item_padding_bottom'] );
 		$this->render_number_field( 'header_mobile_navigation_item_padding_left', __( 'Header mobile navigation item [a tag] padding left (px)', 'sog-unc-rebrand' ), (int) $settings['header_mobile_navigation_item_padding_left'] );
+		$this->render_select_field( 'header_mobile_menu_button_alignment', __( 'Mobile menu button alignment', 'sog-unc-rebrand' ), (string) ($settings['header_mobile_menu_button_alignment'] ?? $defaults['header_mobile_menu_button_alignment']), $this->get_mobile_menu_button_alignment_options() );
 		$this->render_select_field( 'header_mobile_menu_level_two_placement', __( 'Header mobile menu level two placement', 'sog-unc-rebrand' ), (string) ($settings['header_mobile_menu_level_two_placement'] ?? $defaults['header_mobile_menu_level_two_placement']), $this->get_mobile_menu_level_two_placement_options() );
 		$this->render_number_field( 'header_mobile_menu_level_two_width', __( 'Header mobile menu level two width (px)', 'sog-unc-rebrand' ), (int) ($settings['header_mobile_menu_level_two_width'] ?? $defaults['header_mobile_menu_level_two_width']) );
 		$this->render_number_field( 'header_mobile_menu_level_two_item_padding_top', __( 'Header mobile navigation level two item [a tag] padding top (px)', 'sog-unc-rebrand' ), (int) ($settings['header_mobile_menu_level_two_item_padding_top'] ?? $defaults['header_mobile_menu_level_two_item_padding_top']) );
@@ -594,10 +595,6 @@ class Settings {
 		$this->render_number_field( 'header_mobile_menu_level_two_item_padding_bottom', __( 'Header mobile navigation level two item [a tag] padding bottom (px)', 'sog-unc-rebrand' ), (int) ($settings['header_mobile_menu_level_two_item_padding_bottom'] ?? $defaults['header_mobile_menu_level_two_item_padding_bottom']) );
 		$this->render_number_field( 'header_mobile_menu_level_two_item_padding_left', __( 'Header mobile navigation level two item [a tag] padding left (px)', 'sog-unc-rebrand' ), (int) ($settings['header_mobile_menu_level_two_item_padding_left'] ?? $defaults['header_mobile_menu_level_two_item_padding_left']) );
 		$this->render_text_field( 'header_mobile_back_button_text', __( 'Header mobile menu back button text', 'sog-unc-rebrand' ), (string) ($settings['header_mobile_back_button_text'] ?? $defaults['header_mobile_back_button_text']) );
-		// $this->render_select_field( 'header_mobile_back_button_icon_mode', __( 'Header mobile menu back button icon mode', 'sog-unc-rebrand' ), (string) ($settings['header_mobile_back_button_icon_mode'] ?? $defaults['header_mobile_back_button_icon_mode']), $this->get_mobile_back_button_icon_mode_options() );
-		// $this->render_text_field( 'header_mobile_back_button_icon_glyph', __( 'Header mobile menu back button icon glyph', 'sog-unc-rebrand' ), (string) ($settings['header_mobile_back_button_icon_glyph'] ?? $defaults['header_mobile_back_button_icon_glyph']), __( 'Use a value that matches the selected icon mode. Example HTML: <i class="fa-solid fa-angle-right"></i>. Example Unicode: \\f104 or U+F104.', 'sog-unc-rebrand' ) );
-		// $this->render_select_field( 'header_mobile_back_button_icon_family', __( 'Header mobile menu back button icon family', 'sog-unc-rebrand' ), (string) ($settings['header_mobile_back_button_icon_family'] ?? $defaults['header_mobile_back_button_icon_family']), $this->get_mobile_back_button_icon_family_options() );
-		// $this->render_select_field( 'header_mobile_back_button_icon_pack_font_awesome', __( 'Header mobile menu back button Font Awesome icon pack', 'sog-unc-rebrand' ), (string) ($settings['header_mobile_back_button_icon_pack_font_awesome'] ?? $defaults['header_mobile_back_button_icon_pack_font_awesome']), $this->get_mobile_back_button_icon_pack_font_awesome_options(), array( 'condition_field' => 'header_mobile_back_button_icon_family', 'condition_value' => 'font-awesome' ) );
 		$this->render_section_end();
 	}
 
@@ -651,7 +648,7 @@ class Settings {
 		$this->render_select_field( 'utility_bar_menu_text_transform', __( 'Utility bar menu text transform', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_text_transform'] ?? $defaults['utility_bar_menu_text_transform']), $this->get_text_transform_style_options() );
 		$this->render_select_field( 'utility_bar_menu_text_decoration', __( 'Utility bar menu text decoration', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_text_decoration'] ?? $defaults['utility_bar_menu_text_decoration']), $this->get_text_decoration_style_options() );
 		$this->render_select_field( 'utility_bar_menu_alignment', __( 'Utility bar menu alignment', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_alignment'] ?? 'left'), $this->get_alignment_options() );
-		$this->render_number_field( 'utility_bar_menu_orientation', __( 'Utility bar menu orientation', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_orientation'] ?? 0), $this->get_orientation_options() );
+		$this->render_select_field( 'utility_bar_menu_orientation', __( 'Utility bar menu orientation', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_orientation'] ?? $defaults['utility_bar_menu_orientation']), $this->get_orientation_options() );
 		$this->render_number_field( 'utility_bar_menu_item_padding_top', __( 'Utility bar menu item padding top (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_padding_top'] ?? 5) );
 		$this->render_number_field( 'utility_bar_menu_item_padding_right', __( 'Utility bar menu item padding right (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_padding_right'] ?? 20) );
 		$this->render_number_field( 'utility_bar_menu_item_padding_bottom', __( 'Utility bar menu item padding bottom (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_padding_bottom'] ?? 5) );
@@ -840,6 +837,7 @@ class Settings {
 		);
 		$this->render_number_field( 'footer_column_gap', __( 'Column gap (px)', 'sog-unc-rebrand' ), (int) $settings['footer_column_gap'] );
 		$this->render_number_field( 'footer_column_2_gap', __( 'Column 2 gap (px)', 'sog-unc-rebrand' ), (int) $settings['footer_column_2_gap'] );
+		$this->render_checkbox_field( 'footer_menus_hide_mobile', __( 'Hide footer menus on mobile', 'sog-unc-rebrand' ), (bool) $settings['footer_menus_hide_mobile'] );
 
 		for ( $column_index = 1; $column_index <= 3; $column_index++ ) {
 			$this->render_subsection_heading( sprintf( __( 'Column %d', 'sog-unc-rebrand' ), $column_index ) );
@@ -1110,8 +1108,9 @@ class Settings {
 			'header_site_description_padding_bottom'        => 0,
 			'header_site_description_padding_left'          => 0,
 			'header_main_menu_enabled'                      => true,
+			'header_mobile_menu_button_alignment'           => 'right',
 			'header_bottom_nav_enabled'                     => true,
-			'header_navigation_font_family'		            => 'Poppins, sans-serif',
+			'header_navigation_font_family' 			            => 'Poppins, sans-serif',
 			'header_navigation_font_weight'		            => 600,
 			'header_navigation_font_style'		            => 'normal',
 			'header_navigation_font_size'		            => 16,
@@ -1143,10 +1142,6 @@ class Settings {
 			'header_mobile_menu_level_two_item_padding_bottom' => 5,
 			'header_mobile_menu_level_two_item_padding_left'   => 20,
 			'header_mobile_back_button_text'                => __( 'Back', 'sog-unc-rebrand' ),
-			// 'header_mobile_back_button_icon_mode'           => 'unicode',
-			// 'header_mobile_back_button_icon_glyph'          => '\f104',
-			// 'header_mobile_back_button_icon_family'         => 'font-awesome',
-			// 'header_mobile_back_button_icon_pack_font_awesome' => 'classic',
 			'header_mobile_menu_indicator_color'		    => '#ffffff',
 			'header_mobile_menu_active_indicator_color'     => '#4B9CD3',
 			'header_mobile_menu_text_color'		            => '#ffffff',
@@ -1346,6 +1341,7 @@ class Settings {
 			'footer_separator_2_hide_mobile'               => false,
 			'footer_column_gap'                            => 41,
 			'footer_column_2_gap'                          => 41,
+			'footer_menus_hide_mobile'                     => false,
 			'footer_social_links_below_columns'            => false,
 			'footer_social_links_orientation'              => 'horizontal',
 			'footer_social_links_alignment'                => '',
@@ -1650,7 +1646,8 @@ class Settings {
 			'header_text_color'                      		    => $this->sanitize_hex_color_with_default( $input['header_text_color'] ?? '', $defaults['header_text_color'] ),
 			'header_subtext_color'                    		    => $this->sanitize_hex_color_with_default( $input['header_subtext_color'] ?? '', $defaults['header_subtext_color'] ),
 			'header_main_menu_enabled'                		    => ! empty( $input['header_main_menu_enabled'] ),
-			'header_bottom_nav_enabled'               		    => ! empty( $input['header_bottom_nav_enabled'] ),
+			'header_mobile_menu_button_alignment'      		    => $this->sanitize_enum( $input['header_mobile_menu_button_alignment'] ?? '', array_keys( $this->get_mobile_menu_button_alignment_options() ), $defaults['header_mobile_menu_button_alignment'] ),
+			'header_bottom_nav_enabled'                		    => ! empty( $input['header_bottom_nav_enabled'] ),
 			'header_navigation_font_family'       	      	    => $this->sanitize_enum( $input['header_navigation_font_family'] ?? '', array_keys( $this->get_font_family_options() ), $defaults['header_navigation_font_family'] ),
 			'header_navigation_font_weight'       	     	    => absint( $input['header_navigation_font_weight'] ?? $defaults['header_navigation_font_weight'] ),
 			'header_navigation_font_style'       	    	    => $this->sanitize_enum( $input['header_navigation_font_style'] ?? '', array_keys( $this->get_font_style_options() ), $defaults['header_navigation_font_style'] ),
@@ -1673,10 +1670,6 @@ class Settings {
 			'header_mobile_menu_level_two_item_padding_bottom'	=> absint( $input['header_mobile_menu_level_two_item_padding_bottom'] ?? $defaults['header_mobile_menu_level_two_item_padding_bottom'] ),
 			'header_mobile_menu_level_two_item_padding_left'    => absint( $input['header_mobile_menu_level_two_item_padding_left'] ?? $defaults['header_mobile_menu_level_two_item_padding_left'] ),
 			'header_mobile_back_button_text'                    => sanitize_text_field( $input['header_mobile_back_button_text'] ?? $defaults['header_mobile_back_button_text'] ),
-			// 'header_mobile_back_button_icon_mode'               => $mobile_back_button_icon_mode,
-			// 'header_mobile_back_button_icon_glyph'              => $mobile_back_button_icon_glyph,
-			// 'header_mobile_back_button_icon_family'             => $this->sanitize_enum( $input['header_mobile_back_button_icon_family'] ?? '', array_keys( $this->get_mobile_back_button_icon_family_options() ), $defaults['header_mobile_back_button_icon_family'] ),
-			// 'header_mobile_back_button_icon_pack_font_awesome'  => $this->sanitize_enum( $input['header_mobile_back_button_icon_pack_font_awesome'] ?? '', array_keys( $this->get_mobile_back_button_icon_pack_font_awesome_options() ), $defaults['header_mobile_back_button_icon_pack_font_awesome'] ),
 			'header_mobile_navigation_min_width'				=> absint( $input['header_mobile_navigation_min_width'] ?? $defaults['header_mobile_navigation_min_width'] ),
 			'header_mobile_navigation_item_padding_top'		    => absint( $input['header_mobile_navigation_item_padding_top'] ?? $defaults['header_mobile_navigation_item_padding_top'] ),
 			'header_mobile_navigation_item_padding_right'		=> absint( $input['header_mobile_navigation_item_padding_right'] ?? $defaults['header_mobile_navigation_item_padding_right'] ),
@@ -1886,6 +1879,7 @@ class Settings {
 			'footer_separator_2_hide_mobile'                    => ! empty( $input['footer_separator_2_hide_mobile'] ),
 			'footer_column_gap'                                 => absint( $input['footer_column_gap'] ?? $defaults['footer_column_gap'] ),
 			'footer_column_2_gap'                               => absint( $input['footer_column_2_gap'] ?? $defaults['footer_column_2_gap'] ),
+			'footer_menus_hide_mobile'                          => ! empty( $input['footer_menus_hide_mobile'] ),
 			'footer_social_links_below_columns'                 => ! empty( $input['footer_social_links_below_columns'] ),
 			'footer_social_links_orientation'                   => $this->sanitize_enum( $input['footer_social_links_orientation'] ?? '', array_keys( $this->get_orientation_options() ), $defaults['footer_social_links_orientation'] ),
 			'footer_social_links_alignment'                     => $this->sanitize_enum( $input['footer_social_links_alignment'] ?? '', array_keys( $this->get_alignment_options() ), $defaults['footer_social_links_alignment'] ),
@@ -2002,7 +1996,47 @@ class Settings {
 			$sanitized[ 'footer_column_' . $column_index . '_menu_line_height' ]        = sanitize_text_field( $input[ 'footer_column_' . $column_index . '_menu_line_height' ] ?? $defaults[ 'footer_column_' . $column_index . '_menu_line_height' ] );
 		}
 
+		$custom_values = array_diff_key( $input, $sanitized );
+
+		foreach ( $custom_values as $key => $value ) {
+			if ( ! is_string( $key ) || ! preg_match( '/^[A-Za-z0-9_]+$/', $key ) ) {
+				continue;
+			}
+
+			if ( 'settings_page' === $key ) {
+				continue;
+			}
+
+			$sanitized[ $key ] = $this->sanitize_custom_setting_value( $value );
+		}
+
 		return $sanitized;
+	}
+
+	/**
+	 * Preserve custom settings that are not part of the built-in defaults.
+	 *
+	 * @param mixed $value Value to sanitize.
+	 * @return mixed
+	 */
+	private function sanitize_custom_setting_value( $value ) {
+		if ( is_array( $value ) ) {
+			foreach ( $value as $key => $item ) {
+				$value[ $key ] = $this->sanitize_custom_setting_value( $item );
+			}
+
+			return $value;
+		}
+
+		if ( is_bool( $value ) || is_int( $value ) || is_float( $value ) || is_null( $value ) ) {
+			return $value;
+		}
+
+		if ( is_string( $value ) ) {
+			return wp_unslash( $value );
+		}
+
+		return $value;
 	}
 
 	/**
@@ -2254,6 +2288,7 @@ class Settings {
 			'header_separator_padding_left',
 			'header_text_links_enabled',
 			'header_main_menu_enabled',
+			'header_mobile_menu_button_alignment',
 			'header_navigation_font_family',
 			'header_navigation_font_weight',
 			'header_navigation_font_style',
@@ -2281,10 +2316,6 @@ class Settings {
 			'header_mobile_menu_level_two_item_padding_bottom',
 			'header_mobile_menu_level_two_item_padding_left',
 			'header_mobile_back_button_text',
-			// 'header_mobile_back_button_icon_mode',
-			// 'header_mobile_back_button_icon_glyph',
-			// 'header_mobile_back_button_icon_family',
-			// 'header_mobile_back_button_icon_pack_font_awesome',
 			'header_special_button_enabled',
 			'header_special_button_text',
 			'header_special_button_url',
@@ -2353,10 +2384,54 @@ class Settings {
 
 		$utility_fields = array(
 			'utility_bar_menu_fallback_enabled',
-			'utility_bar_brand_label',
+			'utility_bar_hide_mobile',
+			'utility_bar_brand_logo_hide_mobile',
+			'utility_bar_hide_label_mobile',
+			'utility_bar_menu_separator_enabled',
+			'utility_bar_menu_separator_hide_mobile',
+			'utility_bar_height',
 			'utility_bar_brand_logo_url',
 			'utility_bar_brand_logo_width',
 			'utility_bar_brand_logo_height',
+			'utility_bar_margin_top',
+			'utility_bar_margin_right',
+			'utility_bar_margin_bottom',
+			'utility_bar_margin_left',
+			'utility_bar_padding_top',
+			'utility_bar_padding_right',
+			'utility_bar_padding_bottom',
+			'utility_bar_padding_left',
+			'utility_bar_brand_label',
+			'utility_bar_brand_label_mobile',
+			'utility_bar_brand_label_font_family',
+			'utility_bar_brand_label_font_weight',
+			'utility_bar_brand_label_font_style',
+			'utility_bar_brand_label_font_size',
+			'utility_bar_brand_label_text_transform',
+			'utility_bar_brand_label_text_decoration',
+			'utility_bar_brand_label_padding_top',
+			'utility_bar_brand_label_padding_right',
+			'utility_bar_brand_label_padding_bottom',
+			'utility_bar_brand_label_padding_left',
+			'utility_bar_menu_font_family',
+			'utility_bar_menu_font_weight',
+			'utility_bar_menu_font_style',
+			'utility_bar_menu_font_size',
+			'utility_bar_menu_text_transform',
+			'utility_bar_menu_text_decoration',
+			'utility_bar_menu_alignment',
+			'utility_bar_menu_orientation',
+			'utility_bar_menu_item_padding_top',
+			'utility_bar_menu_item_padding_right',
+			'utility_bar_menu_item_padding_bottom',
+			'utility_bar_menu_item_padding_left',
+			'utility_bar_menu_item_separator',
+			'utility_bar_menu_item_separator_style',
+			'utility_bar_menu_item_separator_thickness',
+			'utility_bar_menu_separator_margin_top',
+			'utility_bar_menu_separator_margin_bottom',
+			'utility_bar_menu_separator_margin_left',
+			'utility_bar_menu_separator_margin_right',
 		);
 
 		$color_fields = array(
@@ -2402,6 +2477,12 @@ class Settings {
 			'header_site_search_button_border_color',
 			'utility_bar_background_color',
 			'utility_bar_text_color',
+			'utility_bar_menu_text_color',
+			'utility_bar_menu_text_hover_color',
+			'utility_bar_menu_text_click_color',
+			'utility_bar_menu_active_color',
+			'utility_bar_menu_separator_color',
+			'utility_bar_menu_border_color',
 			'footer_background_color',
 			'footer_text_color',
 			'footer_heading_color',
@@ -2446,6 +2527,7 @@ class Settings {
 			'footer_separator_2_hide_mobile',
 			'footer_column_gap',
 			'footer_column_2_gap',
+			'footer_menus_hide_mobile',
 			'footer_social_links_below_columns',
 			'footer_social_links_hide_mobile',
 			'footer_social_links_orientation',
@@ -2592,6 +2674,11 @@ class Settings {
 			'header_give_button_hide_mobile',
 			'header_social_links_hide_mobile',
 			'utility_bar_menu_fallback_enabled',
+			'utility_bar_hide_mobile',
+			'utility_bar_brand_logo_hide_mobile',
+			'utility_bar_hide_label_mobile',
+			'utility_bar_menu_separator_enabled',
+			'utility_bar_menu_separator_hide_mobile',
 			'footer_top_text_enabled',
 			'footer_logos_enabled',
 			'footer_logos_mobile_carousel',
@@ -2613,6 +2700,7 @@ class Settings {
 			'footer_column_1_hide_mobile',
 			'footer_column_2_hide_mobile',
 			'footer_column_3_hide_mobile',
+			'footer_menus_hide_mobile',
 			'footer_give_button_enabled',
 			'footer_give_button_new_tab',
 			'footer_give_button_below_columns',
@@ -3139,6 +3227,19 @@ class Settings {
 	}
 
 	/**
+	 * Get mobile menu button alignment options.
+	 *
+	 * @return array<string, string>
+	 */
+	private function get_mobile_menu_button_alignment_options(): array {
+		return array(
+			'left'   => __( 'Left', 'sog-unc-rebrand' ),
+			'center' => __( 'Center', 'sog-unc-rebrand' ),
+			'right'  => __( 'Right', 'sog-unc-rebrand' ),
+		);
+	}
+
+	/**
 	 * Get separator style options.
 	 *
 	 * @return array<string, string>
@@ -3525,7 +3626,18 @@ class Settings {
 			$settings = array();
 		}
 
-		$settings = array_intersect_key( $settings, $defaults );
+		$allowed_keys = array_fill_keys( array_keys( $defaults ), true );
+		$settings     = array_filter(
+			$settings,
+			static function ( $value, $key ) use ( $allowed_keys ) {
+				if ( isset( $allowed_keys[ $key ] ) ) {
+					return true;
+				}
+
+				return is_string( $key ) && preg_match( '/^[A-Za-z0-9_]+$/', $key );
+			},
+			ARRAY_FILTER_USE_BOTH
+		);
 
 		return array(
 			'title'       => isset( $parsed['title'] ) && is_scalar( $parsed['title'] ) ? sanitize_text_field( (string) $parsed['title'] ) : '',
@@ -3592,6 +3704,17 @@ class Settings {
 	 *
 	 * @return array<string, mixed>
 	 */
+	public function validate_default_key_coverage(): array {
+		$defaults = $this->get_defaults();
+		$allowed  = $this->get_preset_allowed_defaults();
+		$defaults = array_diff_key( $defaults, array_flip( array( 'header_hook', 'footer_hook' ) ) );
+
+		return array(
+			'missing_from_allowed' => array_values( array_diff( array_keys( $defaults ), array_keys( $allowed ) ) ),
+			'unexpected_in_allowed' => array_values( array_diff( array_keys( $allowed ), array_keys( $defaults ) ) ),
+		);
+	}
+
 	private function get_preset_allowed_defaults(): array {
 		$defaults = $this->get_defaults();
 

@@ -19,7 +19,7 @@ $orientation    = isset( $settings['footer_social_links_orientation'] ) ? (strin
 $alignment    = isset( $settings['footer_social_links_alignment'] ) ? (string) $settings['footer_social_links_alignment'] : '';
 
 if ( ! empty( $social_links ) ) : ?>
-    <ul class="sog-rebrand__menu sog-rebrand__menu--social social-footer<?php echo ! empty( $settings['footer_bottom_hide_mobile'] ) ? ' sog-rebrand__footer-column--hide-mobile' : ''; ?>"<?php if ( '' !== $orientation ) : ?> data-sog-rebrand-orientation="<?php echo esc_attr( $orientation ); ?>"<?php endif; ?> <?php if ( '' !== $alignment ) : ?> data-sog-rebrand-alignment="<?php echo esc_attr( $alignment ); ?>"<?php endif; ?> role="list">
+    <ul class="sog-rebrand__menu sog-rebrand__menu--social social-footer<?php echo ! empty( $settings['footer_social_links_hide_mobile'] ) ? ' sog-rebrand__footer-column--hide-mobile' : ''; ?>"<?php if ( '' !== $orientation ) : ?> data-sog-rebrand-orientation="<?php echo esc_attr( $orientation ); ?>"<?php endif; ?> <?php if ( '' !== $alignment ) : ?> data-sog-rebrand-alignment="<?php echo esc_attr( $alignment ); ?>"<?php endif; ?> role="list">
         <?php foreach ( $social_links as $social_link ) : ?>
             <?php
             $link_name = isset( $social_link['name'] ) ? (string) $social_link['name'] : ( isset( $social_link['label'] ) ? (string) $social_link['label'] : '' );

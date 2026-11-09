@@ -86,6 +86,8 @@
 	--sog-rebrand-header-bottom-border: rgba(255, 255, 255, 0.14);
 	--sog-rebrand-header-bottom-text: #f5f8fb;
 	--sog-rebrand-header-text: #ffffff;
+	--sog-rebrand-header-site-name-color: var(--sog-rebrand-header-text);
+	--sog-rebrand-header-school-name-color: #ffffff;
 	--sog-rebrand-mobile-nav-bg: #0c1a33;
 	--sog-rebrand-mobile-nav-hover: #d0d7e2;
 	--sog-rebrand-mobile-nav-text-hover: #d0d7e2;
@@ -201,6 +203,7 @@
 		font-style: var(--sog-rebrand-nav-font-style) !important;
 		text-transform: var(--sog-rebrand-nav-text-transform) !important;
 		text-decoration: var(--sog-rebrand-nav-text-decoration) !important;
+		color: var(--sog-rebrand-mobile-nav-color, inherit);
 	}
 
 	/*
@@ -371,7 +374,8 @@
 
 	& .sog-rebrand__menu-toggle {
 		display: inline-flex;
-		justify-self: end;
+		grid-column: 1 / -1;
+		justify-content: var(--sog-rebrand-header-mobile-menu-button-alignment, end);
 		padding-top: var(--sog-rebrand-mobile-nav-item-padding-top, 0);
 		padding-right: var(--sog-rebrand-mobile-nav-item-padding-right, 0);
 		padding-bottom: var(--sog-rebrand-mobile-nav-item-padding-bottom, 0);
@@ -399,6 +403,7 @@
 		font-style: var(--sog-rebrand-nav-font-style) !important;
 		text-transform: var(--sog-rebrand-nav-text-transform) !important;
 		text-decoration: var(--sog-rebrand-nav-text-decoration) !important;
+		color: var(--sog-rebrand-mobile-nav-color, inherit);
 	}
 
 	& .sog-rebrand__mobile-nav-section ul li ul,
@@ -460,7 +465,11 @@
 
 	& .sog-rebrand__footer-column--hide-mobile,
 	& .sog-rebrand__footer-logo-item--hide-mobile,
-	& .sog-rebrand__footer-row--bottom-hide-mobile {
+	& .sog-rebrand__footer-row--bottom-hide-mobile,
+	& .sog-rebrand__footer-column--hide-menus-mobile .sog-rebrand__footer-column-heading--menu,
+	& .sog-rebrand__footer-column--hide-menus-mobile .sog-rebrand__menu--footer,
+	& .sog-rebrand__footer-column--hide-menus-mobile .sog-rebrand__footer-menu-placeholder,
+	& .sog-rebrand__footer-bottom-menu--hide-mobile {
 		display: none;
 	}
 }
@@ -618,8 +627,13 @@
 		}
 
 		& .sog-rebrand__footer-column--hide-mobile,
+		& .sog-rebrand__footer-column.sog-rebrand__footer-column--show-small-mobile-only.sog-rebrand__footer-column--hide-mobile,
 		& .sog-rebrand__footer-logo-item--hide-mobile,
 		& .sog-rebrand__footer-row--bottom-hide-mobile,
+		& .sog-rebrand__footer-column--hide-menus-mobile .sog-rebrand__footer-column-heading--menu,
+		& .sog-rebrand__footer-column--hide-menus-mobile .sog-rebrand__menu--footer,
+		& .sog-rebrand__footer-column--hide-menus-mobile .sog-rebrand__footer-menu-placeholder,
+		& .sog-rebrand__footer-bottom-menu--hide-mobile,
 		& .sog-rebrand__footer-separator-desktop,
 		& .sog-rebrand__footer-grid .sog-rebrand__footer-column--show-medium-up,
 		& .sog-rebrand__footer-separator[data-separator-style-small-mobile="dashed"] .sog-rebrand__footer-separator--desktop,

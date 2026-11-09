@@ -171,12 +171,12 @@ class Assets {
 			'.iris-picker .iris-palette-container .iris-palette {
 				display: inline-block !important;
 				float: none !important;
-				width: 20px !important;
-				height: 20px !important;
-				margin: 2px !important;
-				border-radius: 2px;
-				box-shadow: 0 1px 2px rgba(0,0,0,.25);
-				cursor: pointer;
+				width: 28px !important;
+				height: 28px !important;
+				margin: 3px !important;
+				border-radius: 4px !important;
+				box-shadow: 0 1px 2px rgba(0,0,0,.25) !important;
+				cursor: pointer !important;
 			}'
 		);
 

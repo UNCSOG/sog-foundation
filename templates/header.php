@@ -36,6 +36,16 @@ $header_main_menu = ! empty( $settings['header_main_menu_enabled'] ) ? wp_nav_me
 	)
 ) : '';
 
+$header_secondary_menu = ! empty( $settings['header_secondary_nav_enabled'] ) ? wp_nav_menu(
+	array(
+		'theme_location' => 'sog-rebrand-header-secondary',
+		'container'      => false,
+		'menu_class'     => 'sog-rebrand__menu sog-rebrand__menu--header-secondary',
+		'fallback_cb'    => false,
+		'echo'           => false,
+	)
+) : '';
+
 $header_bottom_menu = ! empty( $settings['header_bottom_nav_enabled'] ) ? wp_nav_menu(
 	array(
 		'theme_location' => 'sog-rebrand-header-bottom',
@@ -46,8 +56,12 @@ $header_bottom_menu = ! empty( $settings['header_bottom_nav_enabled'] ) ? wp_nav
 	)
 ) : '';
 
+$mobile_menu_button_alignment = isset( $settings['header_mobile_menu_button_alignment'] ) ? (string) $settings['header_mobile_menu_button_alignment'] : 'right';
+$mobile_menu_button_alignment = in_array( $mobile_menu_button_alignment, array( 'left', 'center', 'right' ), true ) ? $mobile_menu_button_alignment : 'right';
+$mobile_menu_button_justify_self = 'right' === $mobile_menu_button_alignment ? 'end' : ( 'left' === $mobile_menu_button_alignment ? 'start' : 'center' );
+
 $header_style = sprintf(
-	'--sog-rebrand-max-width:%1$spx;--sog-rebrand-mobile-breakpoint:%2$d;--sog-rebrand-header-bg:%3$s;--sog-rebrand-header-text:%4$s;--sog-rebrand-subtext-color:%5$s;--sog-rebrand-header-bottom-bg:%6$s;--sog-rebrand-header-bottom-text:%7$s;--sog-rebrand-header-separator-color:%8$s;--sog-rebrand-max-width-medium-mobile:%9$spx;--sog-rebrand-max-width-small-mobile:%10$spx;--sog-rebrand-header-school-name-color:%11$s;',
+	'--sog-rebrand-max-width:%1$spx;--sog-rebrand-mobile-breakpoint:%2$d;--sog-rebrand-header-bg:%3$s;--sog-rebrand-header-text:%4$s;--sog-rebrand-header-site-name-color:%4$s;--sog-rebrand-subtext-color:%5$s;--sog-rebrand-header-bottom-bg:%6$s;--sog-rebrand-header-bottom-text:%7$s;--sog-rebrand-header-separator-color:%8$s;--sog-rebrand-max-width-medium-mobile:%9$spx;--sog-rebrand-max-width-small-mobile:%10$spx;--sog-rebrand-header-school-name-color:%11$s;--sog-rebrand-header-mobile-menu-button-alignment:%12$s;',
 	(int) $settings['container_width'],
 	(int) $settings['mobile_breakpoint'],
 	esc_attr( (string) $settings['header_core_background_color'] ),
@@ -59,6 +73,7 @@ $header_style = sprintf(
 	isset($settings['container_width_medium_mobile']) ? (int) $settings['container_width_medium_mobile'] : 600,
 	isset($settings['container_width_small_mobile']) ? (int) $settings['container_width_small_mobile'] : 375,
 	esc_attr( (string) $settings['header_school_name_color'] ),
+	esc_attr( $mobile_menu_button_justify_self ),
 );
 $header_style .= '--sog-rebrand-header-site-name-font-size-mobile:' . (int) ( $settings['header_mobile_site_name_font_size'] ?? 20 ) . 'px;';
 $header_style .= '--sog-rebrand-header-school-name-font-size-mobile:' . (int) ( $settings['header_mobile_school_name_font_size'] ?? 16 ) . 'px;';
@@ -281,6 +296,7 @@ $navigation_styles .= '--sog-rebrand-header-site-description-font-size-mobile:' 
 $navigation_styles .= '--sog-rebrand-mobile-menu-active-indicator-color:' . esc_attr( (string) ( $settings['header_mobile_menu_active_indicator_color'] ?? '#4B9CD3' ) ) . ';';
 $navigation_styles .= '--sog-rebrand-bottom-text-click:' . esc_attr( (string) ( $settings['header_bottom_text_click_color'] ?? '#AFAFAF' ) ) . ';';
 $navigation_styles .= '--sog-rebrand-mobile-menu-text-click:' . esc_attr( (string) ( $settings['header_mobile_menu_text_click_color'] ?? '#AFAFAF' ) ) . ';';
+$navigation_styles .= '--sog-rebrand-header-mobile-menu-button-alignment:' . esc_attr( $mobile_menu_button_justify_self ) . ';';
 
 if ( $_has_header_mobile_lh ) : ?>
 	<style>
