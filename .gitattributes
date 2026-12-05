@@ -1,0 +1,13 @@
+# Normalize line endings for text files.
+* text=auto eol=lf
+
+# Keep development-only files out of `git archive` output, which is what
+# Composer installs from the SOG Composer registry.
+/.claude           export-ignore
+/.gitattributes    export-ignore
+/.gitignore        export-ignore
+/AGENTS.md         export-ignore
+/CLAUDE.md         export-ignore
+/package.json      export-ignore
+/src               export-ignore
+/webpack.config.js export-ignore
