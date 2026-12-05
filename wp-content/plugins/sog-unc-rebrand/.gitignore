@@ -18,3 +18,4 @@ phpstan.*
 .git/
 dev/*
 development/*
+vendor/

@@ -3,7 +3,7 @@
  * Plugin Name: SOG-UNC-Rebrand
  * Plugin URI: https://sc.unc.edu/sog-it/wp-plugins/sog-unc-rebrand
  * Description: Theme-agnostic School of Government branding scaffolding for standardized header and footer injection.
- * Version: 0.4.27
+ * Version: 0.4.28
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author: Matias Silva, UNC School of Government
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SOG_UNC_REBRAND_VERSION', '0.4.27' );
+define( 'SOG_UNC_REBRAND_VERSION', '0.4.28' );
 define( 'SOG_UNC_REBRAND_FILE', __FILE__ );
 define( 'SOG_UNC_REBRAND_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SOG_UNC_REBRAND_URL', plugin_dir_url( __FILE__ ) );
@@ -132,9 +132,18 @@ add_action('init', function() {
 // Dynamically swap the employee login/logout label and URL based on authentication state.
 add_filter( 'wp_nav_menu_objects', function( array $items, $args ): array {
 	$menu_name = '';
+
+	// Check if menu is passed as an object
 	if ( ! empty( $args->menu ) && is_object( $args->menu ) ) {
 		$menu_name = $args->menu->name ?? '';
-	} elseif ( ! empty( $args->theme_location ) ) {
+	}
+	// Check if menu is passed as a menu ID (numeric)
+	elseif ( ! empty( $args->menu ) && is_numeric( $args->menu ) ) {
+		$menu_obj = wp_get_nav_menu_object( (int) $args->menu );
+		$menu_name = $menu_obj ? $menu_obj->name : '';
+	}
+	// Check if theme location is used
+	elseif ( ! empty( $args->theme_location ) ) {
 		$locations = get_nav_menu_locations();
 		if ( ! empty( $locations[ $args->theme_location ] ) ) {
 			$menu_obj  = wp_get_nav_menu_object( $locations[ $args->theme_location ] );
