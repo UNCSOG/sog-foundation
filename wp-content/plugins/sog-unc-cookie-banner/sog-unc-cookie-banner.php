@@ -4,7 +4,7 @@
  * Description: Minor update allows pages to be excluded. Display a cookie banner on all sites. Can be used on both multisite and single site installs.
  * Author: ITS Digital Services - Michael Triplett
  * Editor: Lindsay Hoyt | University of North Carolina at Chapel Hill - School of Government
- * Version: 0.0.1
+ * Version: 0.0.3
  */
 
 namespace UNCcookiesPlugin;
