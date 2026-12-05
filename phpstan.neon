@@ -7,6 +7,7 @@ parameters:
         - wp-content/plugins/sog-api
         - wp-content/plugins/sog-attachment-redirect
         - wp-content/plugins/sog-saml-conf
+        - wp-content/plugins/sog-saml-conf-2027
         - wp-content/plugins/sog-user-import
         - wp-content/plugins/sog-unc-cookie-banner
         - wp-content/plugins/sog-unc-utility-bar
