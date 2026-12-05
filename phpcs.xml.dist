@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<ruleset name="SOG SAML Conf 2027">
+    <description>WordPress Coding Standards for SOG SAML Conf 2027.</description>
+    <file>sog-saml-conf-2027.php</file>
+    <file>src</file>
+    <exclude-pattern>vendor/*</exclude-pattern>
+    <arg name="extensions" value="php"/>
+    <arg value="sp"/>
+    <rule ref="WordPress"/>
+    <rule ref="WordPress-Docs"/>
+    <rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
+        <exclude-pattern>src/*</exclude-pattern>
+    </rule>
+    <rule ref="WordPress.Files.FileName.InvalidClassFileName">
+        <exclude-pattern>src/*</exclude-pattern>
+    </rule>
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="sog_saml_conf_2027"/>
+                <element value="SOG_SAML_CONF_2027"/>
+                <element value="SogSamlConf2027"/>
+            </property>
+        </properties>
+    </rule>
+    <config name="minimum_supported_wp_version" value="6.4"/>
+</ruleset>
