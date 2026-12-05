@@ -336,6 +336,40 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	}
 
+	// Handle mobile-only elements (remove from DOM on desktop)
+	function setupUtilityBarMobileOnly() {
+		var utilityBar = document.querySelector('[data-sog-rebrand-component="utility-bar"]');
+		if (!utilityBar) {
+			return;
+		}
+
+		var breakpoint = parseInt(utilityBar.dataset.sogRebrandMobileBreakpoint || '782', 10);
+		var mediaQuery = window.matchMedia('(max-width: ' + breakpoint + 'px)');
+		var mobileOnlyElements = utilityBar.querySelectorAll('[data-sog-rebrand-mobile-only="true"]');
+
+		function handleMediaChange(event) {
+			mobileOnlyElements.forEach(function (element) {
+				if (event.matches) {
+					// Mobile view - show element
+					element.style.display = '';
+				} else {
+					// Desktop view - remove from DOM
+					element.remove();
+				}
+			});
+		}
+
+		handleMediaChange(mediaQuery);
+
+		if (typeof mediaQuery.addEventListener === 'function') {
+			mediaQuery.addEventListener('change', handleMediaChange);
+			return;
+		}
+
+		mediaQuery.addListener(handleMediaChange);
+	}
+
 	document.querySelectorAll('[data-sog-rebrand-component="header"]').forEach(setupHeader);
 	document.querySelectorAll('[data-sog-rebrand-component="footer"]').forEach(setupResponsiveComponent);
+	setupUtilityBarMobileOnly();
 });

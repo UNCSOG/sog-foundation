@@ -1,5 +1,42 @@
 # Plugin Change Log
 
+## December 2, 2026 - Version 0.4.27
+
+1. Mobile footer style update for social media displaying on desktop and not mobile.
+
+## November 19, 2026 - Version 0.4.26
+
+1. Utility bar fixing the display output of the labels.
+2. Fixing the utility bar separator setting output when disabled so it no longer outputs.
+3. Fixed the missing Google font imports.
+4. Fixing the utility bar brand label style output.
+5. commenting out extra spacing on the top of the header bottom menu location.
+6. .gitattributes file updates.
+
+## November 17, 2026 - Version 0.4.16
+
+1. Utility bar fixing the 'utility_bar_hide_label_mobile' setting should hide both the 'utility_bar_brand_label' and 'utility_bar_brand_label_mobile' settings if enabled on mobile devices.
+2. Utility bar mobile styles update.
+3. Re-organized the utility bar settings.
+4. Adding in 4 new settings for utility menu item padding for mobile.
+5. Adding in 4 new settings for utility menu item link padding for desktop.
+6. Adding in 4 new settings for utility menu item link padding for mobile.
+7. Debugging the container width setting for the utility bar desktop.
+
+## November 16, 2026 - Version 0.4.8
+
+1. Adding mobile menu locations and alignment styles to all of the current header variants.
+2. Adding the functionality to hide/disable mobile menu location options (get_mobile_menu_location_options()) depending on the 'header_core_variant' option that was chosen by the user.
+3. Updated the readme file with the updated commands.
+4. Updating a field label and re-ordering 2 mobile fields.
+5. Updating the 'Plugin URI' line in the sog-unc-rebrand plugin file.
+6. Adding the 'header_mobile_menu_text_enabled' setting.
+7. Style updates.
+
+## November 12, 2026 - Version 0.3.2
+
+1. Adding composer.json for versioning to work with the new sog-registry plugin for easier plugin updates for sog websites.
+
 ## June 25, 2026 - Version 0.3
 
 ## April 5, 2026 - Version 0.2.1

@@ -1,0 +1,12 @@
+{
+    "name": "sog-it/sog-unc-rebrand",
+    "description": "Theme-agnostic School of Government branding scaffolding for standardized header and footer injection.",
+    "type": "wordpress-plugin",
+    "require": {
+        "php": ">=7.4",
+        "composer/installers": "^1.0 || ^2.0"
+    },
+    "extra": {
+        "wordpress-requires-at-least": "6.4"
+    }
+}

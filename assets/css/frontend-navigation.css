@@ -130,9 +130,9 @@
     color: var(--sog-rebrand-header-bottom-text);
   }
 
-  & .sog-rebrand__header-bottom .sog-rebrand__nav {
+  /* & .sog-rebrand__header-bottom .sog-rebrand__nav {
     padding-block-start: 0.95rem;
-  }
+  } */
 
   & .sog-rebrand__header-bottom .sog-rebrand__menu {
     flex-direction: row;

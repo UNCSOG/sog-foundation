@@ -60,8 +60,16 @@ $mobile_menu_button_alignment = isset( $settings['header_mobile_menu_button_alig
 $mobile_menu_button_alignment = in_array( $mobile_menu_button_alignment, array( 'left', 'center', 'right' ), true ) ? $mobile_menu_button_alignment : 'right';
 $mobile_menu_button_justify_self = 'right' === $mobile_menu_button_alignment ? 'end' : ( 'left' === $mobile_menu_button_alignment ? 'start' : 'center' );
 
+$mobile_menu_location = isset( $settings['header_mobile_menu_location'] ) ? (string) $settings['header_mobile_menu_location'] : 'bottom';
+$mobile_menu_location = in_array( $mobile_menu_location, array( 'align with site name', 'align with school name', 'top', 'bottom' ), true ) ? $mobile_menu_location : 'bottom';
+
+$mobile_menu_text_enabled = ! empty( $settings['header_mobile_menu_text_enabled'] );
+
+$mobile_toggle_location = $mobile_menu_location;
+$mobile_toggle_alignment_styles = 'justify-self: ' . $mobile_menu_button_justify_self . ';';
+
 $header_style = sprintf(
-	'--sog-rebrand-max-width:%1$spx;--sog-rebrand-mobile-breakpoint:%2$d;--sog-rebrand-header-bg:%3$s;--sog-rebrand-header-text:%4$s;--sog-rebrand-header-site-name-color:%4$s;--sog-rebrand-subtext-color:%5$s;--sog-rebrand-header-bottom-bg:%6$s;--sog-rebrand-header-bottom-text:%7$s;--sog-rebrand-header-separator-color:%8$s;--sog-rebrand-max-width-medium-mobile:%9$spx;--sog-rebrand-max-width-small-mobile:%10$spx;--sog-rebrand-header-school-name-color:%11$s;--sog-rebrand-header-mobile-menu-button-alignment:%12$s;',
+	'--sog-rebrand-max-width:%1$spx;--sog-rebrand-mobile-breakpoint:%2$d;--sog-rebrand-header-bg:%3$s;--sog-rebrand-header-text:%4$s;--sog-rebrand-header-site-name-color:%4$s;--sog-rebrand-subtext-color:%5$s;--sog-rebrand-header-bottom-bg:%6$s;--sog-rebrand-header-bottom-text:%7$s;--sog-rebrand-header-separator-color:%8$s;--sog-rebrand-max-width-medium-mobile:%9$spx;--sog-rebrand-max-width-small-mobile:%10$spx;--sog-rebrand-header-school-name-color:%11$s;--sog-rebrand-header-mobile-menu-button-alignment:%12$s;--sog-rebrand-header-mobile-menu-location:%13$s;',
 	(int) $settings['container_width'],
 	(int) $settings['mobile_breakpoint'],
 	esc_attr( (string) $settings['header_core_background_color'] ),
@@ -74,6 +82,7 @@ $header_style = sprintf(
 	isset($settings['container_width_small_mobile']) ? (int) $settings['container_width_small_mobile'] : 375,
 	esc_attr( (string) $settings['header_school_name_color'] ),
 	esc_attr( $mobile_menu_button_justify_self ),
+	esc_attr( $mobile_menu_location ),
 );
 $header_style .= '--sog-rebrand-header-site-name-font-size-mobile:' . (int) ( $settings['header_mobile_site_name_font_size'] ?? 20 ) . 'px;';
 $header_style .= '--sog-rebrand-header-school-name-font-size-mobile:' . (int) ( $settings['header_mobile_school_name_font_size'] ?? 16 ) . 'px;';
@@ -333,19 +342,22 @@ if ( $_has_header_mobile_lh ) : ?>
 		SOG_UNC_REBRAND_PATH . 'templates/header/' . $variant_template,
 		false,
 		array(
-			'settings'               => $settings,
-			'school_name'            => $school_name,
-			'site_name'              => $site_name,
-			'site_description'       => $site_description,
-			'logo_url'               => $logo_url,
-			'header_main_menu'       => $header_main_menu,
-			'header_bottom_menu'     => $header_bottom_menu,
-			'mobile_nav_id'          => $mobile_nav_id,
-			'navigation_styles'      => $navigation_styles,
-			'school_name_style'      => $school_name_style,
-			'site_name_style'        => $site_name_style,
-			'site_description_style' => $site_description_style,
-			'social_links'           => $social_links,
+			'settings'                      => $settings,
+			'school_name'                   => $school_name,
+			'site_name'                     => $site_name,
+			'site_description'              => $site_description,
+			'logo_url'                      => $logo_url,
+			'header_main_menu'              => $header_main_menu,
+			'header_bottom_menu'            => $header_bottom_menu,
+			'mobile_nav_id'                 => $mobile_nav_id,
+			'navigation_styles'             => $navigation_styles,
+			'school_name_style'             => $school_name_style,
+			'site_name_style'               => $site_name_style,
+			'site_description_style'        => $site_description_style,
+			'social_links'                  => $social_links,
+			'mobile_toggle_alignment_styles' => $mobile_toggle_alignment_styles,
+			'mobile_toggle_location'        => $mobile_toggle_location,
+			'mobile_menu_text_enabled'      => $mobile_menu_text_enabled,
 		)
 	);
 	?>

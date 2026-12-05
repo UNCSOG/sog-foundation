@@ -1,0 +1,15 @@
+/**
+ * Admin styles for SOG UNC Rebrand plugin
+ */
+
+/* Hide utility_bar_brand_label_mobile field on desktop */
+#sog_unc_rebrand_utility_bar_brand_label_mobile_wrapper {
+	display: none;
+}
+
+/* Show it only on mobile devices (screens smaller than 782px) */
+@media (max-width: 782px) {
+	#sog_unc_rebrand_utility_bar_brand_label_mobile_wrapper {
+		display: block;
+	}
+}

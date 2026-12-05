@@ -23,7 +23,7 @@ If you just need to pull a copy use git clone like normal
 If you want to clone this repo.
 
 ```bash
-git clone git@sc.unc.edu:sog-it/sog-unc-rebrand.git
+git clone git@sc.unc.edu:sog-it/wp-plugins/sog-unc-rebrand.git
 ```
 
 Inside existing repo
@@ -31,13 +31,13 @@ Inside existing repo
 If you need to pull this into an existing repo (like a pantheon website) use a git subtree instead
 
 ```bash
-git subtree add --prefix=wp-content/plugins/sog-unc-rebrand git@sc.unc.edu:sog-it/sog-unc-rebrand.git main --squash
+git subtree add --prefix=wp-content/plugins/sog-unc-rebrand git@sc.unc.edu:sog-it/wp-plugins/sog-unc-rebrand.git main --squash
 ```
 
 If you need to update the plugin you can pull updates for that submodule and merge them into the site repo.
 
 ```bash
-git subtree pull --prefix=wp-content/plugins/sog-unc-rebrand git@sc.unc.edu:sog-it/sog-unc-rebrand.git main --squash
+git subtree pull --prefix=wp-content/plugins/sog-unc-rebrand git@sc.unc.edu:sog-it/wp-plugins/sog-unc-rebrand.git main --squash
 git commit -m "Updating sog-unc-rebrand plugin."
 ```
 
