@@ -2,7 +2,7 @@
 /**
  * Plugin Name: SOG Menu Options
  * Description: Adds a target field to WordPress menu items so custom values like _blank can be saved directly.
- * Version: 1.0.0
+ * Version: 1.0.2
  * Author: Lindsay Hoyt
  */
 

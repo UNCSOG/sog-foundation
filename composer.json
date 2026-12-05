@@ -1,0 +1,8 @@
+{
+    "name": "sog-it/sog-menu-options",
+    "description": "Adds a target field to WordPress menu items so custom values like _blank can be saved directly.",
+    "type": "wordpress-plugin",
+    "require": {
+        "composer/installers": "^1.0 || ^2.0"
+    }
+}
