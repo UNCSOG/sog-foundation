@@ -1,25 +1,33 @@
 <?php
+/**
+ * SOG administrator allowlist.
+ *
+ * @package SogSamlConf
+ */
 
 namespace SogSamlConf;
 
-class Admins
-{
-    /**
-     * Get the list of SOG admin usernames.
-     *
-     * @return string[]
-     */
-    public static function get(): array
-    {
-        return [
-            'smatias',
-            'goroski',
-            'lalice',
-            'chancef',
-            'leo1',
-            'cisarano',
-            'haciali',
-            'vanton'
-        ];
-    }
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/** Provides the SOG administrator username allowlist. */
+class Admins {
+	/**
+	 * Get the SOG administrator usernames.
+	 *
+	 * @return string[]
+	 */
+	public static function get(): array {
+		return array(
+			'smatias',
+			'goroski',
+			'lalice',
+			'chancef',
+			'leo1',
+			'cisarano',
+			'haciali',
+			'vanton',
+		);
+	}
 }

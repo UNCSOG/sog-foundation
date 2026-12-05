@@ -1,1 +1,14 @@
 .DS_Store
+.phpunit.result.cache
+
+# Test and analysis output.
+.phpcs-cache
+.phpunit.cache/
+coverage/
+
+# Local Composer files.
+auth.json
+composer.phar
+
+# Composer output is dev-only (tests, linting). Never commit it or require it at runtime.
+/vendor/
