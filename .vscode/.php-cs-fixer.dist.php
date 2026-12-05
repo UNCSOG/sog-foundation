@@ -1,8 +1,8 @@
 <?php
 
 $finder = (new PhpCsFixer\Finder())
-    ->in(__DIR__ . '/../wp-content/plugins/sog_explore_sql')
-    ->in(__DIR__ . '/../wp-content/plugins/sog_settings')
+    ->in(__DIR__ . '/../wp-content/plugins/sog-explore-sql')
+    ->in(__DIR__ . '/../wp-content/plugins/sog-settings')
     ->in(__DIR__ . '/../wp-content/plugins/sog-api')
     ->in(__DIR__ . '/../wp-content/plugins/sog-attachment-redirect')
     ->in(__DIR__ . '/../wp-content/plugins/sog-unc-cookie-banner')

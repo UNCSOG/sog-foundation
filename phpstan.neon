@@ -2,8 +2,8 @@ parameters:
     level: 5
     paths:
         - wp-content/themes/sog-foundation-parent
-        - wp-content/plugins/sog_explore_sql
-        - wp-content/plugins/sog_settings
+        - wp-content/plugins/sog-explore-sql
+        - wp-content/plugins/sog-settings
         - wp-content/plugins/sog-api
         - wp-content/plugins/sog-attachment-redirect
         - wp-content/plugins/sog-saml-conf
