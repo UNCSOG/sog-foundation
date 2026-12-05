@@ -26,11 +26,13 @@ Then you can run the following commands:
 ```bash
     ddev wp plugin update --all
     ddev wp theme update --all
-    git subtree pull --prefix=wp-content/plugins/sog-saml-conf git@sc.unc.edu:sog-it/sog-saml-conf.git main --squash
+    git subtree pull --prefix=wp-content/plugins/sog-saml-conf git@sc.unc.edu:sog-it/wp-plugins/sog-saml-conf.git main --squash
+    git subtree pull --prefix=wp-content/plugins/sog-saml-conf-2027 git@sc.unc.edu:sog-it/wp-plugins/sog-saml-conf-2027.git main --squash
     git subtree pull --prefix=wp-content/plugins/wp-audit-tool https://github.com/pantheon-systems/wp-audit-tool main --squash
-    git subtree pull --prefix=wp-content/plugins/sog-unc-cookie-banner ssh://git@sc.unc.edu/sog-it/sog-unc-cookie-banner.git main --squash
-    git subtree pull --prefix=wp-content/plugins/sog-unc-utility-bar git@sc.unc.edu:sog-it/sog-unc-utility-bar.git master --squash
-    git subtree pull --prefix=wp-content/plugins/sog-unc-rebrand git@sc.unc.edu:sog-it/sog-unc-rebrand.git main --squash
+    git subtree pull --prefix=wp-content/plugins/sog-unc-cookie-banner ssh://git@sc.unc.edu/wp-plugins/sog-it/sog-unc-cookie-banner.git main --squash
+    git subtree pull --prefix=wp-content/plugins/sog-unc-utility-bar git@sc.unc.edu:sog-it/wp-plugins/sog-unc-utility-bar.git master --squash
+    git subtree pull --prefix=wp-content/plugins/sog-unc-rebrand git@sc.unc.edu:sog-it/wp-plugins/sog-unc-rebrand.git main --squash
+    git subtree pull --prefix=wp-content/plugins/sog-menu-options git@sc.unc.edu:sog-it/wp-plugins/sog-menu-options.git main --squash
 
 
     # git subtree pull --prefix=wp-content/plugins/unc-utility-bar ssh://git@sc.unc.edu/itsds/unc-utility-bar.git main --squash
