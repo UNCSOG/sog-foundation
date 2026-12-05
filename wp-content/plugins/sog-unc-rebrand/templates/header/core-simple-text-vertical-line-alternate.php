@@ -27,6 +27,8 @@ $header_main_menu   = isset( $args['header_main_menu'] ) ? (string) $args['heade
 $header_bottom_menu = isset( $args['header_bottom_menu'] ) ? (string) $args['header_bottom_menu'] : '';
 $mobile_nav_id      = isset( $args['mobile_nav_id'] ) ? (string) $args['mobile_nav_id'] : 'sog-rebrand-mobile-nav';
 $navigation_styles  = isset( $args['navigation_styles'] ) ? (string) $args['navigation_styles'] : '';
+$mobile_toggle_alignment_styles = isset( $args['mobile_toggle_alignment_styles'] ) ? (string) $args['mobile_toggle_alignment_styles'] : '';
+$mobile_toggle_location = isset( $args['mobile_toggle_location'] ) ? (string) $args['mobile_toggle_location'] : 'bottom';
 
 $show_mobile_toggle = ! empty( $header_main_menu ) || ! empty( $header_bottom_menu );
 $school_name_style      = isset( $args['school_name_style'] ) ? (string) $args['school_name_style'] : '';
@@ -36,6 +38,13 @@ $site_description_style = isset( $args['site_description_style'] ) ? (string) $a
 <div class="sog-rebrand__header-core sog-rebrand__header-core--simple-text sog-rebrand__header-core--simple-text-vertical-line-alternate">
 	<div class="sog-rebrand__inner">
 		<div class="sog-rebrand__header-shell">
+			<?php if ( $show_mobile_toggle && $mobile_toggle_location == 'top' ) : ?>
+				<button class="sog-rebrand__menu-toggle" type="button" aria-expanded="false" aria-controls="<?php echo esc_attr( $mobile_nav_id ); ?>" data-mobile-toggle-location="<?php echo esc_attr( $mobile_toggle_location ); ?>" style="<?php echo $navigation_styles; ?>">
+					<?php if ( $mobile_menu_text_enabled ) : ?><span class="sog-rebrand__menu-toggle-label" style="<?php echo $mobile_toggle_alignment_styles; ?>"><?php echo esc_html__( 'Menu', 'sog-unc-rebrand' ); ?></span><?php endif; ?>
+					<span class="sog-rebrand__menu-toggle-bars" aria-hidden="true"></span>
+				</button>
+			<?php endif; ?>
+
 			<div class="sog-rebrand__brand-cluster site-description-school-name-cluster">
 				<div class="sog-rebrand__brand-cluster">
 					<?php if ( !empty($settings['header_text_links_enabled']) ) : ?>
@@ -46,6 +55,13 @@ $site_description_style = isset( $args['site_description_style'] ) ? (string) $a
 						<?php endif; ?>
 					<?php else : ?>
 						<p class="sog-rebrand__brand-title site-name" style="<?php echo esc_attr( $site_name_style ); ?>"><?php echo esc_html( $site_name ); ?></p>
+					<?php endif; ?>
+
+					<?php if ( $show_mobile_toggle && $mobile_toggle_location == 'align with site name' ) : ?>
+						<button class="sog-rebrand__menu-toggle" type="button" aria-expanded="false" aria-controls="<?php echo esc_attr( $mobile_nav_id ); ?>" data-mobile-toggle-location="<?php echo esc_attr( $mobile_toggle_location ); ?>" style="<?php echo $navigation_styles; ?>">
+							<?php if ( $mobile_menu_text_enabled ) : ?><span class="sog-rebrand__menu-toggle-label" style="<?php echo $mobile_toggle_alignment_styles; ?>"><?php echo esc_html__( 'Menu', 'sog-unc-rebrand' ); ?></span><?php endif; ?>
+							<span class="sog-rebrand__menu-toggle-bars" aria-hidden="true"></span>
+						</button>
 					<?php endif; ?>
 				</div>
 
@@ -60,6 +76,13 @@ $site_description_style = isset( $args['site_description_style'] ) ? (string) $a
 
 			<div class="sog-rebrand__brand-cluster">
 				<p class="sog-rebrand__brand-title school-name" style="<?php echo esc_attr( $school_name_style ); ?>color: var(--sog-rebrand-header-school-name-color)"><?php echo esc_html( $school_name ); ?></p>
+
+				<?php if ( $show_mobile_toggle && $mobile_toggle_location == 'align with school name' ) : ?>
+					<button class="sog-rebrand__menu-toggle" type="button" aria-expanded="false" aria-controls="<?php echo esc_attr( $mobile_nav_id ); ?>" data-mobile-toggle-location="<?php echo esc_attr( $mobile_toggle_location ); ?>" style="<?php echo $navigation_styles; ?>">
+						<?php if ( $mobile_menu_text_enabled ) : ?><span class="sog-rebrand__menu-toggle-label" style="<?php echo $mobile_toggle_alignment_styles; ?>"><?php echo esc_html__( 'Menu', 'sog-unc-rebrand' ); ?></span><?php endif; ?>
+						<span class="sog-rebrand__menu-toggle-bars" aria-hidden="true"></span>
+					</button>
+				<?php endif; ?>
 			</div>
 
 			<?php if ( $header_main_menu ) : ?>
@@ -70,9 +93,9 @@ $site_description_style = isset( $args['site_description_style'] ) ? (string) $a
 				</div>
 			<?php endif; ?>
 
-			<?php if ( $show_mobile_toggle ) : ?>
-				<button class="sog-rebrand__menu-toggle" type="button" aria-expanded="false" aria-controls="<?php echo esc_attr( $mobile_nav_id ); ?>" style="<?php echo $navigation_styles; ?>">
-					<span class="sog-rebrand__menu-toggle-label"><?php echo esc_html__( 'Menu', 'sog-unc-rebrand' ); ?></span>
+			<?php if ( $show_mobile_toggle && $mobile_toggle_location == 'bottom' ) : ?>
+				<button class="sog-rebrand__menu-toggle" type="button" aria-expanded="false" aria-controls="<?php echo esc_attr( $mobile_nav_id ); ?>" data-mobile-toggle-location="<?php echo esc_attr( $mobile_toggle_location ); ?>" style="<?php echo $navigation_styles; ?>">
+					<?php if ( $mobile_menu_text_enabled ) : ?><span class="sog-rebrand__menu-toggle-label" style="<?php echo $mobile_toggle_alignment_styles; ?>"><?php echo esc_html__( 'Menu', 'sog-unc-rebrand' ); ?></span><?php endif; ?>
 					<span class="sog-rebrand__menu-toggle-bars" aria-hidden="true"></span>
 				</button>
 			<?php endif; ?>

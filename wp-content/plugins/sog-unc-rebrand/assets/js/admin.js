@@ -115,6 +115,91 @@ jQuery(function ($) {
 		});
 	}
 
+	// Map header variants to supported mobile menu locations
+	const variantLocationMap = {
+		'simple-text-vertical-line': ['top', 'align with site name', 'align with school name', 'bottom'],
+		'simple-text-vertical-line-alternate': ['top', 'align with site name', 'align with school name', 'bottom'],
+		'simple-text-vertical-line-double-search': ['top', 'align with site name', 'align with school name', 'bottom'],
+		'simple-text-vertical-line-tagline-school-name-site-name': ['top', 'align with site name', 'align with school name', 'bottom'],
+		'simple-text-vertical-line-special-btn': ['top', 'align with site name', 'align with school name', 'bottom'],
+		'simple-text-vertical-nav-inline-school-name': ['top', 'align with site name', 'align with school name', 'bottom'],
+		'simple-text-vertical-nav-search': ['top', 'align with site name', 'align with school name', 'bottom'],
+		'simple-text-vertical-social-give': ['top', 'align with site name', 'align with school name', 'bottom'],
+		'image-logo': ['top', 'align with site name', 'bottom'],
+		'simple-text': ['top', 'align with site name', 'bottom'],
+		'simple-text-vertical-line-site-name-school-name-tagline': ['top', 'align with site name', 'bottom'],
+		'simple-text-vertical': ['top', 'align with site name', 'align with school name', 'bottom'],
+		'simple-text-vertical-no-nav': ['top', 'align with site name', 'align with school name', 'bottom'],
+		'simple-text-vertical-line-nav-inline-site-name': ['top', 'align with site name', 'align with school name', 'bottom'],
+		'simple-text-vertical-social-no-nav': ['top', 'align with site name', 'align with school name', 'bottom'],
+	};
+
+	function syncMobileMenuLocationOptions() {
+		const $variantSelect = $(fieldSelector('header_core_variant'));
+		const $locationSelect = $(fieldSelector('header_mobile_menu_location'));
+
+		if (!$variantSelect.length || !$locationSelect.length) {
+			return;
+		}
+
+		const variant = String($variantSelect.val() || '');
+		const supportedLocations = variantLocationMap[variant] || ['top', 'align with site name', 'bottom'];
+
+		// Update option disabled state
+		$locationSelect.find('option').each(function () {
+			const $option = $(this);
+			const optionValue = String($option.val() || '');
+			const isSupported = supportedLocations.indexOf(optionValue) !== -1;
+
+			$option.prop('disabled', !isSupported);
+		});
+
+		// If current value is now disabled, reset to first enabled option
+		const currentValue = String($locationSelect.val() || '');
+		if (!supportedLocations.some(function (loc) { return loc === currentValue; })) {
+			$locationSelect.val(supportedLocations[0] || '').trigger('change');
+		}
+	}
+
+	$(document).on('change input', '[name^="sog_unc_rebrand_settings["]', syncConditionalFields);
+	$(document).on('change', fieldSelector('header_core_variant'), syncMobileMenuLocationOptions);
+	$(document).on('change input', '[name="sog_unc_rebrand_settings[header_mobile_back_button_icon_mode]"], [name="sog_unc_rebrand_settings[header_mobile_back_button_icon_glyph]"]', syncBackButtonIconModeWarning);
+	$(document).on('click', '.sog-rebrand__social-link-add', function () {
+		addSocialLinkItem($(this).closest('[data-sog-rebrand-social-links]'));
+	});
+	$(document).on('click', '.sog-rebrand__social-link-remove', function () {
+		$(this).closest('[data-sog-rebrand-social-link-item]').remove();
+	});
+
+	$(document).on('click', '.sog-rebrand__media-select', function () {
+		const $input = $(this).closest('td').find('.sog-rebrand__media-input').first();
+		const frame = wp.media({
+			title: 'Select Image',
+			button: {
+				text: 'Use image'
+			},
+			library: {
+				type: ['image']
+			},
+			multiple: false
+		});
+
+		frame.on('select', function () {
+			const attachment = frame.state().get('selection').first().toJSON();
+			const url = attachment.url || '';
+
+			$input.val(url).trigger('input');
+		});
+
+		frame.open();
+	});
+
+	$(document).on('click', '.sog-rebrand__media-remove', function () {
+		const $input = $(this).closest('td').find('.sog-rebrand__media-input').first();
+
+		$input.val('').trigger('input');
+	});
+
 	function syncBackButtonIconModeWarning() {
 		const modeName = 'sog_unc_rebrand_settings[header_mobile_back_button_icon_mode]';
 		const glyphName = 'sog_unc_rebrand_settings[header_mobile_back_button_icon_glyph]';
@@ -171,45 +256,8 @@ jQuery(function ($) {
 		initializeColorPickers($item);
 	}
 
-	$(document).on('change input', '[name^="sog_unc_rebrand_settings["]', syncConditionalFields);
-	$(document).on('change input', '[name="sog_unc_rebrand_settings[header_mobile_back_button_icon_mode]"], [name="sog_unc_rebrand_settings[header_mobile_back_button_icon_glyph]"]', syncBackButtonIconModeWarning);
-	$(document).on('click', '.sog-rebrand__social-link-add', function () {
-		addSocialLinkItem($(this).closest('[data-sog-rebrand-social-links]'));
-	});
-	$(document).on('click', '.sog-rebrand__social-link-remove', function () {
-		$(this).closest('[data-sog-rebrand-social-link-item]').remove();
-	});
-
-	$(document).on('click', '.sog-rebrand__media-select', function () {
-		const $input = $(this).closest('td').find('.sog-rebrand__media-input').first();
-		const frame = wp.media({
-			title: 'Select Image',
-			button: {
-				text: 'Use image'
-			},
-			library: {
-				type: ['image']
-			},
-			multiple: false
-		});
-
-		frame.on('select', function () {
-			const attachment = frame.state().get('selection').first().toJSON();
-			const url = attachment.url || '';
-
-			$input.val(url).trigger('input');
-		});
-
-		frame.open();
-	});
-
-	$(document).on('click', '.sog-rebrand__media-remove', function () {
-		const $input = $(this).closest('td').find('.sog-rebrand__media-input').first();
-
-		$input.val('').trigger('input');
-	});
-
 	initializeColorPickers($(document));
 	syncConditionalFields();
+	syncMobileMenuLocationOptions();
 	syncBackButtonIconModeWarning();
 });

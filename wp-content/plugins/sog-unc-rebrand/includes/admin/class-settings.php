@@ -357,7 +357,7 @@ class Settings {
 		$this->render_checkbox_field( 'header_enabled', __( 'Enable header output', 'sog-unc-rebrand' ), (bool) $settings['header_enabled'] );
 		$this->render_checkbox_field( 'footer_enabled', __( 'Enable footer output', 'sog-unc-rebrand' ), (bool) $settings['footer_enabled'] );
 		$this->render_checkbox_field( 'utility_bar_enabled', __( 'Enable UNC Utility Bar', 'sog-unc-rebrand' ), (bool) $settings['utility_bar_enabled'] );
-		$this->render_checkbox_field( 'load_frontend_fonts', __( 'Load Montserrat, PT Sans and Open Sans fonts', 'sog-unc-rebrand' ), (bool) $settings['load_frontend_fonts'] );
+		$this->render_checkbox_field( 'load_frontend_fonts', __( 'Load Montserrat, PT Sans, Poppins, Open Sans and Source Serif 4 Google fonts', 'sog-unc-rebrand' ), (bool) $settings['load_frontend_fonts'] );
 		$this->render_section_end();
 
 		$this->render_section_start(
@@ -480,7 +480,6 @@ class Settings {
 		$this->render_number_field( 'header_site_search_button_border_radius_bottom_left', __( 'Header site search button border radius bottom left (px)', 'sog-unc-rebrand' ), (int) $settings['header_site_search_button_border_radius_bottom_left'], $search_condition );
 		$this->render_number_field( 'header_site_search_button_border_radius_bottom_right', __( 'Header site search button border radius bottom right (px)', 'sog-unc-rebrand' ), (int) $settings['header_site_search_button_border_radius_bottom_right'], $search_condition );
 		$this->render_select_field( 'header_site_search_button_border_style', __( 'Header site search button border style (px)', 'sog-unc-rebrand' ), (string) $settings['header_site_search_button_border_style'], $this->get_border_style_options(), $search_condition );
-
 		$this->render_section_end();
 
 		// Give / donate button fields
@@ -552,7 +551,7 @@ class Settings {
 
 		$this->render_section_start( __( 'Header Bottom Navigation', 'sog-unc-rebrand' ), '', array( 'condition_field' => 'header_bottom_nav_enabled', 'condition_value' => '1' ) );
 		$this->render_select_field( 'header_bottom_orientation', __( 'Orientation', 'sog-unc-rebrand' ), (string) $settings['header_bottom_orientation'], $this->get_orientation_options() );
-		$this->render_select_field( 'header_bottom_alignment', __( 'Alignment', 'sog-unc-rebrand' ), (string) $settings['header_bottom_alignment'], $this->get_alignment_options() );
+		$this->render_select_field( 'header_bottom_alignment', __( 'Desktop Navigation Alignment', 'sog-unc-rebrand' ), (string) $settings['header_bottom_alignment'], $this->get_alignment_options() );
 		$this->render_number_field( 'header_bottom_spacing', __( 'Item spacing (px)', 'sog-unc-rebrand' ), (int) $settings['header_bottom_spacing'] );
 		$this->render_select_field( 'header_bottom_mobile_mode', __( 'Mobile navigation mode', 'sog-unc-rebrand' ), (string) $settings['header_bottom_mobile_mode'], $this->get_mobile_menu_mode_options() );
 		$this->render_section_end();
@@ -571,7 +570,7 @@ class Settings {
 		$this->render_number_field( 'header_navigation_item_padding_left', __( 'Header navigation item [a tag] padding left (px)', 'sog-unc-rebrand' ), (int) $settings['header_navigation_item_padding_left'] );
 		$this->render_section_end();
 
-		// Header SubmenuNavigation fields
+		// Header Submenu Navigation fields
 		$this->render_section_start( __( 'Header Submenu Navigation', 'sog-unc-rebrand' ) );
 		$this->render_number_field( 'header_submenu_navigation_min_width', __( 'Header submenu navigation min width (px) [ul tag]', 'sog-unc-rebrand' ), (int) $settings['header_submenu_navigation_min_width'] );
 		$this->render_number_field( 'header_submenu_navigation_item_padding_top', __( 'Header submenu navigation item [a tag] padding top (px)', 'sog-unc-rebrand' ), (int) $settings['header_submenu_navigation_item_padding_top'] );
@@ -582,12 +581,19 @@ class Settings {
 
 		// Header Mobile Navigation fields
 		$this->render_section_start( __( 'Header Mobile Navigation', 'sog-unc-rebrand' ) );
+		// Get supported locations for current variant and calculate disabled options
+		$current_variant = (string) ($settings['header_core_variant'] ?? $defaults['header_core_variant']);
+		$supported_locations = $this->get_supported_mobile_menu_locations( $current_variant );
+		$all_locations = array_keys( $this->get_mobile_menu_location_options() );
+		$disabled_locations = array_diff( $all_locations, $supported_locations );
+		$this->render_checkbox_field( 'header_mobile_menu_text_enabled', __( 'Display mobile menu text', 'sog-unc-rebrand' ), (bool) $settings['header_mobile_menu_text_enabled'] );
+		$this->render_select_field( 'header_mobile_menu_location', __( 'Mobile menu location', 'sog-unc-rebrand' ), (string) ($settings['header_mobile_menu_location'] ?? $defaults['header_mobile_menu_location']), $this->get_mobile_menu_location_options(), array( 'disabled_options' => array_values( $disabled_locations ) ) );
+		$this->render_select_field( 'header_mobile_menu_button_alignment', __( 'Mobile menu button alignment', 'sog-unc-rebrand' ), (string) ($settings['header_mobile_menu_button_alignment'] ?? $defaults['header_mobile_menu_button_alignment']), $this->get_mobile_menu_button_alignment_options() );
 		$this->render_number_field( 'header_mobile_navigation_min_width', __( 'Header mobile navigation min width (px)', 'sog-unc-rebrand' ), (int) $settings['header_mobile_navigation_min_width'] );
 		$this->render_number_field( 'header_mobile_navigation_item_padding_top', __( 'Header mobile navigation item [a tag] padding top (px)', 'sog-unc-rebrand' ), (int) $settings['header_mobile_navigation_item_padding_top'] );
 		$this->render_number_field( 'header_mobile_navigation_item_padding_right', __( 'Header mobile navigation item [a tag] padding right (px)', 'sog-unc-rebrand' ), (int) $settings['header_mobile_navigation_item_padding_right'] );
 		$this->render_number_field( 'header_mobile_navigation_item_padding_bottom', __( 'Header mobile navigation item [a tag] padding bottom (px)', 'sog-unc-rebrand' ), (int) $settings['header_mobile_navigation_item_padding_bottom'] );
 		$this->render_number_field( 'header_mobile_navigation_item_padding_left', __( 'Header mobile navigation item [a tag] padding left (px)', 'sog-unc-rebrand' ), (int) $settings['header_mobile_navigation_item_padding_left'] );
-		$this->render_select_field( 'header_mobile_menu_button_alignment', __( 'Mobile menu button alignment', 'sog-unc-rebrand' ), (string) ($settings['header_mobile_menu_button_alignment'] ?? $defaults['header_mobile_menu_button_alignment']), $this->get_mobile_menu_button_alignment_options() );
 		$this->render_select_field( 'header_mobile_menu_level_two_placement', __( 'Header mobile menu level two placement', 'sog-unc-rebrand' ), (string) ($settings['header_mobile_menu_level_two_placement'] ?? $defaults['header_mobile_menu_level_two_placement']), $this->get_mobile_menu_level_two_placement_options() );
 		$this->render_number_field( 'header_mobile_menu_level_two_width', __( 'Header mobile menu level two width (px)', 'sog-unc-rebrand' ), (int) ($settings['header_mobile_menu_level_two_width'] ?? $defaults['header_mobile_menu_level_two_width']) );
 		$this->render_number_field( 'header_mobile_menu_level_two_item_padding_top', __( 'Header mobile navigation level two item [a tag] padding top (px)', 'sog-unc-rebrand' ), (int) ($settings['header_mobile_menu_level_two_item_padding_top'] ?? $defaults['header_mobile_menu_level_two_item_padding_top']) );
@@ -608,19 +614,12 @@ class Settings {
 		$defaults = $this->get_defaults();
 
 		$this->render_section_start(
-			__( 'Utility Bar', 'sog-unc-rebrand' ),
+			__( 'Utility Bar container Settings', 'sog-unc-rebrand' ),
 			__( 'The utility bar is optional and appears as the first row of the header.', 'sog-unc-rebrand' )
 		);
 		$this->render_checkbox_field( 'utility_bar_menu_fallback_enabled', __( 'Use default UNC links when no menu is assigned', 'sog-unc-rebrand' ), (bool) $settings['utility_bar_menu_fallback_enabled'] );
-		$this->render_checkbox_field( 'utility_bar_hide_mobile', __( 'Hide utility bar on mobile', 'sog-unc-rebrand' ), (bool) $settings['utility_bar_hide_mobile'] );
-		$this->render_checkbox_field( 'utility_bar_brand_logo_hide_mobile', __( 'Hide brand logo on mobile', 'sog-unc-rebrand' ), (bool) ($settings['utility_bar_brand_logo_hide_mobile'] ?? false) );
-		$this->render_checkbox_field( 'utility_bar_hide_label_mobile', __( 'Hide utility bar mobile label', 'sog-unc-rebrand' ), (bool) $settings['utility_bar_hide_label_mobile'] );
-		$this->render_checkbox_field( 'utility_bar_menu_separator_enabled', __( 'Enable utility bar menu separator', 'sog-unc-rebrand' ), (bool) ($settings['utility_bar_menu_separator_enabled'] ?? false) );
-		$this->render_checkbox_field( 'utility_bar_menu_separator_hide_mobile', __( 'Hide utility bar menu separator on mobile', 'sog-unc-rebrand' ), (bool) ($settings['utility_bar_menu_separator_hide_mobile'] ?? false) );
+		$this->render_checkbox_field( 'utility_bar_hide_mobile', __( 'Hide utility bar on mobile', 'sog-unc-rebrand' ), (bool) ($settings['utility_bar_hide_mobile'] ?? false) );
 		$this->render_number_field( 'utility_bar_height', __( 'Utility bar height (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_height'] ?? 30) );
-		$this->render_media_field( 'utility_bar_brand_logo_url', __( 'Utility bar brand logo', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_brand_logo_url'] ?? '') );
-		$this->render_number_field( 'utility_bar_brand_logo_width', __( 'Brand logo width (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_brand_logo_width'] ?? 40) );
-		$this->render_number_field( 'utility_bar_brand_logo_height', __( 'Brand logo height (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_brand_logo_height'] ?? 35) );
 		$this->render_number_field( 'utility_bar_margin_top', __( 'Utility bar margin top (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_margin_top'] ?? 0) );
 		$this->render_number_field( 'utility_bar_margin_right', __( 'Utility bar margin right (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_margin_right'] ?? 0) );
 		$this->render_number_field( 'utility_bar_margin_bottom', __( 'Utility bar margin bottom (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_margin_bottom'] ?? 0) );
@@ -629,6 +628,17 @@ class Settings {
 		$this->render_number_field( 'utility_bar_padding_right', __( 'Utility bar padding right (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_padding_right'] ?? 0) );
 		$this->render_number_field( 'utility_bar_padding_bottom', __( 'Utility bar padding bottom (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_padding_bottom'] ?? 0) );
 		$this->render_number_field( 'utility_bar_padding_left', __( 'Utility bar padding left (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_padding_left'] ?? 0) );
+		$this->render_section_end();
+
+		$this->render_section_start(
+			__( 'Utility Bar Brand Settings', 'sog-unc-rebrand' ),
+			__( 'The utility bar is optional and appears as the first row of the header.', 'sog-unc-rebrand' )
+		);
+		$this->render_checkbox_field( 'utility_bar_brand_logo_hide_mobile', __( 'Hide brand logo on mobile', 'sog-unc-rebrand' ), (bool) ($settings['utility_bar_brand_logo_hide_mobile'] ?? false) );
+		$this->render_checkbox_field( 'utility_bar_hide_label_mobile', __( 'Hide utility bar mobile label', 'sog-unc-rebrand' ), (bool) ($settings['utility_bar_hide_label_mobile'] ?? false) );
+		$this->render_media_field( 'utility_bar_brand_logo_url', __( 'Utility bar brand logo', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_brand_logo_url'] ?? '') );
+		$this->render_number_field( 'utility_bar_brand_logo_width', __( 'Brand logo width (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_brand_logo_width'] ?? 40) );
+		$this->render_number_field( 'utility_bar_brand_logo_height', __( 'Brand logo height (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_brand_logo_height'] ?? 35) );
 		$this->render_text_field( 'utility_bar_brand_label', __( 'Utility bar brand label', 'sog-unc-rebrand' ), (string) $settings['utility_bar_brand_label'] );
 		$this->render_text_field( 'utility_bar_brand_label_mobile', __( 'Utility bar brand label on mobile', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_brand_label_mobile'] ?? '') );
 		$this->render_select_field( 'utility_bar_brand_label_font_family', __( 'Utility bar brand label font family', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_brand_label_font_family'] ?? $defaults['utility_bar_brand_label_font_family']), $this->get_font_family_options() );
@@ -641,21 +651,41 @@ class Settings {
 		$this->render_number_field( 'utility_bar_brand_label_padding_right', __( 'Utility bar brand label padding right (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_brand_label_padding_right'] ?? 0) );
 		$this->render_number_field( 'utility_bar_brand_label_padding_bottom', __( 'Utility bar brand label padding bottom (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_brand_label_padding_bottom'] ?? 0) );
 		$this->render_number_field( 'utility_bar_brand_label_padding_left', __( 'Utility bar brand label padding left (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_brand_label_padding_left'] ?? 0) );
+		$this->render_section_end();
+
+		$this->render_section_start(
+			__( 'Utility Bar Menu Settings', 'sog-unc-rebrand' ),
+			__( 'The utility bar is optional and appears as the first row of the header.', 'sog-unc-rebrand' )
+		);
+		$this->render_select_field( 'utility_bar_menu_alignment', __( 'Utility bar menu alignment', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_alignment'] ?? 'left'), $this->get_alignment_options() );
+		$this->render_select_field( 'utility_bar_menu_orientation', __( 'Utility bar menu orientation', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_orientation'] ?? $defaults['utility_bar_menu_orientation']), $this->get_orientation_options() );
 		$this->render_select_field( 'utility_bar_menu_font_family', __( 'Utility bar menu font family', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_font_family'] ?? $defaults['utility_bar_menu_font_family']), $this->get_font_family_options() );
 		$this->render_number_field( 'utility_bar_menu_font_weight', __( 'Utility bar menu font weight', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_font_weight'] ?? $defaults['utility_bar_menu_font_weight']) );
 		$this->render_select_field( 'utility_bar_menu_font_style', __( 'Utility bar menu font style', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_font_style'] ?? $defaults['utility_bar_menu_font_style']), $this->get_font_style_options() );
 		$this->render_number_field( 'utility_bar_menu_font_size', __( 'Utility bar menu font size (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_font_size'] ?? $defaults['utility_bar_menu_font_size']) );
 		$this->render_select_field( 'utility_bar_menu_text_transform', __( 'Utility bar menu text transform', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_text_transform'] ?? $defaults['utility_bar_menu_text_transform']), $this->get_text_transform_style_options() );
 		$this->render_select_field( 'utility_bar_menu_text_decoration', __( 'Utility bar menu text decoration', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_text_decoration'] ?? $defaults['utility_bar_menu_text_decoration']), $this->get_text_decoration_style_options() );
-		$this->render_select_field( 'utility_bar_menu_alignment', __( 'Utility bar menu alignment', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_alignment'] ?? 'left'), $this->get_alignment_options() );
-		$this->render_select_field( 'utility_bar_menu_orientation', __( 'Utility bar menu orientation', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_orientation'] ?? $defaults['utility_bar_menu_orientation']), $this->get_orientation_options() );
 		$this->render_number_field( 'utility_bar_menu_item_padding_top', __( 'Utility bar menu item padding top (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_padding_top'] ?? 5) );
 		$this->render_number_field( 'utility_bar_menu_item_padding_right', __( 'Utility bar menu item padding right (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_padding_right'] ?? 20) );
 		$this->render_number_field( 'utility_bar_menu_item_padding_bottom', __( 'Utility bar menu item padding bottom (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_padding_bottom'] ?? 5) );
 		$this->render_number_field( 'utility_bar_menu_item_padding_left', __( 'Utility bar menu item padding left (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_padding_left'] ?? 20) );
-		$this->render_text_field( 'utility_bar_menu_item_separator', __( 'Utility bar menu item separator', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_item_separator'] ?? $defaults['utility_bar_menu_item_separator']) );
+		$this->render_number_field( 'utility_bar_menu_item_padding_top_mobile', __( 'Utility bar menu item padding top mobile (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_padding_top_mobile'] ?? 3) );
+		$this->render_number_field( 'utility_bar_menu_item_padding_right_mobile', __( 'Utility bar menu item padding right mobile (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_padding_right_mobile'] ?? 10) );
+		$this->render_number_field( 'utility_bar_menu_item_padding_bottom_mobile', __( 'Utility bar menu item padding bottom mobile (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_padding_bottom_mobile'] ?? 3) );
+		$this->render_number_field( 'utility_bar_menu_item_padding_left_mobile', __( 'Utility bar menu item padding left mobile (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_padding_left_mobile'] ?? 10) );
+		$this->render_number_field( 'utility_bar_menu_item_link_padding_top', __( 'Utility bar menu item link padding top (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_link_padding_top'] ?? 5) );
+		$this->render_number_field( 'utility_bar_menu_item_link_padding_right', __( 'Utility bar menu item link padding right (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_link_padding_right'] ?? 10) );
+		$this->render_number_field( 'utility_bar_menu_item_link_padding_bottom', __( 'Utility bar menu item link padding bottom (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_link_padding_bottom'] ?? 5) );
+		$this->render_number_field( 'utility_bar_menu_item_link_padding_left', __( 'Utility bar menu item link padding left (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_link_padding_left'] ?? 10) );
+		$this->render_number_field( 'utility_bar_menu_item_link_padding_top_mobile', __( 'Utility bar menu item link padding top mobile (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_link_padding_top_mobile'] ?? 3) );
+		$this->render_number_field( 'utility_bar_menu_item_link_padding_right_mobile', __( 'Utility bar menu item link padding right mobile (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_link_padding_right_mobile'] ?? 5) );
+		$this->render_number_field( 'utility_bar_menu_item_link_padding_bottom_mobile', __( 'Utility bar menu item link padding bottom mobile (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_link_padding_bottom_mobile'] ?? 3) );
+		$this->render_number_field( 'utility_bar_menu_item_link_padding_left_mobile', __( 'Utility bar menu item link padding left mobile (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_link_padding_left_mobile'] ?? 5) );
+		$this->render_checkbox_field( 'utility_bar_menu_separator_enabled', __( 'Enable utility bar menu separator', 'sog-unc-rebrand' ), (bool) ($settings['utility_bar_menu_separator_enabled'] ?? false) );
+		$this->render_checkbox_field( 'utility_bar_menu_separator_hide_mobile', __( 'Hide utility bar menu separator on mobile', 'sog-unc-rebrand' ), (bool) ($settings['utility_bar_menu_separator_hide_mobile'] ?? false) );
 		$this->render_select_field( 'utility_bar_menu_item_separator_style', __( 'Utility bar menu item separator style', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_item_separator_style'] ?? $defaults['utility_bar_menu_item_separator_style']), $this->get_separator_style_options() );
 		$this->render_number_field( 'utility_bar_menu_item_separator_thickness', __( 'Utility bar menu item separator thickness (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_item_separator_thickness'] ?? $defaults['utility_bar_menu_item_separator_thickness']) );
+		$this->render_text_field( 'utility_bar_menu_item_separator', __( 'Utility bar menu item separator', 'sog-unc-rebrand' ), (string) ($settings['utility_bar_menu_item_separator'] ?? $defaults['utility_bar_menu_item_separator']) );
 		$this->render_number_field( 'utility_bar_menu_separator_margin_top', __( 'Utility bar menu item separator margin top (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_separator_margin_top'] ?? $defaults['utility_bar_menu_separator_margin_top']) );
 		$this->render_number_field( 'utility_bar_menu_separator_margin_bottom', __( 'Utility bar menu item separator margin bottom (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_separator_margin_bottom'] ?? $defaults['utility_bar_menu_separator_margin_bottom']) );
 		$this->render_number_field( 'utility_bar_menu_separator_margin_left', __( 'Utility bar menu item separator margin left (px)', 'sog-unc-rebrand' ), (int) ($settings['utility_bar_menu_separator_margin_left'] ?? $defaults['utility_bar_menu_separator_margin_left']) );
@@ -1108,9 +1138,11 @@ class Settings {
 			'header_site_description_padding_bottom'        => 0,
 			'header_site_description_padding_left'          => 0,
 			'header_main_menu_enabled'                      => true,
+			'header_mobile_menu_text_enabled'               => true,
+			'header_mobile_menu_location'                   => 'bottom',
 			'header_mobile_menu_button_alignment'           => 'right',
 			'header_bottom_nav_enabled'                     => true,
-			'header_navigation_font_family' 			            => 'Poppins, sans-serif',
+			'header_navigation_font_family' 			    => 'Poppins, sans-serif',
 			'header_navigation_font_weight'		            => 600,
 			'header_navigation_font_style'		            => 'normal',
 			'header_navigation_font_size'		            => 16,
@@ -1273,12 +1305,24 @@ class Settings {
 			'utility_bar_menu_font_size'                   => 16,
 			'utility_bar_menu_text_transform'              => 'none',
 			'utility_bar_menu_text_decoration'             => 'none',
-			'utility_bar_menu_alignment'                   => 'end',
+			'utility_bar_menu_alignment'                   => 'flex-end',
 			'utility_bar_menu_orientation'                 => 'horizontal',
 			'utility_bar_menu_item_padding_top'            => 5,
 			'utility_bar_menu_item_padding_right'          => 20,
 			'utility_bar_menu_item_padding_bottom'         => 5,
 			'utility_bar_menu_item_padding_left'           => 20,
+			'utility_bar_menu_item_padding_top_mobile'     => 3,
+			'utility_bar_menu_item_padding_right_mobile'   => 10,
+			'utility_bar_menu_item_padding_bottom_mobile'  => 3,
+			'utility_bar_menu_item_padding_left_mobile'    => 10,
+			'utility_bar_menu_item_link_padding_top'       => 5,
+			'utility_bar_menu_item_link_padding_right'     => 10,
+			'utility_bar_menu_item_link_padding_bottom'    => 5,
+			'utility_bar_menu_item_link_padding_left'      => 10,
+			'utility_bar_menu_item_link_padding_top_mobile'    => 3,
+			'utility_bar_menu_item_link_padding_right_mobile'  => 5,
+			'utility_bar_menu_item_link_padding_bottom_mobile' => 3,
+			'utility_bar_menu_item_link_padding_left_mobile'   => 5,
 			'utility_bar_menu_item_separator'              => '|',
 			'utility_bar_menu_item_separator_style'        => 'solid',
 			'utility_bar_menu_item_separator_thickness'    => 1,
@@ -1647,6 +1691,8 @@ class Settings {
 			'header_subtext_color'                    		    => $this->sanitize_hex_color_with_default( $input['header_subtext_color'] ?? '', $defaults['header_subtext_color'] ),
 			'header_main_menu_enabled'                		    => ! empty( $input['header_main_menu_enabled'] ),
 			'header_mobile_menu_button_alignment'      		    => $this->sanitize_enum( $input['header_mobile_menu_button_alignment'] ?? '', array_keys( $this->get_mobile_menu_button_alignment_options() ), $defaults['header_mobile_menu_button_alignment'] ),
+			'header_mobile_menu_text_enabled'                   => ! empty( $input['header_mobile_menu_text_enabled'] ),
+			'header_mobile_menu_location'                  		=> $this->sanitize_enum( $input['header_mobile_menu_location'] ?? '', array_keys( $this->get_mobile_menu_location_options() ), $defaults['header_mobile_menu_location'] ),
 			'header_bottom_nav_enabled'                		    => ! empty( $input['header_bottom_nav_enabled'] ),
 			'header_navigation_font_family'       	      	    => $this->sanitize_enum( $input['header_navigation_font_family'] ?? '', array_keys( $this->get_font_family_options() ), $defaults['header_navigation_font_family'] ),
 			'header_navigation_font_weight'       	     	    => absint( $input['header_navigation_font_weight'] ?? $defaults['header_navigation_font_weight'] ),
@@ -1817,6 +1863,18 @@ class Settings {
 			'utility_bar_menu_item_padding_right'               => absint( $input['utility_bar_menu_item_padding_right'] ?? $defaults['utility_bar_menu_item_padding_right'] ),
 			'utility_bar_menu_item_padding_bottom'              => absint( $input['utility_bar_menu_item_padding_bottom'] ?? $defaults['utility_bar_menu_item_padding_bottom'] ),
 			'utility_bar_menu_item_padding_left'                => absint( $input['utility_bar_menu_item_padding_left'] ?? $defaults['utility_bar_menu_item_padding_left'] ),
+			'utility_bar_menu_item_padding_top_mobile'          => absint( $input['utility_bar_menu_item_padding_top_mobile'] ?? $defaults['utility_bar_menu_item_padding_top_mobile'] ),
+			'utility_bar_menu_item_padding_right_mobile'        => absint( $input['utility_bar_menu_item_padding_right_mobile'] ?? $defaults['utility_bar_menu_item_padding_right_mobile'] ),
+			'utility_bar_menu_item_padding_bottom_mobile'       => absint( $input['utility_bar_menu_item_padding_bottom_mobile'] ?? $defaults['utility_bar_menu_item_padding_bottom_mobile'] ),
+			'utility_bar_menu_item_padding_left_mobile'         => absint( $input['utility_bar_menu_item_padding_left_mobile'] ?? $defaults['utility_bar_menu_item_padding_left_mobile'] ),
+			'utility_bar_menu_item_link_padding_top'            => absint( $input['utility_bar_menu_item_link_padding_top'] ?? $defaults['utility_bar_menu_item_link_padding_top'] ),
+			'utility_bar_menu_item_link_padding_right'          => absint( $input['utility_bar_menu_item_link_padding_right'] ?? $defaults['utility_bar_menu_item_link_padding_right'] ),
+			'utility_bar_menu_item_link_padding_bottom'         => absint( $input['utility_bar_menu_item_link_padding_bottom'] ?? $defaults['utility_bar_menu_item_link_padding_bottom'] ),
+			'utility_bar_menu_item_link_padding_left'           => absint( $input['utility_bar_menu_item_link_padding_left'] ?? $defaults['utility_bar_menu_item_link_padding_left'] ),
+			'utility_bar_menu_item_link_padding_top_mobile'     => absint( $input['utility_bar_menu_item_link_padding_top_mobile'] ?? $defaults['utility_bar_menu_item_link_padding_top_mobile'] ),
+			'utility_bar_menu_item_link_padding_right_mobile'   => absint( $input['utility_bar_menu_item_link_padding_right_mobile'] ?? $defaults['utility_bar_menu_item_link_padding_right_mobile'] ),
+			'utility_bar_menu_item_link_padding_bottom_mobile'  => absint( $input['utility_bar_menu_item_link_padding_bottom_mobile'] ?? $defaults['utility_bar_menu_item_link_padding_bottom_mobile'] ),
+			'utility_bar_menu_item_link_padding_left_mobile'    => absint( $input['utility_bar_menu_item_link_padding_left_mobile'] ?? $defaults['utility_bar_menu_item_link_padding_left_mobile'] ),
 			'utility_bar_menu_item_separator'                   => sanitize_text_field( $input['utility_bar_menu_item_separator'] ?? $defaults['utility_bar_menu_item_separator'] ),
 			'utility_bar_menu_item_separator_style'             => $this->sanitize_enum( $input['utility_bar_menu_item_separator_style'] ?? '', array_keys( $this->get_separator_style_options() ), $defaults['utility_bar_menu_item_separator_style'] ),
 			'utility_bar_menu_item_separator_thickness'         => absint( $input['utility_bar_menu_item_separator_thickness'] ?? $defaults['utility_bar_menu_item_separator_thickness'] ),
@@ -2288,7 +2346,9 @@ class Settings {
 			'header_separator_padding_left',
 			'header_text_links_enabled',
 			'header_main_menu_enabled',
+			'header_mobile_menu_text_enabled',
 			'header_mobile_menu_button_alignment',
+			'header_mobile_menu_location',
 			'header_navigation_font_family',
 			'header_navigation_font_weight',
 			'header_navigation_font_style',
@@ -2425,6 +2485,18 @@ class Settings {
 			'utility_bar_menu_item_padding_right',
 			'utility_bar_menu_item_padding_bottom',
 			'utility_bar_menu_item_padding_left',
+			'utility_bar_menu_item_link_padding_top',
+			'utility_bar_menu_item_link_padding_right',
+			'utility_bar_menu_item_link_padding_bottom',
+			'utility_bar_menu_item_link_padding_left',
+			'utility_bar_menu_item_padding_top_mobile',
+			'utility_bar_menu_item_padding_right_mobile',
+			'utility_bar_menu_item_padding_bottom_mobile',
+			'utility_bar_menu_item_padding_left_mobile',
+			'utility_bar_menu_item_link_padding_top_mobile',
+			'utility_bar_menu_item_link_padding_right_mobile',
+			'utility_bar_menu_item_link_padding_bottom_mobile',
+			'utility_bar_menu_item_link_padding_left_mobile',
 			'utility_bar_menu_item_separator',
 			'utility_bar_menu_item_separator_style',
 			'utility_bar_menu_item_separator_thickness',
@@ -2664,6 +2736,7 @@ class Settings {
 			'header_special_button_enabled',
 			'header_special_button_hide_mobile',
 			'header_special_button_enabled',
+			'header_mobile_menu_text_enabled',
 			'display_site_search_enabled',
 			'display_site_search_mobile_enabled',
 			'display_site_search_inline_with_nav',
@@ -2797,15 +2870,17 @@ class Settings {
 	 */
 	public function render_select_field( string $key, string $label, string $value, array $options, array $args = array() ): void {
 		$field_id = self::OPTION_NAME . '_' . $key;
+		$disabled_options = isset( $args['disabled_options'] ) && is_array( $args['disabled_options'] ) ? $args['disabled_options'] : array();
+		$disabled_options_json = ! empty( $disabled_options ) ? esc_attr( (string) wp_json_encode( $disabled_options ) ) : '';
 		?>
-		<tr <?php echo $this->get_condition_attributes( $args ); ?>>
+		<tr <?php echo $this->get_condition_attributes( $args ); ?> <?php echo $disabled_options_json ? 'data-disabled-options="' . $disabled_options_json . '"' : ''; ?>>
 			<th scope="row">
 				<label for="<?php echo esc_attr( $field_id ); ?>"><?php echo esc_html( $label ); ?></label>
 			</th>
 			<td>
 				<select id="<?php echo esc_attr( $field_id ); ?>" name="<?php echo esc_attr( self::OPTION_NAME . '[' . $key . ']' ); ?>">
 					<?php foreach ( $options as $option_value => $option_label ) : ?>
-						<option value="<?php echo esc_attr( $option_value ); ?>" <?php selected( $value, $option_value ); ?>>
+						<option value="<?php echo esc_attr( $option_value ); ?>" <?php selected( $value, $option_value ); ?> <?php echo in_array( $option_value, $disabled_options, true ) ? 'disabled' : ''; ?>>
 							<?php echo esc_html( $option_label ); ?>
 						</option>
 					<?php endforeach; ?>
@@ -2828,7 +2903,7 @@ class Settings {
 	public function render_text_field( string $key, string $label, string $value, string $description = '', array $args = array() ): void {
 		$field_id = self::OPTION_NAME . '_' . $key;
 		?>
-		<tr <?php echo $this->get_condition_attributes( $args ); ?>>
+		<tr id="<?php echo esc_attr( $field_id . '_wrapper' ); ?>" <?php echo $this->get_condition_attributes( $args ); ?>>
 			<th scope="row">
 				<label for="<?php echo esc_attr( $field_id ); ?>"><?php echo esc_html( $label ); ?></label>
 			</th>
@@ -3233,10 +3308,70 @@ class Settings {
 	 */
 	private function get_mobile_menu_button_alignment_options(): array {
 		return array(
+			'normal' => __( 'Normal', 'sog-unc-rebrand' ),
 			'left'   => __( 'Left', 'sog-unc-rebrand' ),
 			'center' => __( 'Center', 'sog-unc-rebrand' ),
 			'right'  => __( 'Right', 'sog-unc-rebrand' ),
 		);
+	}
+
+	/**
+	 * Get mobile menu location options.
+	 *
+	 * @return array<string, string>
+	 */
+	private function get_mobile_menu_location_options(): array {
+		return array(
+			'align with site name'    => __( 'Align with site name', 'sog-unc-rebrand' ),
+			'align with school name'  => __( 'Align with school name', 'sog-unc-rebrand' ),
+			'top'                     => __( 'Top', 'sog-unc-rebrand' ),
+			'bottom'                  => __( 'Bottom', 'sog-unc-rebrand' ),
+		);
+	}
+
+	/**
+	 * Get supported mobile menu locations for a given header variant.
+	 *
+	 * @param string $header_variant Header variant key.
+	 * @return string[] Array of supported location option keys.
+	 */
+	private function get_supported_mobile_menu_locations( string $header_variant ): array {
+		// Variants that support 4 locations (all locations available)
+		$all_locations_variants = array(
+			'simple-text-vertical-line',
+			'simple-text-vertical-line-alternate',
+			'simple-text-vertical-line-double-search',
+			'simple-text-vertical-line-tagline-school-name-site-name',
+			'simple-text-vertical-line-special-btn',
+			'simple-text-vertical-nav-inline-school-name',
+			'simple-text-vertical-nav-search',
+			'simple-text-vertical-social-give',
+		);
+
+		// Variants that support 3 locations (no school name option)
+		$three_locations_variants = array(
+			'image-logo',
+			'simple-text',
+			'simple-text-vertical-line-site-name-school-name-tagline',
+		);
+
+		// Variants without mobile menu support (default to empty array)
+		// These will be shown all options but will have none applied in templates
+		$no_support_variants = array(
+			'simple-text-vertical',
+			'simple-text-vertical-no-nav',
+			'simple-text-vertical-line-nav-inline-site-name',
+			'simple-text-vertical-social-no-nav',
+		);
+
+		if ( in_array( $header_variant, $all_locations_variants, true ) ) {
+			return array( 'top', 'align with site name', 'align with school name', 'bottom' );
+		} elseif ( in_array( $header_variant, $three_locations_variants, true ) ) {
+			return array( 'top', 'align with site name', 'bottom' );
+		}
+
+		// For unsupported variants, return all options (they'll need template updates)
+		return array( 'top', 'align with site name', 'align with school name', 'bottom' );
 	}
 
 	/**

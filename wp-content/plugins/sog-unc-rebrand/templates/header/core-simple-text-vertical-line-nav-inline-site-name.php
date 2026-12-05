@@ -88,7 +88,7 @@ $site_description_style = isset( $args['site_description_style'] ) ? (string) $a
 						<?php endif; ?>
 
 						<?php if ( $show_mobile_toggle ) : ?>
-							<button class="sog-rebrand__menu-toggle" type="button" aria-expanded="false" aria-controls="<?php echo esc_attr( $mobile_nav_id ); ?>" style="<?php echo $navigation_styles; ?>">
+							<button class="sog-rebrand__menu-toggle" type="button" aria-expanded="false" aria-controls="<?php echo esc_attr( $mobile_nav_id ); ?>" data-mobile-toggle-location="<?php echo esc_attr( $mobile_toggle_location ); ?>" style="<?php echo $navigation_styles; ?>">
 								<span class="sog-rebrand__menu-toggle-label">
 									<?php echo esc_html__( 'Menu', 'sog-unc-rebrand' ); ?>
 								</span>

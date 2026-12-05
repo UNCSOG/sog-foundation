@@ -135,7 +135,7 @@ class Assets {
 	 * @return string
 	 */
 	private function get_font_stylesheet_url(): string {
-		return 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@500;700&display=swap';
+		return 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@500;700&family=Poppins:wght@400;500;600;700&family=PT+Sans:wght@400;700&family=Source+Serif+4:wght@400;600;700&display=swap';
 	}
 
 	/**
@@ -151,6 +151,13 @@ class Assets {
 
 		wp_enqueue_media();
 		wp_enqueue_style( 'wp-color-picker' );
+
+		wp_enqueue_style(
+			'sog-unc-rebrand-admin',
+			SOG_UNC_REBRAND_URL . 'assets/css/admin.css',
+			array(),
+			SOG_UNC_REBRAND_VERSION
+		);
 
 		wp_add_inline_style(
 			'wp-color-picker',

@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name: SOG-UNC-Rebrand
- * Plugin URI: https://sc.unc.edu/sog-it/sog-unc-rebrand
+ * Plugin URI: https://sc.unc.edu/sog-it/wp-plugins/sog-unc-rebrand
  * Description: Theme-agnostic School of Government branding scaffolding for standardized header and footer injection.
- * Version: 0.3
+ * Version: 0.4.27
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author: Matias Silva, UNC School of Government
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SOG_UNC_REBRAND_VERSION', '0.2.1' );
+define( 'SOG_UNC_REBRAND_VERSION', '0.4.27' );
 define( 'SOG_UNC_REBRAND_FILE', __FILE__ );
 define( 'SOG_UNC_REBRAND_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SOG_UNC_REBRAND_URL', plugin_dir_url( __FILE__ ) );
