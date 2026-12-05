@@ -2,13 +2,8 @@ parameters:
     level: 5
     paths:
         - wp-content/themes/sog-foundation-parent
-        - wp-content/plugins/sog-explore-sql
-        - wp-content/plugins/sog-settings
-        - wp-content/plugins/sog-api
-        - wp-content/plugins/sog-attachment-redirect
         - wp-content/plugins/sog-saml-conf
         - wp-content/plugins/sog-saml-conf-2027
-        - wp-content/plugins/sog-user-import
         - wp-content/plugins/sog-unc-cookie-banner
         - wp-content/plugins/sog-unc-utility-bar
         - wp-content/plugins/sog-unc-rebrand
