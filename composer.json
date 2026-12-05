@@ -18,15 +18,11 @@
         }
     ],
     "require": {
-        "wpackagist-plugin/beehive-analytics": "^3.4.17",
-        "wpackagist-plugin/better-search-replace": "^1.4.10",
-        "wpackagist-plugin/co-authors-plus": "^4.1.1",
-        "wpackagist-plugin/codepress-admin-columns": "^7.0.19",
-        "wpackagist-plugin/redirection": "^5.5.2",
-        "wpackagist-plugin/relevanssi": "^4.28.2",
-        "wpackagist-plugin/wordpress-seo": "^28.3",
-        "wpackagist-plugin/wp-ban": "^2.0.0",
-        "wpackagist-plugin/wp-saml-auth": "^2.2.0",
+        "wpackagist-plugin/beehive-analytics": "^3.5.4",
+        "wpackagist-plugin/codepress-admin-columns": "^7.1.9",
+        "wpackagist-plugin/redirection": "^5.10.1",
+        "wpackagist-plugin/relevanssi": "^4.28.10",
+        "wpackagist-plugin/wp-saml-auth": "^2.3.4",
         "wpackagist-theme/twentytwentyfive": "^1.2",
         "pantheon-systems/upstream-management": "^1.0.1"
     },
