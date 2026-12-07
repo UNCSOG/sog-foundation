@@ -1,4 +1,7 @@
 # Plugin Change Log
+## December 2, 2026 - Version 0.4.29
+
+1. Accessibility office wants the site name to be an h1 and the headers in the footer to be h2.
 
 ## December 2, 2026 - Version 0.4.27
 

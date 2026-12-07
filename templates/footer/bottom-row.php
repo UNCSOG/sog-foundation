@@ -129,7 +129,7 @@ jQuery(function($) {
 
 				<?php if ( in_array( $first_column_mode, $menu_modes, true ) ) : ?>
 					<?php if ( '' !== $first_column_heading ) : ?>
-						<h3 class="sog-rebrand__footer-column-heading sog-rebrand__footer-column-heading--menu" style="text-transform:<?php echo esc_attr( $first_column_heading_text_transform ); ?>;text-decoration:<?php echo esc_attr( $first_column_heading_text_decoration ); ?>;"><?php echo esc_html( $first_column_heading ); ?></h3>
+						<h2 class="sog-rebrand__footer-column-heading sog-rebrand__footer-column-heading--menu" style="text-transform:<?php echo esc_attr( $first_column_heading_text_transform ); ?>;text-decoration:<?php echo esc_attr( $first_column_heading_text_decoration ); ?>;"><?php echo esc_html( $first_column_heading ); ?></h2>
 					<?php endif; ?>
 
 					<?php if ( $first_column_menu ) : ?>
