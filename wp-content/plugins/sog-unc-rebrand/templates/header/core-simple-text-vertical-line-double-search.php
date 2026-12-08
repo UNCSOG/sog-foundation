@@ -71,11 +71,11 @@ $navigation_styles      = isset( $args['navigation_styles'] ) ? (string) $args['
 				<?php if ( !empty($settings['header_text_links_enabled']) ) : ?>
 					<?php if( $logo_url  ) : ?>
 						<a class="sog-rebrand__brand-link" href="<?php echo esc_url( $logo_url ); ?>">
-							<span class="sog-rebrand__brand-title site-name" style="<?php echo esc_attr( $site_name_style ); ?>"><?php echo esc_html( $site_name ); ?></span>
+							<h1><span class="sog-rebrand__brand-title site-name" style="<?php echo esc_attr( $site_name_style ); ?>"><?php echo esc_html( $site_name ); ?></span></h1>
 						</a>
 					<?php endif; ?>
 				<?php else : ?>
-					<p class="sog-rebrand__brand-title site-name" style="<?php echo esc_attr( $site_name_style ); ?>"><?php echo esc_html( $site_name ); ?></p>
+					<h1><p class="sog-rebrand__brand-title site-name" style="<?php echo esc_attr( $site_name_style ); ?>"><?php echo esc_html( $site_name ); ?></p></h1>
 				<?php endif; ?>
 
 				<?php if ( $show_mobile_toggle && $mobile_toggle_location == 'align with site name' ) : ?>
